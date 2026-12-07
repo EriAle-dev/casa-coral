@@ -24,9 +24,10 @@ html:{
   <a class="tile" href="#directorio"><span class="ico c-turq"><svg><use href="#i-list"/></svg></span><b>Eat & order in</b><span>Verified places and delivery</span></a>
   <a class="tile" href="agenda/"><span class="ico c-rosa"><svg><use href="#i-cal"/></svg></span><b>Events</b><span>What's on this month (in Spanish)</span></a>
   <a class="tile" href="transporte/"><span class="ico c-turq"><svg><use href="#i-bus"/></svg></span><b>Getting around</b><span>Combis, taxis and routes (in Spanish)</span></a>
-  <a class="tile" href="#beneficios"><span class="ico c-amar"><svg><use href="#i-gift"/></svg></span><b>Club Casa Coral</b><span>Treats for your next visit</span></a>`,
+  <a class="tile" href="#reglas"><span class="ico c-rosa"><svg><use href="#i-list"/></svg></span><b>House rules</b><span>What matters, clear and in a minute</span></a>
+  <a class="tile" href="#beneficios"><span class="ico c-amar"><svg><use href="#i-gift"/></svg></span><b>Coral Rewards</b><span>Gifts and discounts when you return or refer us</span></a>`,
 "#beneficios":`<div class="top">
-   <span class="script">Club Casa Coral</span>
+   <span class="script">Coral Rewards</span>
    <p>If you're already part of this home, we want to spoil you next time. Sign up once and we'll let you know about your perks on WhatsApp.</p>
   </div>
   <div class="steps">
@@ -37,7 +38,6 @@ html:{
   </div>
   <a class="cta" href="https://forms.gle/Bwadu4sKejag4jH99">I want to join the club</a>
   <p class="note">Bookings and discounts always happen inside Airbnb. We only use your details to send you Casa Coral perks, and you can unsubscribe anytime.</p>`,
-"#v-inicio .sos":`<h3>If something happens</h3><p style="margin:6px 0 0">Emergencies: <b>911</b>. For anything about the house, message us in the Airbnb app.</p>`,
 "#v-casa .vt":`<span class="script">Mi casa, tu casa</span><p>A private house for up to 6 guests, in a quiet, flat and walkable neighborhood.</p>`,
 "#horarios":`<h3>When and how I'm available</h3>
   <p style="margin:6px 0 0">I'm here to help you. I also have a family I take care of: from 9:00 p.m. on, that's our time together.</p>
@@ -62,10 +62,15 @@ html:{
  <a href="#planes"><svg><use href="#i-compass"/></svg>To do</a>
  <a href="#directorio"><svg><use href="#i-list"/></svg>Eat</a>`
 },
-attrs:[["#q","placeholder","Search: tacos, seafood, snorkel…"],["#q","aria-label","Search the directory"],["#rings","aria-label","Town stories"],["#pf","aria-label","Filter beaches"],["#xf","aria-label","Filter things to do"],["#mpf","aria-label","Pick a perfect plan"],["#df","aria-label","Category"],["#dh","aria-label","Time of day"],["nav.bar","aria-label","Sections"],["#sv","aria-label","Story"],["#svp","aria-label","Previous"],["#svn","aria-label","Next"],["#svx","aria-label","Close"]],
-ui:{llegar:"Directions →",oficial:"Official site →",operadores:"See operators →",resenas:"Google reviews",fav:"Erika's favorite",llamar:"Call",sitio:"Website →",mapa:"Map →",vacio:"Nothing matches that search.",de:"of",nopet:"No pets",pet:"Pet-friendly",llevar:"To go",otros:"More options",
+attrs:[["#q","placeholder","Craving something? Tacos, seafood, coffee…"],["#q","aria-label","Search the directory"],["#rings","aria-label","Town stories"],["#pf","aria-label","Filter beaches"],["#xf","aria-label","Filter things to do"],["#mpf","aria-label","Pick a perfect plan"],["#df","aria-label","Category"],["#dh","aria-label","Time of day"],["#sug","aria-label","Suggestions"],["#casanav","aria-label","My house"],["#gp","aria-label","Previous photo"],["#gn","aria-label","Next photo"],["#lb","aria-label","Photo"],["#lbp","aria-label","Previous"],["#lbn","aria-label","Next"],["#lbx","aria-label","Close"],["#sh","aria-label","Details"],["#rs","aria-label","House rules"],["nav.bar","aria-label","Sections"],["#sv","aria-label","Story"],["#svp","aria-label","Previous"],["#svn","aria-label","Next"],["#svx","aria-label","Close"]],
+ui:{llegar:"Directions →",oficial:"Official site →",operadores:"See operators →",resenas:"Google reviews",fav:"Erika's favorite",llamar:"Call",sitio:"Website →",mapa:"Map →",vacio:"Nothing matches that search.",de:"of",nopet:"No pets",pet:"Pet-friendly",llevar:"To go",otros:"More options",mas:"See details ›",cerrar:"Close",subir:"Menu",wa:"WhatsApp",
+ casanav:[["fotos","Photos"],["reglas","House rules"],["horarios","When I'm available"],["guiaq","Quick guide"]],
+ sug:["Seafood","Tacos","Breakfast","Coffee","Pizza","Sushi","Pozole","Live music","Pet-friendly","Delivery"],
+ sos:{t:"Emergency contacts",p:"Save them on your phone. For anything else about the house, message us in the Airbnb app.",host:"Erika, your host",hostd:"House emergencies only, any time",llamar:"Call",
+  list:[["911","Emergencies","Police, ambulance and fire. Ask for the Tourist Police here"],["7555542009","Red Cross (Cruz Roja)","Ambulance"],["7555543650","Zihuatanejo General Hospital","24-hour ER"],["7555547551","Civil Protection and Fire Department",""],["7555542190","Port Authority (Capitanía de Puerto)","Emergencies at sea"]]},
+ rules:{t:"Before you start",p:"The most important things for a perfect stay:",items:["Maximum 6 guests registered in the booking.","No parties or gatherings; quiet hours 10 p.m. to 8 a.m.","Pool from 8 a.m. to 10 p.m., children always with an adult.","Smoking only in the garden, by the grill and the outdoor table.","Checkout at 11 a.m.; tell us your time the night before."],ver:"See all the rules",ok:"Got it"},
  rulesnote:AB=>`<p class="note">All these rules are in the Airbnb listing. <a href="${AB}472">How house rules work on Airbnb</a>.</p>`},
-FOTOS:["Air-conditioned living room","Your private pool","Front of the house: pool and lounge chairs","Main bedroom with balcony","Kitchen with blender, coffee maker and microwave","Kitchen and dining area","Grill for your cookout","Second bedroom","Full bathroom","View from the balcony"],
+FOTOS:["Air-conditioned living room","Your private pool","Front of the house: pool and lounge chairs","Main bedroom with balcony","Kitchen with blender, coffee maker and microwave","Kitchen and dining area","Grill for your cookout","Second bedroom","Full bathroom","View from the balcony","Bikes with a basket for riding around"],
 AMEN:["Up to 6 guests","Private pool","3 air conditioners","100 Mbps Wi-Fi","Home office","Grill","Bicycles","Board games","Washing machine","Smart TV","Pet-friendly","Solar panels"],
 GUIA:[
  ["Arrival and gate",["Check-in from 3:00 p.m. A co-host welcomes you and hands you the keys to the house and the pedestrian gate.","The electric gate is for cars only: open and close it all the way, its mechanism is delicate. Use the marked parking spot."]],
@@ -75,7 +80,7 @@ GUIA:[
  ["Wi-Fi and TV",["100 Mbps Wi-Fi. The login details are on the welcome card in the house.","On the Smart TV, use the Smart Hub button and sign out of Netflix or other apps when you leave."]],
  ["Pool",["Open from 8:00 a.m. to 10:00 p.m. It's 4 × 2 m and 1 m deep, so no diving and no climbing on the planter or the rocks.",["Before getting in, rinse off in the outdoor shower to remove sand, sweat and sunscreen; please use reef-safe sunscreen only.","Children always with an adult and with a life vest or float; babies in swim diapers.","No food, drinks, glass or sharp objects in the pool.","Don't swim right after eating or after drinking alcohol."]]],
  ["Sand and swimsuits",["Rinse off the sand in the outdoor shower before going into the house or the pool, without leaving the water running.","Hang your swimsuits and towels in the sun: once dry, the sand shakes right off and then you can wash them.","If sand ends up in the bathroom, let it dry and sweep it up."]],
- ["Your furry friend",["We lend you a dog bed, bowls and a little towel.","Rinse them in the outdoor shower after the beach. If they'd like to splash, ask ahead for their pet pool."]],
+ ["Your furry friend",["We lend you a bed and bowls for them.","Rinse them in the outdoor shower after the beach. If they'd like to splash, ask ahead for their pet pool."]],
  ["Checkout day",["Checkout at 11:00 a.m. Let us know the night before what time you're leaving.","Scrape leftovers off the dishes and rinse them, empty the refrigerator, take the trash out the night before, turn off A/C and lights and check you haven't forgotten anything. A host always sees you off."]]
 ],
 RULES:(AB,LGT,DP)=>[
@@ -87,8 +92,8 @@ RULES:(AB,LGT,DP)=>[
  ["Living together",[
   ["Treat the house like your home","Casa Coral isn't a hotel: it's a home we share with you.",AB+"2894","Airbnb says so: ground rules for guests"],
   ["No parties or gatherings","Quiet hours from 10:00 p.m. to 8:00 a.m.",AB+"3345","Airbnb says so: disruptive behavior policy"],
-  ["Zero tolerance for drugs","No drugs, narcotics or illegal activities. If it happens, we will notify the authorities."],
-  ["Smoking outdoors only","Except on the balcony and in the laundry area."]]],
+  ["Zero tolerance for drugs and narcotics","Using, keeping or selling drugs or narcotics, or any illegal activity, is not allowed on the property. If it happens, we will notify the authorities and ask Airbnb to cancel the booking, with immediate removal from the property."],
+  ["Smoking area","So everyone can enjoy clean air, smoking is allowed only in the garden, by the grill and the outdoor table. Please don't smoke inside the house, on the balcony or in the laundry area."]]],
  ["Tropical climate and insects",[
   ["Dishes and food","Wash your dishes after using them and don't leave food out of the fridge or pet food sitting in bowls."],
   ["Trash","Take it in a closed bag to the container outside the condo as soon as it's full, and always the night before you leave. The truck comes daily at 6:00 a.m."]]],
@@ -121,7 +126,7 @@ PLAYAS:[
  {n:"Troncones",t:"A surf village 30 minutes away: an almost untouched beach, waves for every level and surf schools. It has a very special vibe, with frequent surf contests, beach parties and cultural and music events. Check the events calendar: there's almost always something on.",ok:["Surf","Events","Day trip"],no:["Open sea"]},
  {n:"Papanoa Bay",cap:"Hammocks in the water under the palapas, in Papanoa Bay",t:"1 h 15 from the airport along the coastal highway. The magic is in its sheltered bays with calm water: palapas over the water where you eat seafood and hammocks rock you almost touching the sea. Climb to the lookout for the view and take your photo at the colorful letters. Ojo de Agua is an accessible beach.",ok:["Day trip","Calm water","Accessible beach"],no:["By car"]}
 ],
-PF:[["todas","All"],["bahia","In the bay"],["abierto","Open sea"],["ixtapa","Ixtapa"],["excursion","Day trips"]],
+PF:[["todas","All"],["bahia","In the bay"],["abierto","Open sea"],["ixtapa","Ixtapa"],["excursion","Day trips"],["planes","Perfect plans"]],
 PPLAN:{
  todas:{h:"Sunset at La Ropa",w:"My favorite plan: simple and perfect.",s:[["5:30","Leave the house by taxi or combi toward Playa La Ropa."],["6:00","Find a spot by the sea, take off your shoes and feel the water on your feet."],["6:30","Order a cold beer, a coconut or your favorite drink and chat with no rush."],["7:00","The sun sets behind the bay: put the phone away for a moment and just watch."],["Night","Walk the boardwalk and have dinner right there with music."]],n:"When the sky turns orange, you understand why people come back."},
  bahia:{h:"My perfect day at Las Gatas",w:"A day of calm sea, snorkeling and unhurried food.",s:[["8:00","Light breakfast at home: eggs, fruit and coffee."],["9:00","Walk to the pier."],["9:30","Shared boat (about $100 MXN per person, return at 5 pm) or private ($700 to $800 MXN for up to 10 people). Don't lose your ticket."],["10:30","Pick a beach restaurant: when you eat there, you get a bathroom, shower and table. Cash only."],["11:00","Order lunch for 1 or 2 pm and swim until 12:30."],["14:00","Lunch, no rush."],["15:00","While the strong sun eases, walk to the end of the beach among shade and little fish, or get a massage by the sea."],["16:00","Another hour or hour and a half swimming in that huge wave-free pool."],["Late","Boat back with the sunset."]],n:"Bring water shoes: there are little reef stones. Prices from my last visit; they may vary."},
@@ -146,13 +151,13 @@ PLANES:[
  {n:"Coconut Museum",t:"In Coacoyul, on the way to the airport, next to a 70-hectare palm grove. Learn the history of the coconut on the Costa Grande and everything that comes from it: oil, milk, sweets and drinks. It has a shop, restaurant and coconut bar.",tags:["Families","By taxi"]},
  {n:"Xihuacán archaeological site",t:"In Soledad de Maciel, Petatlán: the ancient Cuitlatec city, with a ball court and site museum. A half-day plan.",tags:["History"]}
 ],
-XF:[["todo","All"],["natura","Nature"],["pueblo","Town"],["museos","Museums and culture"]],
+XF:[["todo","All"],["natura","Nature"],["pueblo","Town"],["museos","Museums and culture"],["perfectos","My perfect plans"]],
 MP:{
  bici:["Bike and breakfast",{h:"Biking Aztlán Park",w:"To shake off the stress you arrived with.",s:[["7:00","Load the house bikes in the car and drive to Ixtapa (20 min)."],["7:30","Park at the Playa Linda entrance, next to the Oxxo, and enter the park."],["7:45","Ride the bike path to the other entrance and back, waving at the coatis."],["9:00","Breakfast by the sea at Playa Linda, with the waves and the music."],["10:30","If you still feel like it, boat to Ixtapa Island."]],n:"Bring water, a cap and repellent. Don't feed the animals."}],
  pozole:["Pozole Thursday",{h:"Pozole Thursday",w:"In Guerrero, Thursday tastes like green pozole.",s:[["14:00","Find a good pozole: ask for the green one, Guerrero's own."],["14:15","Add all the toppings: oregano, onion, chili, lime, avocado and pork rinds."],["14:30","Pair it with tostadas, a pig's-foot tostada or a crispy taco and a little mezcal or a soda."],["16:00","Nap at home or a swim to settle lunch."]],n:"In the directory, La Casa Vieja serves pozole. Confirm the day before you go."},"t3"],
  peludo:["With your dog",{h:"A day with your dog",w:"They came on vacation too.",s:[["7:30","Walk along the Paseo del Pescador before it gets hot."],["10:00","Playa Larga: kilometers to run and a shady beach restaurant for you."],["13:00","Back home, rinse in the outdoor shower and a nap on their bed."],["17:30","Sunset at Playa Principal or La Madera."],["19:00","Dinner at Mercadito Zanka, which is pet-friendly."]],n:"La Ropa, Las Gatas and Ixtapa Island don't allow pets; almost everywhere else does."},"t2"]
 },
-DF:[["todo","All"],["comer","Eat out"],["domicilio","Delivery"],["noche","Nightlife"],["tours","Tours"],["mercados","Markets"],["servicios","Services"]],
+DF:[["todo","All"],["fav","Erika's favorites"],["comer","Eat out"],["domicilio","Delivery"],["noche","Nightlife"],["tours","Tours"],["mercados","Markets"],["servicios","Services"]],
 HR:[["todo","All day"],["desayuno","Breakfast"],["comida","Lunch"],["cena","Dinner"],["cafe","Coffee & snacks"],["tacos","Tacos"],["bar","Bars"]],
 ST:[
  {r:"The king",h:"The king's whim",t:"Legend says that Calzontzin, a Purépecha king, fell in love with Las Gatas and had a breakwater built, stone by stone, so his princesses could bathe safe from the waves and the nurse sharks (tiburones gata).",d:"Today his statue looks out over the bay at the end of the new Capricho del Rey boardwalk."},
@@ -164,7 +169,7 @@ ST:[
  {r:"Aztlán",h:"The coatis of the bike path",t:"In Aztlán Ecological Park, coatis cross as a family with their tails up like antennas, afraid of no one. Riding among them, with the jungle overhead and the sea at the end of the trail, is one of those things you want to repeat.",d:"Watch them without feeding them."},
  {r:"Movie",h:"Andy's dream",t:"In The Shawshank Redemption, after twenty years locked up, Andy could think of only one place: Zihuatanejo, a town by the Pacific, warm and with no memory, where he could start over. Many travelers arrive looking for that dream… and find it in every sunset.",d:"“They say the Pacific has no memory.” Andy Dufresne"},
  {r:"Pozole",h:"Pozole Thursday",t:"Guerrero is corn country: right here, in the Balsas basin, corn was domesticated some 9,000 years ago. That's why pozole is almost sacred, and Thursday is its day. Green is the local one: a thick broth of pumpkin seeds, tomatillo and herbs, served with pork rinds, avocado, oregano and lime.",d:"Order the green one. And a little mezcal."},
- {r:"Pets",h:"They vacation here too",t:"Casa Coral is pet-friendly: we lend you a bed, bowls and a little towel. There are beaches where they can run for kilometers, sunsets to watch together and places that welcome them gladly. They deserve this vacation too.",d:"Almost every beach welcomes them, and so does Mercadito Zanka. Only La Ropa, Las Gatas and Ixtapa Island don't."}
+ {r:"Pets",h:"They vacation here too",t:"Casa Coral is pet-friendly: we lend you a bed and bowls. There are beaches where they can run for kilometers, sunsets to watch together and places that welcome them gladly. They deserve this vacation too.",d:"Almost every beach welcomes them, and so does Mercadito Zanka. Only La Ropa, Las Gatas and Ixtapa Island don't."}
 ]
 };
 })();

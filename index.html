@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Casa Coral Zihuatanejo</title>
 <link rel="icon" href="img/logo-mini.png">
@@ -143,6 +144,53 @@ footer .script{font-size:34px;color:var(--ink)}
 .lng button{min-width:46px;min-height:38px;border:0;border-radius:99px;background:none;color:var(--ink);font:700 13px Montserrat,sans-serif;cursor:pointer}
 .lng button[aria-pressed=true]{background:var(--ink);color:#fff}
 .lnk{border:0;background:none;color:var(--rosa);font:700 13px Montserrat,sans-serif;cursor:pointer;min-height:40px;text-decoration:underline}
+/* v7: submenú, galería, lightbox, hoja de detalle, botón subir, aviso de reglas, emergencias */
+.sub2{position:sticky;top:0;z-index:4;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);margin:0 -18px 10px;padding:10px 18px 8px}
+.sub2 .chip.hot{background:var(--rosa);color:#fff;border-color:var(--rosa)}
+.galw{position:relative}
+.ga{position:absolute;top:calc(50% - 40px);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--ink);font-size:26px;line-height:1;box-shadow:0 2px 12px rgba(0,0,0,.18);cursor:pointer}
+.ga.gp{left:6px}.ga.gn{right:6px}
+.gal img{cursor:zoom-in}
+.amen span{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);box-shadow:0 3px 12px rgba(0,0,0,.04)}
+.ai{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
+.ai svg{width:20px;height:20px}
+.ov{position:fixed;inset:0;z-index:30;display:none}
+.ov.on{display:block}
+#lb{background:#111}
+#lb .sc{position:absolute;inset:0;overflow:auto;display:flex;align-items:center;justify-content:center;touch-action:pan-x pan-y pinch-zoom}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;transition:width .2s}
+#lb.z .sc{display:block}#lb.z img{max-width:none;max-height:none;width:240%;cursor:zoom-out}
+#lb .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 70px calc(16px + env(safe-area-inset-bottom));color:#fff;text-align:center;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent);pointer-events:none}
+#lb .ga{top:calc(50% - 22px)}
+.xbtn{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
+.sheetbg{background:rgba(0,0,0,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#fff;border-radius:26px 26px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));max-width:780px;margin:0 auto}
+.sheet .xbtn{position:sticky;float:right;top:0;right:0;background:var(--sand)}
+.sheet h3{font-size:26px;margin-right:50px}
+.sheet .big{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sheet .big a{flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:99px;background:var(--rosa);color:#fff;font-weight:700;text-decoration:none}
+.sheet .big a.alt{background:var(--sand);color:var(--ink)}
+.sheet ul{padding-left:20px}
+.prov{cursor:pointer}
+.prov .more{display:inline-block;margin-top:8px;font-weight:700;color:var(--rosa);font-size:14px}
+.prov .q1{margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sug{margin-top:-4px}.sug .chip{min-height:36px;font-size:13px;background:var(--amar2);border-color:transparent}
+#up{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:6;display:none;align-items:center;gap:6px;min-height:46px;padding:0 16px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:700 14px Montserrat,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer}
+#up.on{display:inline-flex}
+.rulesheet .sheet{border-top:6px solid var(--rosa)}
+.rulesheet .script{font-size:52px;display:block;color:var(--rosa)}
+.rulesheet ul{list-style:none;padding:0;margin:12px 0}
+.rulesheet li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.rulesheet li:first-child{border:0}
+.rulesheet li b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--rosa2);color:var(--rosa);font-size:14px}
+.sos .row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.sos .row:first-of-type{border:0}
+.sos .row div{flex:1 1 180px}.sos .row small{display:block;color:var(--soft);font-size:13px}
+.sos .row a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:99px;background:var(--rosa2);color:#b02a43;font-weight:700;text-decoration:none;font-size:14px}
+.sos .row a.wa{background:var(--turq2);color:#0f6e6b}
+.sos .row.host{background:var(--amar2);border-radius:16px;padding:12px;border:0;margin-bottom:6px}
+#sv.tt .txt{top:calc(30px + env(safe-area-inset-top));bottom:auto;padding-top:18px}
+#sv.tt .bg::after{background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 65%)}
 /* Barra inferior */
 nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
 nav.bar a{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 10px;text-decoration:none;color:var(--soft);font-size:12px;font-weight:600}
@@ -219,12 +267,13 @@ nav.bar a[aria-current=page]{color:var(--rosa)}
   <a class="tile" href="#directorio"><span class="ico c-turq"><svg><use href="#i-list"/></svg></span><b>Comer y pedir</b><span>Lugares verificados y a domicilio</span></a>
   <a class="tile" href="agenda/"><span class="ico c-rosa"><svg><use href="#i-cal"/></svg></span><b>Agenda</b><span>Eventos de este mes</span></a>
   <a class="tile" href="transporte/"><span class="ico c-turq"><svg><use href="#i-bus"/></svg></span><b>Cómo moverte</b><span>Combis, taxis y rutas</span></a>
-  <a class="tile" href="#beneficios"><span class="ico c-amar"><svg><use href="#i-gift"/></svg></span><b>Club Casa Coral</b><span>Regalos para tu próxima visita</span></a>
+  <a class="tile" href="#reglas"><span class="ico c-rosa"><svg><use href="#i-list"/></svg></span><b>Reglas de la casa</b><span>Lo importante, claro y en un minuto</span></a>
+  <a class="tile" href="#beneficios"><span class="ico c-amar"><svg><use href="#i-gift"/></svg></span><b>Beneficios Coral</b><span>Regalos y descuentos al volver o recomendarnos</span></a>
  </div>
 
  <section class="club" id="beneficios">
   <div class="top">
-   <span class="script">Club Casa Coral</span>
+   <span class="script">Beneficios Coral</span>
    <p>Si ya eres parte de esta casa, queremos consentirte la próxima vez. Regístrate una sola vez y te avisamos por WhatsApp de tus beneficios.</p>
   </div>
   <div class="steps">
@@ -237,13 +286,14 @@ nav.bar a[aria-current=page]{color:var(--rosa)}
   <p class="note">Las reservaciones y descuentos siempre se hacen dentro de Airbnb. Solo usamos tus datos para enviarte beneficios de Casa Coral y puedes darte de baja cuando quieras.</p>
  </section>
 
- <div class="sos"><h3>Si algo pasa</h3><p style="margin:6px 0 0">Emergencias: <b>911</b>. Para cualquier cosa de la casa, escríbenos por la app de Airbnb.</p></div>
+ <div class="sos" id="sos"></div>
 </section>
 
 <!-- MI CASA, TU CASA -->
 <section class="view" id="v-casa">
  <div class="vt"><span class="script">Mi casa, tu casa</span><p>Casa privada para hasta 6 personas, en una zona tranquila, plana y caminable.</p></div>
- <div class="gal" id="gal"></div>
+ <div class="chips sub2" role="group" aria-label="Mi casa" id="casanav"></div>
+ <div class="galw" id="fotos"><button class="ga gp" id="gp" aria-label="Foto anterior">‹</button><div class="gal" id="gal"></div><button class="ga gn" id="gn" aria-label="Foto siguiente">›</button></div>
  <div class="amen" id="amen"></div>
 
  <div class="attn" id="horarios">
@@ -257,7 +307,7 @@ nav.bar a[aria-current=page]{color:var(--rosa)}
   <p style="margin:8px 0 0">¿Necesitas algo especial? Avísame con tiempo y en horario de día, así los proveedores pueden atenderte.</p>
  </div>
 
- <div class="sec"><span class="script">Guía rápida</span><p>Lo práctico para que todo funcione perfecto.</p></div>
+ <div class="sec" id="guiaq"><span class="script">Guía rápida</span><p>Lo práctico para que todo funcione perfecto.</p></div>
  <div id="guia"></div>
 
  <div class="sec" id="reglas"><span class="script">Reglas, explicadas</span><p>Existen por la sana convivencia con los vecinos y para que la casa esté perfecta para ti y para quien llegue después. Donde lo pide Airbnb o la ley, te dejamos la fuente.</p></div>
@@ -285,7 +335,8 @@ nav.bar a[aria-current=page]{color:var(--rosa)}
 <!-- DIRECTORIO -->
 <section class="view" id="v-directorio">
  <div class="vt"><span class="script">Comer y pedir</span><p>Solo lugares vigentes y muy bien calificados por cientos de viajeros, más los favoritos de Erika.</p></div>
- <input class="search" id="q" type="search" placeholder="Busca: tacos, mariscos, snorkel…" aria-label="Buscar en el directorio">
+ <input class="search" id="q" type="search" placeholder="¿Qué se te antoja? Tacos, mariscos, café…" aria-label="Buscar en el directorio">
+ <div class="chips sug" role="group" aria-label="Sugerencias" id="sug"></div>
  <div class="chips" role="group" aria-label="Categoría" id="df"></div>
  <div class="chips hrs" role="group" aria-label="Horario" id="dh"></div>
  <div id="dlist"></div>
@@ -306,6 +357,10 @@ nav.bar a[aria-current=page]{color:var(--rosa)}
  <a href="#directorio"><svg><use href="#i-list"/></svg>Comer</a>
 </nav>
 
+<button id="up" type="button"></button>
+<div class="ov" id="lb" role="dialog" aria-modal="true" aria-label="Foto"><div class="sc" id="lbsc"><img id="lbimg" alt=""></div><button class="ga gp" id="lbp" aria-label="Anterior">‹</button><button class="ga gn" id="lbn" aria-label="Siguiente">›</button><button class="xbtn" id="lbx" aria-label="Cerrar">×</button><p class="cap" id="lbcap"></p></div>
+<div class="ov sheetbg" id="sh" role="dialog" aria-modal="true" aria-label="Detalle"><div class="sheet" id="shin"></div></div>
+<div class="ov sheetbg rulesheet" id="rs" role="dialog" aria-modal="true" aria-label="Reglas"><div class="sheet" id="rsin"></div></div>
 <div id="sv" role="dialog" aria-modal="true" aria-label="Historia">
  <div class="bg" id="svbg"><video id="svv" muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none"></video></div><div class="bars" id="svbars"></div>
  <button class="zone zl" id="svp" aria-label="Anterior"></button><button class="zone zr" id="svn" aria-label="Siguiente"></button>
@@ -325,7 +380,12 @@ if(window.EN){
  for(const k in EN.html)document.querySelector(k).innerHTML=E?EN.html[k]:ORIG.h[k];
  EN.attrs.forEach(([sel,at,v],i)=>document.querySelector(sel).setAttribute(at,E?v:ORIG.a[i]));
 }
-const U=E?E.ui:{llegar:"Cómo llegar →",oficial:"Sitio oficial →",operadores:"Ver operadores →",resenas:"reseñas en Google",fav:"Favorito de Erika",llamar:"Llamar",sitio:"Sitio →",mapa:"Mapa →",vacio:"No encontramos nada con esa búsqueda.",llevar:"Para llevar",otros:"Más opciones",de:"de",nopet:"No pet-friendly",pet:"Pet-friendly"};
+const U=E?E.ui:{llegar:"Cómo llegar →",oficial:"Sitio oficial →",operadores:"Ver operadores →",resenas:"reseñas en Google",fav:"Favorito de Erika",llamar:"Llamar",sitio:"Sitio →",mapa:"Mapa →",vacio:"No encontramos nada con esa búsqueda.",llevar:"Para llevar",otros:"Más opciones",mas:"Ver detalles ›",cerrar:"Cerrar",subir:"Menú",wa:"WhatsApp",
+ casanav:[["fotos","Fotos"],["reglas","Reglas de la casa"],["horarios","Cuándo te atiendo"],["guiaq","Guía rápida"]],
+ sug:["Mariscos","Tacos","Desayuno","Café","Pizza","Sushi","Pozole","Música en vivo","Pet-friendly","A domicilio"],
+ sos:{t:"Contactos de emergencia",p:"Guárdalos en tu teléfono. Para todo lo demás de la casa, escríbenos por la app de Airbnb.",host:"Erika, tu anfitriona",hostd:"Solo emergencias de la casa, cualquier hora",llamar:"Llamar",
+  list:[["911","Emergencias","Policía, ambulancia y bomberos. Pide la Policía Turística aquí"],["7555542009","Cruz Roja","Ambulancia"],["7555543650","Hospital General de Zihuatanejo","Urgencias 24 h"],["7555547551","Protección Civil y Bomberos",""],["7555542190","Capitanía de Puerto","Emergencias en el mar"]]},
+ rules:{t:"Antes de empezar",p:"Lo más importante para que tu estancia sea perfecta:",items:["Máximo 6 personas registradas en la reservación.","Sin fiestas ni reuniones; silencio de 10 p.m. a 8 a.m.","Alberca de 8 a.m. a 10 p.m., niños siempre con un adulto.","Fumar solo en el jardín, junto al asador y la mesa exterior.","Salida a las 11 a.m.; avísanos tu hora la noche anterior."],ver:"Ver todas las reglas",ok:"Entendido"},de:"de",nopet:"No pet-friendly",pet:"Pet-friendly"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q+", Guerrero, México");
 const star='<svg class="star"><use href="#i-star"/></svg>';
@@ -336,10 +396,22 @@ const planBox=(p,cls)=>`<div class="tip ${cls||""}"><span class="script">${esc(p
 const AB=E?"https://www.airbnb.com/help/article/":"https://www.airbnb.mx/help/article/";
 
 /* ---------- Casa ---------- */
-const FOTOS=[["sala","Sala con aire acondicionado"],["alberca3","Tu alberca privada"],["frente","Frente de la casa: alberca y sillas para descansar"],["recamara","Recámara principal con balcón"],["cocina2","Cocina con licuadora, cafetera y microondas"],["cocina","Cocina y comedor"],["asador2","Asador para tu parrillada"],["recamara2","Segunda recámara"],["regadera","Baño completo"],["balcon","Vista desde el balcón"]].map((x,i)=>E?[x[0],E.FOTOS[i]||x[1]]:x);
-document.getElementById("gal").innerHTML=FOTOS.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("");
+const FOTOS=[["sala","Sala con aire acondicionado"],["alberca3","Tu alberca privada"],["frente","Frente de la casa: alberca y sillas para descansar"],["recamara","Recámara principal con balcón"],["cocina2","Cocina con licuadora, cafetera y microondas"],["cocina","Cocina y comedor"],["asador2","Asador para tu parrillada"],["recamara2","Segunda recámara"],["regadera","Baño completo"],["balcon","Vista desde el balcón"],["bici","Bicicletas con canastita para pasear"]].map((x,i)=>E?[x[0],E.FOTOS[i]||x[1]]:x);
+document.getElementById("gal").innerHTML=FOTOS.map(([f,c],i)=>`<figure><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy" data-g="${i}"><figcaption>${esc(c)}</figcaption></figure>`).join("");
+const galEl=document.getElementById("gal"),gstep=d=>{const f=galEl.querySelector("figure");galEl.scrollBy({left:d*((f?f.offsetWidth:300)+10),behavior:"smooth"})};
+document.getElementById("gp").onclick=()=>gstep(-1);document.getElementById("gn").onclick=()=>gstep(1);
+const lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg");let lbi=0;
+const lbShow=i=>{lbi=(i+FOTOS.length)%FOTOS.length;lb.classList.remove("z");lbimg.src=`img/${FOTOS[lbi][0]}.jpg`;lbimg.alt=FOTOS[lbi][1];document.getElementById("lbcap").textContent=FOTOS[lbi][1]};
+galEl.onclick=e=>{const im=e.target.closest("img[data-g]");if(!im)return;lbShow(+im.dataset.g);lb.classList.add("on");document.body.style.overflow="hidden"};
+lbimg.onclick=e=>{const r=lbimg.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;lb.classList.toggle("z");if(lb.classList.contains("z")){const sc=document.getElementById("lbsc");requestAnimationFrame(()=>{sc.scrollLeft=fx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=fy*sc.scrollHeight-sc.clientHeight/2})}};
+document.getElementById("lbp").onclick=()=>lbShow(lbi-1);document.getElementById("lbn").onclick=()=>lbShow(lbi+1);
+document.getElementById("lbx").onclick=()=>{lb.classList.remove("on","z");document.body.style.overflow=""};
+document.getElementById("casanav").innerHTML=U.casanav.map(([k,l])=>`<button class="chip${k==="reglas"?" hot":""}" data-go="${k}">${esc(l)}</button>`).join("");
+document.getElementById("casanav").onclick=e=>{const b=e.target.closest("[data-go]");if(!b)return;const t=document.getElementById(b.dataset.go);if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:"smooth"})};
 const AMEN=E?E.AMEN:["Hasta 6 personas","Alberca privada","3 aires acondicionados","Wi-Fi 100 megas","Home office","Asador","Bicicletas","Juegos de mesa","Lavadora","Smart TV","Pet-friendly","Paneles solares"];
-document.getElementById("amen").innerHTML=AMEN.map(a=>`<span>${esc(a)}</span>`).join("");
+const AI=['<path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.3c.6-.2 1.3-.3 2-.3 3.3 0 6 2.7 6 6"/>','<path d="M2 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M7 14V5a2 2 0 0 1 4 0M17 14V5a2 2 0 0 0-4 0M7 8h10M7 11h10"/>','<path d="M12 2v20M4.9 6l14.2 12M19.1 6L4.9 18M9 3l3 3 3-3M9 21l3-3 3 3"/>','<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/>','<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>','<path d="M4 9h16a8 8 0 0 1-16 0zM8 17l-2 5M16 17l2 5M9 6c0-1 1-1.5 1-2.5M13 6c0-1 1-1.5 1-2.5"/>','<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h5l3 8M10 8l2 8h-6M14 5h3"/>','<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>','<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 5.5h2"/>','<rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8M12 18v3"/>','<circle cx="5" cy="11" r="2"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="6" r="2"/><circle cx="19" cy="11" r="2"/><path d="M12 12c-3 0-6 4.5-6 7 0 1.5 1.5 2 3 2 1 0 2-.5 3-.5s2 .5 3 .5c1.5 0 3-.5 3-2 0-2.5-3-7-6-7z"/>','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'];
+const AC=["c-rosa","c-turq","c-amar"];
+document.getElementById("amen").innerHTML=AMEN.map((a,i)=>`<span><i class="ai ${AC[i%3]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AI[i]||""}</svg></i>${esc(a)}</span>`).join("");
 
 const GUIA=E?E.GUIA:[
  ["Llegada y portón",["Llegada desde las 3:00 p.m. Un coanfitrión te recibe y te entrega las llaves de la casa y del portón peatonal.","El portón eléctrico es solo para autos: ábrelo y ciérralo por completo, su mecanismo es delicado. Usa el estacionamiento señalizado."]],
@@ -349,7 +421,7 @@ const GUIA=E?E.GUIA:[
  ["Wi-Fi y TV",["Wi-Fi de 100 megas. Los datos de conexión están en la tarjeta de bienvenida de la casa.","En la Smart TV usa el botón Smart Hub y cierra tu sesión de Netflix u otras apps al salir."]],
  ["Alberca",["Abierta de 8:00 a 22:00. Mide 4 × 2 m y 1 m de profundidad, así que no se permiten clavados, ni subirse al macetero o a las piedras.",["Antes de entrar, enjuágate en la regadera exterior para quitar arena, sudor y bloqueador; usa solo bloqueador natural.","Niñas y niños siempre con un adulto y con salvavidas o flotador; los bebés, con pañal de alberca.","Dentro de la alberca, nada de comida, bebidas, vidrio ni objetos punzocortantes.","No entres después de comer ni si tomaste alcohol."]]],
  ["Arena y trajes de baño",["Quítate la arena en la regadera exterior antes de entrar a la casa o a la alberca, sin dejar correr el agua de más.","Pon a secar tus trajes de baño y toallas al sol: ya secos, la arena se sacude sola y luego puedes lavarlos.","Si queda arena en el baño, deja que seque y recógela con escoba."]],
- ["Tu peludo en casa",["Te prestamos camita, platitos y una toallita para él.","Báñalo en la regadera exterior al volver de la playa. Si quiere chapotear, pide con anticipación su alberca de mascotas."]],
+ ["Tu peludo en casa",["Te prestamos camita y platitos para él.","Báñalo en la regadera exterior al volver de la playa. Si quiere chapotear, pide con anticipación su alberca de mascotas."]],
  ["El día de tu salida",["Salida a las 11:00 a.m. Avísanos la noche anterior a qué hora te vas.","Quita los restos de comida de los trastes y enjuágalos, vacía el refrigerador, saca la basura desde la noche anterior, apaga aires y luces y revisa que no olvides nada. Un anfitrión siempre te despide."]]
 ];
 const para=x=>Array.isArray(x)?`<ul>${x.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:`<p>${esc(x)}</p>`;
@@ -365,8 +437,8 @@ const RULES=E?E.RULES(AB,LGT,DP):[
  ["Convivencia",[
   ["Cuida la casa como tu hogar","Casa Coral no es un hotel: es una casa que compartimos contigo.",AB+"2894","Lo dice Airbnb: reglas fundamentales para huéspedes"],
   ["Sin fiestas ni reuniones","Horario de silencio de 22:00 a 08:00.",AB+"3345","Lo dice Airbnb: política sobre conductas molestas"],
-  ["Cero tolerancia a drogas","Ni drogas, ni estupefacientes, ni actividades ilícitas. Si ocurre, daremos aviso a las autoridades."],
-  ["Fumar solo al aire libre","Excepto en el balcón y el área de lavado."]]],
+  ["Cero tolerancia a drogas y estupefacientes","No se permite consumir, guardar ni vender drogas o estupefacientes, ni realizar actividades ilícitas en la propiedad. Si ocurre, daremos aviso a las autoridades y solicitaremos por medio de Airbnb la cancelación de la reservación y el desalojo inmediato de la propiedad."],
+  ["Zona para fumar","Para que todos disfruten aire limpio, se fuma únicamente en el jardín, junto al asador y la mesa exterior. Dentro de la casa, en el balcón y en el área de lavado, por favor no fumes."]]],
  ["Clima tropical e insectos",[
   ["Trastes y comida","Lava tus trastes después de usarlos y no dejes comida fuera del refri ni croquetas servidas."],
   ["Basura","Sácala en bolsa cerrada al contenedor que está afuera del condominio en cuanto se llene, y siempre la noche anterior a tu salida. El camión pasa diario a las 6:00 a.m."]]],
@@ -401,10 +473,10 @@ const PLAYAS=[
  {n:"Linda",g:"ixtapa",img:"linda",t:"La playa frente al Parque Ecológico Aztlán. Mi mañana ideal: estaciona en la entrada, pedalea la ciclopista entre la selva y, al salir, desayuna frente al mar con el sonido de las olas, la música y el bullicio de las familias. De aquí salen las lanchas a Isla Ixtapa; hay cocos frescos, artesanías y, junto, el cocodrilario.",ok:["Familias","Desayuno frente al mar","Kayak"],pet:true,no:["Revisa banderas"]},
  {n:"El Palmar",g:"ixtapa",img:"palmar",t:"La gran playa de la zona hotelera de Ixtapa: 3 km de arena frente a los hoteles, con paseos en paracaídas, banana y motos acuáticas. Atardeceres preciosos y temporada de tortugas. Mar abierto: revisa las banderas antes de meterte.",ok:["Atardecer","Deportes acuáticos"],pet:true,no:["Mar abierto"]},
  {n:"Troncones",g:"excursion",img:"troncones",t:"Pueblito surfero a 30 minutos: playa casi virgen, olas para todos los niveles y escuelas de surf. Tiene una vibra muy especial, con frecuentes torneos de surf, fiestas en la playa y eventos culturales y musicales. Revisa la agenda: casi siempre hay algo.",ok:["Surf","Eventos","Excursión"],pet:true,no:["Mar abierto"]},
- {n:"Bahía de Papanoa",g:"excursion",img:"papanoa3",cap:"Hamacas en el agua bajo las palapas, en la Bahía de Papanoa",t:"A 1 h 15 del aeropuerto por la carretera costera. La magia está en sus bahías cerradas de agua tranquila: palapas sobre el agua donde comes mariscos y te mecen las hamacas casi tocando el mar. Sube al mirador por la vista y tómate la foto en las letras de colores. Ojo de Agua es playa incluyente.",ok:["Excursión de un día","Agua tranquila","Playa incluyente"],pet:true,no:["En auto"]}
+ {n:"Bahía de Papanoa",g:"excursion",img:"papanoa4",cap:"Hamacas en el agua bajo las palapas, en la Bahía de Papanoa",t:"A 1 h 15 del aeropuerto por la carretera costera. La magia está en sus bahías cerradas de agua tranquila: palapas sobre el agua donde comes mariscos y te mecen las hamacas casi tocando el mar. Sube al mirador por la vista y tómate la foto en las letras de colores. Ojo de Agua es playa incluyente.",ok:["Excursión de un día","Agua tranquila","Playa incluyente"],pet:true,no:["En auto"]}
 ].map((p,i)=>E&&E.PLAYAS[i]?{...p,...E.PLAYAS[i]}:p);
 const pname=p=>E?p.n:/^(Isla|Barra|Bahía|Troncones)/.test(p.n)?p.n:"Playa "+p.n;
-const PF=E?E.PF:[["todas","Todas"],["bahia","En la bahía"],["abierto","Mar abierto"],["ixtapa","Ixtapa"],["excursion","Excursiones"]];
+const PF=E?E.PF:[["todas","Todas"],["bahia","En la bahía"],["abierto","Mar abierto"],["ixtapa","Ixtapa"],["excursion","Excursiones"],["planes","Planes perfectos"]];
 const PPLAN=E?E.PPLAN:{
  todas:{h:"Atardecer en La Ropa",w:"Mi plan favorito, sencillo y perfecto.",s:[["5:30","Sal de casa en taxi o combi rumbo a Playa La Ropa."],["6:00","Busca un lugar frente al mar, quítate los zapatos y siente el agua en los pies."],["6:30","Pide una cerveza fría, un coco o tu bebida favorita y platica sin prisa."],["7:00","El sol se esconde detrás de la bahía: guarda el celular un momento y solo mira."],["Noche","Camina el andador y cena ahí mismo con música."]],n:"Cuando el cielo se pone naranja, entiendes por qué la gente vuelve."},
  bahia:{h:"Mi plan perfecto para Las Gatas",w:"Un día de mar tranquilo, snorkel y comida sin prisa.",s:[["8:00","Desayuno ligero en casa: huevito, fruta y café."],["9:00","Salimos caminando al muelle."],["9:30","Lancha colectiva (unos $100 por persona, regreso 5 pm) o privada ($700 a $800 hasta 10 personas). No pierdas tu boleto."],["10:30","Elige enramada: con tu consumo te prestan baño, regadera y mesa. Solo efectivo."],["11:00","Pide la comida para la 1 o 2 pm y a nadar hasta las 12:30."],["14:00","Comida sin prisa."],["15:00","Mientras baja el sol intenso, camina al final de la playa entre sombra y pececitos o date un masaje frente al mar."],["16:00","Otra hora u hora y media de nadar en esa inmensa alberca sin olas."],["Tarde","Regreso en lancha con el atardecer."]],n:"Lleva zapato acuático: hay piedrecitas de arrecife. Precios de mi última visita; pueden variar."},
@@ -413,7 +485,7 @@ const PPLAN=E?E.PPLAN:{
  excursion:{h:"Día en Barra de Potosí",w:"Pueblo, laguna y comida hecha con calma.",s:[["8:00","En auto: toma la carretera rumbo al aeropuerto y sigue a Barra de Potosí (unos 40 min). En transporte público: son 2 combis, una de casa al aeropuerto y otra del aeropuerto a Barra (franja azul y luego franja verde; confirma con el chofer)."],["9:00","Kayak en la laguna entre manglares y aves."],["11:00","Cocina con una familia local (experiencia de Airbnb) o descansa en una enramada."],["14:00","Tiritas de pescado y pescado a la talla con los pies en la arena."],["17:00","Atardecer en la playa antes de volver."]]}
 };
 const pf=document.getElementById("pf"),pl=document.getElementById("plist"),pp=document.getElementById("pplan");
-const drawP=k=>{chips(pf,PF,k,drawP);pl.innerHTML=PLAYAS.filter(p=>k==="todas"||p.g===k).map(p=>`<article class="card">${media(p,pname(p))}${p.cap?`<p class="cap">${esc(p.cap)}</p>`:""}<div class="in"><h3>${esc(pname(p))}</h3><p>${esc(p.t)}</p>${p.list?`<ul style="margin:8px 0 0;padding-left:20px">${p.list.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}${p.sub?`<p class="sub">${p.sub}</p>`:""}<div class="tags">${p.ok.map(x=>tag(x)).join("")}${tag(p.pet?PET:NOPET,p.pet?"pet":"no")}${p.no.map(x=>tag(x,"no")).join("")}</div><a class="go" href="${maps(pname(p))}">${U.llegar}</a>${p.u?`<a class="go" href="${p.u}">${esc(p.ul)} →</a>`:""}</div></article>`).join("");pp.innerHTML=planBox(PPLAN[k],k==="ixtapa"?"t2":k==="todas"?"t3":"")};
+const drawP=k=>{chips(pf,PF,k,drawP);if(k==="planes"){pl.innerHTML=PF.filter(([x])=>PPLAN[x]).map(([x],i)=>planBox(PPLAN[x],["t3","","t2",""][i%4])).join("");pp.innerHTML="";return}pl.innerHTML=PLAYAS.filter(p=>k==="todas"||p.g===k).map(p=>`<article class="card">${media(p,pname(p))}${p.cap?`<p class="cap">${esc(p.cap)}</p>`:""}<div class="in"><h3>${esc(pname(p))}</h3><p>${esc(p.t)}</p>${p.list?`<ul style="margin:8px 0 0;padding-left:20px">${p.list.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}${p.sub?`<p class="sub">${p.sub}</p>`:""}<div class="tags">${p.ok.map(x=>tag(x)).join("")}${tag(p.pet?PET:NOPET,p.pet?"pet":"no")}${p.no.map(x=>tag(x,"no")).join("")}</div><a class="go" href="${maps(pname(p))}">${U.llegar}</a>${p.u?`<a class="go" href="${p.u}">${esc(p.ul)} →</a>`:""}</div></article>`).join("");pp.innerHTML=planBox(PPLAN[k],k==="ixtapa"?"t2":k==="todas"?"t3":"")};
 drawP("todas");
 
 /* ---------- Planes ---------- */
@@ -434,9 +506,9 @@ const PLANES=[
  {g:"museos",n:"Museo del Coco",img:"museococo",t:"En Coacoyul, rumbo al aeropuerto, junto a un palmar de 70 hectáreas. Conoces la historia del coco en la Costa Grande y todo lo que sale de él: aceite, leche, dulces y bebidas. Tiene tienda, restaurante y bar de coco.",tags:["Familias","En taxi"],q:"Museo del Coco Coacoyul"},
  {g:"museos",n:"Zona arqueológica Xihuacán",img:"xihuacan",t:"En Soledad de Maciel, Petatlán: la antigua ciudad cuitlateca, con juego de pelota y museo de sitio. Plan de medio día.",tags:["Historia"],q:"Zona Arqueológica Xihuacan Soledad de Maciel"}
 ].map((p,i)=>E&&E.PLANES[i]?{...p,...E.PLANES[i]}:p);
-const XF=E?E.XF:[["todo","Todos"],["natura","Naturaleza"],["pueblo","Pueblo"],["museos","Museos y cultura"]];
+const XF=E?E.XF:[["todo","Todos"],["natura","Naturaleza"],["pueblo","Pueblo"],["museos","Museos y cultura"],["perfectos","Mis planes perfectos"]];
 const xf=document.getElementById("xf"),xl=document.getElementById("xlist");
-const drawX=k=>{chips(xf,XF,k,drawX);xl.innerHTML=PLANES.filter(x=>k==="todo"||x.g===k).map(x=>`<article class="card">${media(x,x.n)}${x.cap?`<p class="cap">${esc(x.cap)}</p>`:""}<div class="in"><h3>${esc(x.n)}</h3><p>${esc(x.t)}</p><div class="tags">${x.tags.map(t=>tag(t)).join("")}</div><a class="go" href="${maps(x.q)}">${U.llegar}</a>${x.u?`<a class="go" href="${x.u}">${U.oficial}</a>`:""}${x.dir?`<a class="go" href="#directorio" data-cat="tours">${U.operadores}</a>`:""}</div></article>`).join("")};
+const drawX=k=>{chips(xf,XF,k,drawX);if(k==="perfectos"){xl.innerHTML=Object.values(MP).map(m=>planBox(m[1],m[2])).join("");return}xl.innerHTML=PLANES.filter(x=>k==="todo"||x.g===k).map(x=>`<article class="card">${media(x,x.n)}${x.cap?`<p class="cap">${esc(x.cap)}</p>`:""}<div class="in"><h3>${esc(x.n)}</h3><p>${esc(x.t)}</p><div class="tags">${x.tags.map(t=>tag(t)).join("")}</div><a class="go" href="${maps(x.q)}">${U.llegar}</a>${x.u?`<a class="go" href="${x.u}">${U.oficial}</a>`:""}${x.dir?`<a class="go" href="#directorio" data-cat="tours">${U.operadores}</a>`:""}</div></article>`).join("")};
 drawX("todo");
 const MP=E?E.MP:{
  bici:["Bici y desayuno",{h:"Bici en el Parque Aztlán",w:"Para soltar el estrés con el que llegaste.",s:[["7:00","Sube las bicis de la casa al auto y maneja a Ixtapa (20 min)."],["7:30","Estaciónate en la entrada de Playa Linda, junto al Oxxo, y entra al parque."],["7:45","Pedalea la ciclopista hasta la otra entrada y de regreso, saludando a los tejones."],["9:00","Desayuno frente al mar en Playa Linda, con las olas y la música."],["10:30","Si te quedan ganas, lancha a Isla Ixtapa."]],n:"Lleva agua, gorra y repelente. No alimentes a los animales."}],
@@ -449,7 +521,7 @@ drawM("bici");
 
 /* ---------- Directorio ---------- */
 const D=(window.DIRECTORIO||[]).filter(p=>p&&p.mostrar!==false);
-const DF=(E?E.DF:[["todo","Todo"],["comer","Comer"],["domicilio","A domicilio"],["noche","De noche"],["tours","Tours"],["mercados","Mercados"],["servicios","Servicios"]]).filter(([k])=>k==="todo"||D.some(p=>p.cat===k));
+const DF=(E?E.DF:[["todo","Todo"],["fav","Favoritos de Erika"],["comer","Comer"],["domicilio","A domicilio"],["noche","De noche"],["tours","Tours"],["mercados","Mercados"],["servicios","Servicios"]]).filter(([k])=>k==="todo"||k==="fav"||D.some(p=>p.cat===k));
 const df=document.getElementById("df"),dl=document.getElementById("dlist"),q=document.getElementById("q");
 let cat="todo";
 const num=t=>String(t||"").replace(/\D/g,"");
@@ -457,15 +529,28 @@ const fmt=t=>num(t).replace(/(\d{3})(\d{3})(\d{4})/,"$1 $2 $3");
 const HR=E?E.HR:[["todo","Todo el día"],["desayuno","Desayuno"],["comida","Comida"],["cena","Cena"],["cafe","Café y snacks"],["tacos","Taquerías"],["bar","Bares"]];
 const HL=Object.fromEntries(HR);
 const dh=document.getElementById("dh");let hr="todo";
-const FOOD=["todo","comer","domicilio","noche","mercados"];
-const card=p=>`<article class="prov"><h3>${esc(p.nombre)}</h3><div class="meta">${p.google?`<span class="rate">${star}${esc(p.google)}</span><span>${esc(p.resenas)} ${U.resenas}</span>`:""}${p.h?`<span>${esc(p.h.map(x=>HL[x]).join(" · "))}</span>`:""}${p.zona?`<span>${esc(p.zona)}</span>`:""}</div><p style="margin:6px 0 0">${esc(tq(p))}</p>${p.erika||p.pet||p.llevar?`<div class="tags">${p.erika?tag(U.fav,"fav"):""}${p.llevar?tag(U.llevar):""}${p.pet?tag(U.pet,"pet"):""}</div>`:""}<div class="acts">${num(p.tel)?`<a class="go" href="tel:+52${num(p.tel)}">${U.llamar} ${esc(fmt(p.tel))}</a>`:""}${num(p.wa)?`<a class="go" href="https://wa.me/52${num(p.wa)}">WhatsApp</a>`:""}${/^https?:\/\//.test(p.url||"")?`<a class="go" href="${esc(p.url)}">${U.sitio}</a>`:""}${p.zona?`<a class="go" href="${maps(p.nombre+" "+p.zona+", Zihuatanejo")}">${U.mapa}</a>`:""}</div></article>`;
+const FOOD=["todo","fav","comer","domicilio","noche","mercados"];
+const acts=p=>`${num(p.tel)?`<a href="tel:+52${num(p.tel)}">${U.llamar} ${esc(fmt(p.tel))}</a>`:""}${num(p.wa)?`<a class="alt" href="https://wa.me/52${num(p.wa)}">WhatsApp</a>`:""}${/^https?:\/\//.test(p.url||"")?`<a class="alt" href="${esc(p.url)}">${U.sitio}</a>`:""}${p.zona?`<a class="alt" href="${maps(p.nombre+" "+p.zona+", Zihuatanejo")}">${U.mapa}</a>`:""}`;
+const meta=p=>`<div class="meta">${p.google?`<span class="rate">${star}${esc(p.google)}</span><span>${esc(p.resenas)} ${U.resenas}</span>`:""}${p.h?`<span>${esc(p.h.map(x=>HL[x]).join(" · "))}</span>`:""}${p.zona?`<span>${esc(p.zona)}</span>`:""}</div>`;
+const ptags=p=>p.erika||p.pet||p.llevar?`<div class="tags">${p.erika?tag(U.fav,"fav"):""}${p.llevar?tag(U.llevar):""}${p.pet?tag(U.pet,"pet"):""}</div>`:"";
+const card=p=>`<article class="prov" data-i="${D.indexOf(p)}" tabindex="0"><h3>${esc(p.nombre)}</h3>${meta(p)}<p class="q1">${esc(tq(p))}</p>${ptags(p)}<span class="more">${U.mas}</span></article>`;
+const sh=document.getElementById("sh"),shin=document.getElementById("shin");
+const openSheet=p=>{shin.innerHTML=`<button class="xbtn" id="shx" aria-label="${U.cerrar}">×</button><h3>${esc(p.nombre)}</h3>${meta(p)}<p>${esc(tq(p))}</p>${ptags(p)}<div class="big">${acts(p)}</div>`;sh.classList.add("on");document.body.style.overflow="hidden";document.getElementById("shx").focus()};
+const closeSheet=()=>{sh.classList.remove("on");document.body.style.overflow=""};
+sh.onclick=e=>{if(e.target===sh||e.target.id==="shx")closeSheet()};
+dl.onclick=e=>{if(e.target.closest("a"))return;const a=e.target.closest(".prov");if(a)openSheet(D[+a.dataset.i])};
+dl.onkeydown=e=>{if(e.key==="Enter"){const a=e.target.closest(".prov");if(a)openSheet(D[+a.dataset.i])}};
+document.getElementById("sug").innerHTML=U.sug.map(x=>`<button class="chip" data-s="${esc(x)}">${esc(x)}</button>`).join("");
+document.getElementById("sug").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;q.value=b.dataset.s;drawD("todo")};
 const tq=p=>E&&p.que_en||p.que;
 const drawH=k=>{hr=k;drawD()};
-const drawD=k=>{cat=k||cat;chips(df,DF,cat,drawD);const s=q.value.trim().toLowerCase();
+const drawD=k=>{cat=k||cat;chips(df,DF,cat,drawD);const s=q.value.trim().toLowerCase();const inCat=p=>cat==="todo"||(cat==="fav"?p.erika:p.cat===cat);
  const useH=FOOD.includes(cat);dh.style.display=useH?"":"none";if(!useH)hr="todo";
- const hs=HR.filter(([x])=>x==="todo"||D.some(p=>(cat==="todo"||p.cat===cat)&&p.h&&p.h.includes(x)));
+ const hs=HR.filter(([x])=>x==="todo"||D.some(p=>inCat(p)&&p.h&&p.h.includes(x)));
  if(!hs.some(([x])=>x===hr))hr="todo";chips(dh,hs,hr,drawH);
- const rows=D.filter(p=>(cat==="todo"||p.cat===cat)&&(hr==="todo"||(p.h||[]).includes(hr))&&(!s||[p.nombre,tq(p),p.zona,(p.h||[]).map(x=>HL[x]).join(" ")].join(" ").toLowerCase().includes(s)));
+ const sw=s.split(/\s+/).filter(Boolean);
+ const hay=p=>[p.nombre,tq(p),p.que,p.zona,(p.h||[]).map(x=>HL[x]).join(" "),p.pet?"pet-friendly mascotas pets":"",p.cat==="domicilio"?"a domicilio delivery":"",p.cat==="noche"?"bar música en vivo music":"",p.erika?"favorito erika":""].join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ const rows=D.filter(p=>inCat(p)&&(hr==="todo"||(p.h||[]).includes(hr))&&(!sw.length||sw.every(w=>hay(p).includes(w.normalize("NFD").replace(/[\u0300-\u036f]/g,"")))));
  if(!rows.length){dl.innerHTML=`<p class="empty">${U.vacio}</p>`;return}
  if(useH&&hr==="todo"&&!s){const order=HR.slice(1).map(x=>x[0]);
   const grp=order.map(g=>[g,rows.filter(p=>p.h&&p.h[0]===g)]).filter(x=>x[1].length);
@@ -478,7 +563,7 @@ document.onclick=e=>{const a=e.target.closest("[data-cat]");if(a)drawD(a.dataset
 
 /* ---------- Historias ---------- */
 const ST=[
- {r:"El rey",img:"st_rey",v:"rey",h:"El capricho del rey",t:"Cuenta la leyenda que Calzontzin, rey purépecha, se enamoró de Las Gatas y mandó levantar, piedra por piedra, un rompeolas para que sus princesas se bañaran a salvo de las olas y de los tiburones gata.",d:"Hoy su escultura mira la bahía al final del nuevo andador del Capricho del Rey."},
+ {r:"El rey",img:"st_rey",v:"rey2",h:"El capricho del rey",t:"Cuenta la leyenda que Calzontzin, rey purépecha, se enamoró de Las Gatas y mandó levantar, piedra por piedra, un rompeolas para que sus princesas se bañaran a salvo de las olas y de los tiburones gata.",d:"Hoy su escultura mira la bahía al final del nuevo andador del Capricho del Rey."},
  {r:"Zihua",img:"st_mujer",h:"Lugar de mujeres",t:"Antes de los españoles, este lugar se llamaba Cihuatlán: en náhuatl, lugar de mujeres. Se cuenta que aquí vivía una comunidad guiada por mujeres. Los españoles, al verla tan pequeña, le añadieron un diminutivo y nació Zihuatanejo.",d:"Busca las esculturas de bronce del centro: muchas honran a la mujer de la costa."},
  {r:"¡Zanka!",img:"st_zanka",h:"¿Qué hay, primo?",t:"Zanka es como se saluda en Zihua, algo así como decir ¿qué hay, primo? Y así, con cariño, se les dice a los de aquí. Vivir Zihua como local es caminar el centro, comer en el mercado y saludar a todos.",d:"Practícalo: di «¡Zanka!» al entrar a una fonda y mira la sonrisa que te regresan."},
  {r:"La Ropa",img:"ropa2",h:"Vamos a la ropa",t:"Cuando la playa era virgen, naufragó frente a ella un barco que llevaba sedas y ropa. Las prendas quedaron esparcidas en la arena y la gente se decía: vamos a la ropa. Y literal, iban por la ropa.",d:"Hoy vas por el atardecer: es de los más bonitos de la bahía."},
@@ -486,8 +571,8 @@ const ST=[
  {r:"Tortugas",img:"tortugas",v:"tortugas",h:"Las tortugas de La Ropa",t:"Caminando de noche en La Ropa he visto más de diez tortugas desovar en una sola noche. Meses después, las crías corren solitas hacia el mar, como estas que vimos nacer y liberar. Un espectáculo sin nombre.",d:"Liberaciones al atardecer, de finales de octubre a diciembre."},
  {r:"Aztlán",img:"tejones",h:"Los tejones de la ciclopista",t:"En el Parque Ecológico Aztlán los tejones cruzan en familia, con la cola levantada como antenas, y no le tienen miedo a nadie. Pedalear entre ellos, con la selva encima y el mar al final del camino, es de esas cosas que quieres repetir.",d:"Míralos sin darles de comer."},
  {r:"Cine",img:"atardecer",h:"El sueño de Andy",t:"En Sueños de fuga, después de veinte años encerrado, Andy solo pensaba en un lugar: Zihuatanejo, un pueblo junto al Pacífico, cálido y sin memoria, donde empezar de nuevo. Muchos viajeros llegan buscando ese sueño… y lo encuentran en cada atardecer.",d:"«Dicen que el Pacífico no tiene memoria.» Andy Dufresne"},
- {r:"Pozole",img:"pozole",h:"Jueves pozolero",t:"Guerrero es tierra de maíz: aquí, en la cuenca del Balsas, se domesticó hace unos 9,000 años. Por eso el pozole es casi sagrado, y el jueves es su día. El verde es el de aquí: caldo espeso de pepita de calabaza, tomate verde y hierbas, servido con chicharrón, aguacate, orégano y limón.",d:"Pide el verde. Y su mezcalito."},
- {r:"Peludos",img:"schnauzer",top:true,h:"Aquí también vacacionan",t:"Casa Coral es pet-friendly: te prestamos su camita, sus platitos y una toallita. Hay playas donde puede correr kilómetros, atardeceres para verlos juntos y lugares que lo reciben con gusto. Él también se merece estas vacaciones.",d:"Casi todas las playas lo reciben, igual que el Mercadito Zanka. Solo La Ropa, Las Gatas e Isla Ixtapa no."}
+ {r:"Pozole",img:"pozole2",h:"Jueves pozolero",t:"Guerrero es tierra de maíz: aquí, en la cuenca del Balsas, se domesticó hace unos 9,000 años. Por eso el pozole es casi sagrado, y el jueves es su día. El verde es el de aquí: caldo espeso de pepita de calabaza, tomate verde y hierbas, servido con chicharrón, aguacate, orégano y limón.",d:"Pide el verde. Y su mezcalito."},
+ {r:"Peludos",img:"st_peludo",top:true,h:"Aquí también vacacionan",t:"Casa Coral es pet-friendly: te prestamos su camita y sus platitos. Hay playas donde puede correr kilómetros, atardeceres para verlos juntos y lugares que lo reciben con gusto. Él también se merece estas vacaciones.",d:"Casi todas las playas lo reciben, igual que el Mercadito Zanka. Solo La Ropa, Las Gatas e Isla Ixtapa no."}
 ].map((p,i)=>E&&E.ST[i]?{...p,...E.ST[i]}:p);
 document.getElementById("rings").innerHTML=ST.map((s,i)=>`<button class="ring" data-i="${i}"><i><b style="${s.img?`background-image:url(img/${s.img}.jpg)`:"background:linear-gradient(160deg,#e0a91a,#e8506a)"}"></b></i>${esc(s.r)}</button>`).join("");
 const sv=document.getElementById("sv"),bars=document.getElementById("svbars"),bg=document.getElementById("svbg"),vv=document.getElementById("svv");
@@ -497,7 +582,7 @@ let cur=0,timer=null,lastFocus=null;
 const close=()=>{clearTimeout(timer);vv.pause();sv.classList.remove("on");document.body.style.overflow="";if(lastFocus)lastFocus.focus()};
 const show=i=>{if(i<0)i=0;if(i>=ST.length){close();return}cur=i;const s=ST[i];
  document.querySelectorAll(".ring")[i].classList.add("seen");
- bg.style.backgroundImage=s.img?`url(img/${s.img}.jpg)`:"";bg.style.backgroundSize=s.top?"100% auto":"";bg.style.backgroundPosition=s.top?"center top":"";bg.style.backgroundColor=s.top?"#1c1c1e":"";bg.classList.toggle("nophoto",!s.img);
+ bg.style.backgroundImage=s.img?`url(img/${s.img}.jpg)`:"";bg.style.backgroundPosition=s.top?"center 85%":"";sv.classList.toggle("tt",!!s.top);bg.classList.toggle("nophoto",!s.img);
  if(s.v){vv.src=`img/v_${s.v}.mp4`;vv.style.display="block";vv.play().catch(()=>{})}else{vv.pause();vv.removeAttribute("src");vv.style.display="none"}
  document.getElementById("svk").textContent=`${i+1} ${U.de} ${ST.length} · ${s.r}`;document.getElementById("svh").textContent=s.h;document.getElementById("svt").textContent=s.t;
  const d=document.getElementById("svd");d.textContent=s.d||"";d.style.display=s.d?"inline-block":"none";
@@ -510,6 +595,16 @@ document.getElementById("rings").onclick=e=>{const b=e.target.closest(".ring");i
 document.getElementById("svn").onclick=()=>show(cur+1);document.getElementById("svp").onclick=()=>show(cur-1);document.getElementById("svx").onclick=close;
 onkeydown=(e=>{if(!sv.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
 
+/* ---------- Emergencias ---------- */
+const SO=U.sos;
+document.getElementById("sos").innerHTML=`<h3>${esc(SO.t)}</h3><p class="note" style="margin:4px 0 10px">${esc(SO.p)}</p><div class="row host"><div><b>${esc(SO.host)}</b><small>${esc(SO.hostd)}</small></div><a href="tel:+527712182224">${SO.llamar} 771 218 2224</a><a class="wa" href="https://wa.me/527712182224">WhatsApp</a></div>`+SO.list.map(([n,t,d])=>`<div class="row"><div><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:""}</div><a href="tel:${n.length>4?"+52"+n:n}">${SO.llamar} ${esc(n.length>4?fmt(n):n)}</a></div>`).join("");
+/* ---------- Reglas al abrir por primera vez ---------- */
+const RS=U.rules,rs=document.getElementById("rs");
+document.getElementById("rsin").innerHTML=`<span class="script">${esc(RS.t)}</span><p style="margin:0">${esc(RS.p)}</p><ul>${RS.items.map((x,i)=>`<li><b>${i+1}</b><span>${esc(x)}</span></li>`).join("")}</ul><div class="big"><a href="#reglas" id="rsgo">${esc(RS.ver)}</a><a class="alt" href="#" id="rsok">${esc(RS.ok)}</a></div>`;
+const rsDone=()=>{rs.classList.remove("on");document.body.style.overflow="";try{localStorage.setItem("cc_rules","1")}catch(e){}};
+document.getElementById("rsgo").onclick=()=>rsDone();document.getElementById("rsok").onclick=e=>{e.preventDefault();rsDone()};
+rs.onclick=e=>{if(e.target===rs)rsDone()};
+document.getElementById("up").innerHTML=`<span aria-hidden="true">↑</span> ${esc(U.subir)}`;
 };
 /* ---------- Idioma ---------- */
 const saved=(()=>{try{return localStorage.getItem("cc_lang")}catch(e){return null}})();
@@ -524,10 +619,16 @@ const route=()=>{let k=location.hash.slice(1)||"inicio",anchor=null;
  document.querySelectorAll("nav.bar a").forEach(a=>{if(a.getAttribute("href")==="#"+k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(anchor)anchor.scrollIntoView();else if(location.hash)document.querySelector("main").scrollIntoView()};
 addEventListener("hashchange",route);
+const upb=document.getElementById("up");
+const upTarget=()=>{const v=document.querySelector(".view.on");return v&&(v.querySelector(".chips")||v)};
+addEventListener("scroll",()=>{const t=upTarget();upb.classList.toggle("on",!!t&&t.getBoundingClientRect().bottom<-200)},{passive:true});
+upb.onclick=()=>{const t=upTarget();if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-12,behavior:"smooth"})};
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;["lb","sh","rs"].forEach(id=>{const o=document.getElementById(id);if(o.classList.contains("on")){o.classList.remove("on","z");document.body.style.overflow=""}})});
 const h0=location.hash.slice(1);
 LANG=h0==="en"||h0==="es"?h0:saved||((navigator.language||"es").toLowerCase().startsWith("es")?"es":"en");
 if(h0==="en"||h0==="es")try{localStorage.setItem("cc_lang",LANG)}catch(e){}
 build(LANG);route();
+try{if(!localStorage.getItem("cc_rules")){setTimeout(()=>{document.getElementById("rs").classList.add("on");document.body.style.overflow="hidden"},900)}}catch(e){}
 }
 </script>
 </body>
