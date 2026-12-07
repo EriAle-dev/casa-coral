@@ -83,17 +83,42 @@ dialog::backdrop{background:#0b2b2b80}
 .acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;font-weight:800;text-decoration:none;background:var(--tq);color:#fff}
 .acts a.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:var(--soft)}
-.pie{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
-.pie .wrap{display:flex;gap:2px;justify-content:space-between;align-items:stretch}
-.pie a,.pie button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;min-width:0;border:0;background:none;color:var(--soft);font:700 12px/1.1 "Nunito Sans",sans-serif;text-decoration:none;border-radius:12px;padding:4px 2px;white-space:nowrap}
-.pie svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pie a:hover,.pie button:hover{color:var(--ink);background:var(--tint)}
-.pie a[aria-current]{color:var(--tq)}
-.pie .back{flex:.8}
-@media(max-width:400px){.pie a span,.pie button span{font-size:11px}}
-body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:no-preference){.boat{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(3px)}}}
 </style>
+<style> va en <head>. 2) El <svg> de símbolos, el botón
+  .cc-back y el <nav> van justo antes de <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="cc-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></symbol>
+ <symbol id="cc-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12z"/><path d="M10 21v-6h4v6"/></symbol>
+ <symbol id="cc-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><circle cx="16" cy="7" r="3"/></symbol>
+ <symbol id="cc-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+ <symbol id="cc-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></symbol>
+ <symbol id="cc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+</svg>
+
+<a class="cc-back" href="../" onclick="if(history.length>1&&document.referrer){history.back();return false}"><svg><use href="#cc-arrow"/></svg>Regresar</a>
+
+<nav class="cc-bar" aria-label="Secciones de Casa Coral">
+ <a href="../#inicio"><svg><use href="#cc-home"/></svg>Inicio</a>
+ <a href="../#casa"><svg><use href="#cc-house"/></svg>Mi casa</a>
+ <a href="../#playas"><svg><use href="#cc-wave"/></svg>Playas</a>
+ <a href="../#planes"><svg><use href="#cc-compass"/></svg>Planes</a>
+ <a href="../#directorio"><svg><use href="#cc-list"/></svg>Comer</a>
+</nav>
+</body>.
+  3) Agrega al <body> padding-bottom: calc(78px + env(safe-area-inset-bottom)).
+  4) Pon class="on" en el <a> de la sección actual si aplica (no aplica aquí).
+  Dentro de un artifact de Claude los enlaces ../ no funcionan; ahí
+  usa los enlaces absolutos a https://eriale-dev.github.io/casa-coral/
+============================================================ -->
+<style>
+.cc-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid #ece7df;display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);font-family:Montserrat,system-ui,sans-serif}
+.cc-bar a{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 10px;text-decoration:none;color:#6b6b70;font-size:12px;font-weight:600}
+.cc-bar svg{width:23px;height:23px}
+.cc-bar a.on{color:#e8506a}
+.cc-back{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:50;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px 0 12px;border:0;border-radius:99px;background:rgba(255,255,255,.95);color:#1c1c1e;font:700 14px Montserrat,system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.14);cursor:pointer;text-decoration:none}
+.cc-back svg{width:18px;height:18px}
+</style>
+<style>body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}.hero .t{padding-top:calc(64px + env(safe-area-inset-top))}</style>
 </head>
 <body>
 <header class="hero">
@@ -147,17 +172,6 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 </div></main>
 
 <footer class="band"><div class="wrap">Casa Coral · Zihuatanejo, Guerrero. Horarios sujetos a cambio, confirma con el organizador.</div></footer>
-
-<nav class="pie" aria-label="Navegación"><div class="wrap">
-  <button class="back" id="atras" type="button" aria-label="Regresar a la página anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Atrás</span></button>
-  <a href="../#inicio"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>Inicio</span></a>
-  <a href="../#casa"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8"/><path d="M9 21v-6h6v6"/><path d="M5 10v11h14V10"/></svg><span>Mi casa</span></a>
-  <a href="../#playas"><svg viewBox="0 0 24 24"><path d="M2 15c3 0 3-2 5-2s2 2 5 2 3-2 5-2 2 2 5 2"/><path d="M2 19c3 0 3-2 5-2s2 2 5 2 3-2 5-2 2 2 5 2"/><circle cx="16" cy="7" r="3"/></svg><span>Playas</span></a>
-  <a href="../#planes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Planes</span></a>
-  <a href="../#directorio"><svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10"/><path d="M17 3c-2 1-3 4-3 7h3v11"/></svg><span>Comer</span></a>
-  <a href="./" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Agenda</span></a>
-  <a href="../transporte/"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 20l-1 1M16 20l1 1"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg><span>Moverte</span></a>
-</div></nav>
 
 <dialog id="dlg" aria-labelledby="dt">
   <div class="dh"><div style="flex:1"><h3 class="script" id="dt"></h3><p id="dd"></p></div><button class="x" id="cx" aria-label="Cerrar">×</button></div>
@@ -264,7 +278,6 @@ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 addEventListener("keydown",e=>{if(dlg.open)return;if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)});
 addEventListener("hashchange",()=>{fromHash();render()});
 fromHash();render();
-document.getElementById("atras").onclick=()=>{let mismo=false;try{mismo=document.referrer&&new URL(document.referrer).origin===location.origin}catch(_){}if(mismo&&history.length>1)history.back();else location.href="../#inicio"};
 /* Si junto a la página hay un events.json (generado desde Google Calendar y la revisión semanal), se usa ese */
 fetch("events.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){indexar(j);render()}}).catch(()=>{});
 }
