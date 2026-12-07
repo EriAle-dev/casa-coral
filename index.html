@@ -202,7 +202,6 @@ footer .script{font-size:34px;color:var(--ink)}
 .gal figure.act{transform:translateY(-4px)}
 .gal figure.act img,.gal figure.act video{box-shadow:0 18px 38px rgba(28,28,30,.24)}
 .vw{position:relative}
-.snd{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 14px;border:0;border-radius:99px;background:rgba(255,255,255,.94);color:var(--ink);font:700 13px Montserrat,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.2);cursor:pointer}
 .gal video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block;background:#111}
 .gal figcaption{text-align:center}
 .prov{padding:0;overflow:hidden;cursor:default}
@@ -421,17 +420,16 @@ const planBox=(p,cls)=>`<div class="tip ${cls||""}"><span class="script">${esc(p
 const AB=E?"https://www.airbnb.com/help/article/":"https://www.airbnb.mx/help/article/";
 
 /* ---------- Casa ---------- */
-const FOTOS=[["sala","Sala con aire acondicionado"],["alberca3","Tu alberca privada"],["frente","Tu cajón de estacionamiento: si no lo usas para el auto, es un segundo patio para descansar de día"],["recamara","Recámara principal con balcón"],["v_reel","Recorrido de la alberca al patio trasero, con música"],["cocina3","Cocina con licuadora, cafetera y microondas"],["cocina","Cocina y comedor"],["asador2","Asador para tu parrillada"],["recamara2","Segunda recámara"],["regadera","Baño completo"],["balcon","Vista desde el balcón"],["bici","Bicicletas con canastita para pasear"],["paneles","Paneles solares: energía limpia para tu estancia"]].map((x,i)=>E?[x[0],E.FOTOS[i]||x[1]]:x);
+const FOTOS=[["sala","Sala con aire acondicionado"],["v_reel2","Recorrido de la alberca al patio trasero"],["alberca3","Tu alberca privada"],["frente","Tu cajón de estacionamiento: si no lo usas para el auto, es un segundo patio para descansar de día"],["recamara","Recámara principal con balcón"],["cocina3","Cocina con licuadora, cafetera y microondas"],["cocina","Cocina y comedor"],["asador2","Asador para tu parrillada"],["recamara2","Segunda recámara"],["regadera","Baño completo"],["balcon","Vista desde el balcón"],["bici","Bicicletas con canastita para pasear"],["paneles","Paneles solares: energía limpia para tu estancia"]].map((x,i)=>E?[x[0],E.FOTOS[i]||x[1]]:x);
 const PH=FOTOS.filter(x=>!x[0].startsWith("v_"));
-document.getElementById("gal").innerHTML=FOTOS.map(([f,c])=>f.startsWith("v_")?`<figure class="vf"><div class="vw"><video src="img/${f}.mp4" poster="img/reel.jpg" muted loop playsinline preload="none" aria-label="${esc(c)}"></video><button class="snd" type="button" aria-pressed="false">${U.sonido}</button></div><figcaption>${esc(c)}</figcaption></figure>`:`<figure><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy" data-g="${PH.findIndex(x=>x[0]===f)}"><figcaption>${esc(c)}</figcaption></figure>`).join("");
+document.getElementById("gal").innerHTML=FOTOS.map(([f,c])=>f.startsWith("v_")?`<figure class="vf"><div class="vw"><video src="img/${f}.mp4" poster="img/reel.jpg" muted autoplay loop playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="metadata" aria-label="${esc(c)}"></video></div><figcaption>${esc(c)}</figcaption></figure>`:`<figure><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy" data-g="${PH.findIndex(x=>x[0]===f)}"><figcaption>${esc(c)}</figcaption></figure>`).join("");
 const galEl=document.getElementById("gal");let gcur=0;
 const gfig=()=>[...galEl.children];
 const gmark=()=>{const r=galEl.getBoundingClientRect(),cx=r.left+r.width/2;let best=0,bd=1e9;gfig().forEach((f,i)=>{const fr=f.getBoundingClientRect(),d=Math.abs(fr.left+fr.width/2-cx);if(d<bd){bd=d;best=i}});gcur=best;gfig().forEach((f,i)=>{f.classList.toggle("act",i===best);const v=f.querySelector("video");if(!v)return;if(i===best){if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()})};
 let gt=null;galEl.onscroll=()=>{cancelAnimationFrame(gt);gt=requestAnimationFrame(gmark)};
 const gto=i=>{const f=gfig()[Math.max(0,Math.min(gfig().length-1,i))];if(f)galEl.scrollTo({left:f.offsetLeft-(galEl.clientWidth-f.offsetWidth)/2,behavior:"smooth"})};
 document.getElementById("gp").onclick=()=>gto(gcur-1);document.getElementById("gn").onclick=()=>gto(gcur+1);
-requestAnimationFrame(()=>{const f=gfig()[1];if(f)galEl.scrollLeft=f.offsetLeft-(galEl.clientWidth-f.offsetWidth)/2;gmark()});
-galEl.addEventListener("click",e=>{const b=e.target.closest(".snd");if(!b)return;e.stopPropagation();const v=b.parentElement.querySelector("video");const on=v.muted;v.volume=.12;v.muted=!on;if(on&&v.paused)v.play().catch(()=>{});b.setAttribute("aria-pressed",on);b.textContent=on?U.sonidoOff:U.sonido},true);
+const gcenter=window.gcenter=()=>requestAnimationFrame(()=>{if(!galEl.offsetParent)return;const f=gfig()[1];if(f)galEl.scrollLeft=f.offsetLeft-(galEl.clientWidth-f.offsetWidth)/2;gmark()});gcenter();
 const lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg");let lbi=0;
 const lbShow=i=>{lbi=(i+PH.length)%PH.length;lb.classList.remove("z");lbimg.src=`img/${PH[lbi][0]}.jpg`;lbimg.alt=PH[lbi][1];document.getElementById("lbcap").textContent=PH[lbi][1]};
 galEl.onclick=e=>{const im=e.target.closest("img[data-g]");if(!im)return;const fi=gfig().indexOf(im.closest("figure"));if(fi!==gcur){gto(fi);return}lbShow(+im.dataset.g);lb.classList.add("on");document.body.style.overflow="hidden"};
@@ -597,16 +595,16 @@ document.onclick=e=>{const a=e.target.closest("[data-cat]");if(a)drawD(a.dataset
 
 /* ---------- Historias ---------- */
 const ST=[
- {r:"El rey",img:"st_rey",v:"rey2",h:"El capricho del rey",t:"Cuenta la leyenda que Calzontzin, rey purépecha, se enamoró de Las Gatas y mandó levantar, piedra por piedra, un rompeolas para que sus princesas se bañaran a salvo de las olas y de los tiburones gata.",d:"Hoy su escultura mira la bahía al final del nuevo andador del Capricho del Rey."},
+ {r:"El rey",img:"st_rey",v:"rey3",ms:13500,h:"El capricho del rey",t:"Cuenta la leyenda que Calzontzin, rey purépecha, se enamoró de Las Gatas y mandó levantar, piedra por piedra, un rompeolas para que sus princesas se bañaran a salvo de las olas y de los tiburones gata.",d:"Hoy su escultura mira la bahía al final del nuevo andador del Capricho del Rey."},
  {r:"Zihua",img:"st_mujer",h:"Lugar de mujeres",t:"Antes de los españoles, este lugar se llamaba Cihuatlán: en náhuatl, lugar de mujeres. Se cuenta que aquí vivía una comunidad guiada por mujeres. Los españoles, al verla tan pequeña, le añadieron un diminutivo y nació Zihuatanejo.",d:"Busca las esculturas de bronce del centro: muchas honran a la mujer de la costa."},
  {r:"¡Zanka!",img:"st_zanka",h:"¿Qué hay, primo?",t:"Zanka es como se saluda en Zihua, algo así como decir ¿qué hay, primo? Y así, con cariño, se les dice a los de aquí. Vivir Zihua como local es caminar el centro, comer en el mercado y saludar a todos.",d:"Practícalo: di «¡Zanka!» al entrar a una fonda y mira la sonrisa que te regresan."},
  {r:"La Ropa",img:"ropa2",h:"Vamos a la ropa",t:"Cuando la playa era virgen, naufragó frente a ella un barco que llevaba sedas y ropa. Las prendas quedaron esparcidas en la arena y la gente se decía: vamos a la ropa. Y literal, iban por la ropa.",d:"Hoy vas por el atardecer: es de los más bonitos de la bahía."},
- {r:"La Madera",img:"madera",h:"El puerto de las maderas",t:"En los años 20, en Playa La Madera se preparaban y cargaban cedro, parota, granadillo y bocote para exportar y construir barcos. De ahí su nombre.",d:"Llegas caminando desde casa por el Paseo del Pescador."},
+ {r:"La Madera",img:"madera2",h:"El puerto de las maderas",t:"En los años 20, en Playa La Madera se preparaban y cargaban cedro, parota, granadillo y bocote para exportar y construir barcos. De ahí su nombre.",d:"Llegas caminando desde casa por el Paseo del Pescador."},
  {r:"Tortugas",img:"tortugas",v:"tortugas",h:"Las tortugas de La Ropa",t:"Caminando de noche en La Ropa he visto más de diez tortugas desovar en una sola noche. Meses después, las crías corren solitas hacia el mar, como estas que vimos nacer y liberar. Un espectáculo sin nombre.",d:"Liberaciones al atardecer, de finales de octubre a diciembre."},
  {r:"Aztlán",img:"tejones",h:"Los tejones de la ciclopista",t:"En el Parque Ecológico Aztlán los tejones cruzan en familia, con la cola levantada como antenas, y no le tienen miedo a nadie. Pedalear entre ellos, con la selva encima y el mar al final del camino, es de esas cosas que quieres repetir.",d:"Míralos sin darles de comer."},
  {r:"Cine",img:"atardecer",h:"El sueño de Andy",t:"En Sueños de fuga, después de veinte años encerrado, Andy solo pensaba en un lugar: Zihuatanejo, un pueblo junto al Pacífico, cálido y sin memoria, donde empezar de nuevo. Muchos viajeros llegan buscando ese sueño… y lo encuentran en cada atardecer.",d:"«Dicen que el Pacífico no tiene memoria.» Andy Dufresne"},
  {r:"Pozole",img:"pozole2",h:"Jueves pozolero",t:"Guerrero es tierra de maíz: aquí, en la cuenca del Balsas, se domesticó hace unos 9,000 años. Por eso el pozole es casi sagrado, y el jueves es su día. El verde es el de aquí: caldo espeso de pepita de calabaza, tomate verde y hierbas, servido con chicharrón, aguacate, orégano y limón.",d:"Pide el verde. Y su mezcalito."},
- {r:"Peludos",img:"st_peludo2",pos:"22% top",h:"Aquí también vacacionan",t:"Casa Coral es pet-friendly: te prestamos su camita y sus platitos. Hay playas donde puede correr kilómetros, atardeceres para verlos juntos y lugares que lo reciben con gusto. Él también se merece estas vacaciones.",d:"Casi todas las playas lo reciben, igual que el Mercadito Zanka. Solo La Ropa, Las Gatas e Isla Ixtapa no."}
+ {r:"Peludos",img:"st_peludo3",pos:"62% top",h:"Aquí también vacacionan",t:"Casa Coral es pet-friendly: te prestamos su camita y sus platitos. Hay playas donde puede correr kilómetros, atardeceres para verlos juntos y lugares que lo reciben con gusto. Él también se merece estas vacaciones.",d:"Casi todas las playas lo reciben, igual que el Mercadito Zanka. Solo La Ropa, Las Gatas e Isla Ixtapa no."}
 ].map((p,i)=>E&&E.ST[i]?{...p,...E.ST[i]}:p);
 document.getElementById("rings").innerHTML=ST.map((s,i)=>`<button class="ring" data-i="${i}"><i><b style="${s.img?`background-image:url(img/${s.img}.jpg)`:"background:linear-gradient(160deg,#e0a91a,#e8506a)"}"></b></i>${esc(s.r)}</button>`).join("");
 const sv=document.getElementById("sv"),bars=document.getElementById("svbars"),bg=document.getElementById("svbg"),vv=document.getElementById("svv");
@@ -623,7 +621,7 @@ const show=i=>{if(i<0)i=0;if(i>=ST.length){close();return}cur=i;const s=ST[i];
  [...bars.children].forEach((b,j)=>{const f=b.firstChild;f.style.transition="none";f.style.width=j<i?"100%":"0"});
  clearTimeout(timer);const f=bars.children[i].firstChild;
  if(reduce){f.style.width="100%";return}
- requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transition="width 11s linear";f.style.width="100%"}));timer=setTimeout(()=>show(cur+1),11000)};
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transition="width "+((s.ms||11000)/1000)+"s linear";f.style.width="100%"}));timer=setTimeout(()=>show(cur+1),s.ms||11000)};
 const open=i=>{lastFocus=document.activeElement;sv.classList.add("on");document.body.style.overflow="hidden";show(i);document.getElementById("svx").focus()};
 document.getElementById("rings").onclick=e=>{const b=e.target.closest(".ring");if(b)open(+b.dataset.i)};
 document.getElementById("svn").onclick=()=>show(cur+1);document.getElementById("svp").onclick=()=>show(cur-1);document.getElementById("svx").onclick=close;
@@ -650,6 +648,7 @@ const route=()=>{let k=location.hash.slice(1)||"inicio",anchor=null;
  if(k==="en"||k==="es"){if(k!==LANG)setLang(k);k="inicio"}
  if(!VIEWS.includes(k)){anchor=document.getElementById(k);k=anchor&&anchor.closest(".view")?anchor.closest(".view").id.slice(2):"inicio"}
  VIEWS.forEach(v=>document.getElementById("v-"+v).classList.toggle("on",v===k));
+ {const galEl=document.getElementById("gal"),gv=galEl.closest(".view"),was=gv.dataset.shown===k;if(gv.classList.contains("on")){if(!was&&window.gcenter)gcenter()}else galEl.querySelectorAll("video").forEach(v=>v.pause());gv.dataset.shown=gv.classList.contains("on")?k:""}
  document.querySelectorAll("nav.bar a").forEach(a=>{if(a.getAttribute("href")==="#"+k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(anchor)anchor.scrollIntoView();else if(location.hash)document.querySelector("main").scrollIntoView()};
 addEventListener("hashchange",route);
