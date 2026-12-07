@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo moverte en Zihua</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Great+Vibes&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm host-to-guest help, practical like a hotel concierge card
+   IDEA a pocket transit map ("plano de bolsillo") of the bay that Casa Coral hands to each guest
+   PICTURE the bay drawn as a live SVG map: sea, coast, coloured combi lines, the house as a coral pin
+   COLOUR sea teal #79b0b6 (Casa Coral brand) leads, deep sea #0d3b47 supports, coral #e2553c accent for the house
+   TYPE Young Serif for titles + Nunito Sans for text
+   LAYOUT phone first: title, map, route chips, then "desde la casa", route cards, taxis, places table */
+:root{color-scheme:light dark;--bg:light-dark(#fffdfa,#0b1f26);--ink:light-dark(#10262d,#f3ece4);--soft:light-dark(#5b6b70,#a9b8bb);--coral:light-dark(#e2553c,#ff8a72);--sea:light-dark(#bfe0e3,#1f5b69);--land:light-dark(#f6efe6,#0c1d23);--card:light-dark(#fff,#112a33);--line:light-dark(#eadfd6,#24434d);--brand:#79b0b6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,6vw,46px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:20px}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1100px;margin:auto}
+.top{background:light-dark(#fff,#0b1f26);padding:clamp(26px,5vw,56px) max(5vw,16px) 0;position:relative}.top p{margin:0;max-width:60ch}
+.top h1{color:light-dark(#111,#fff)}.scr{font-family:"Great Vibes",cursive;color:#e8506e;font-size:1.35em;line-height:.8;padding:0 .05em}
+.kick{font-weight:800;font-size:14px;color:light-dark(#0f8f84,#2ec4b6);margin-bottom:10px!important}
+.stripes{display:flex;height:12px;margin-top:clamp(22px,4vw,40px)}.stripes i{flex:1}
+.mapbox{position:relative;height:min(62vh,560px);min-height:360px;background:var(--land);border-radius:18px;overflow:hidden;touch-action:none;margin-top:14px;border:1px solid var(--line)}
+#map{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.ctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
+.ctl button,.views button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 20px "Nunito Sans";cursor:pointer}
+.views{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.views button{width:auto;padding:0 12px;font-size:14px}.views button[aria-pressed=true]{background:#0d3b47;color:#fff;border-color:#79b0b6}
+.note{font-size:13px;color:var(--soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "Nunito Sans";cursor:pointer}
+.chip i{width:14px;height:14px;border-radius:50%;flex:none}.chip[aria-pressed=true]{outline:3px solid var(--ink)}
+#info{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);min-height:56px}
+#info b{font-size:17px}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin-top:8px;border-radius:12px;background:#0d3b47;color:#fff;text-decoration:none;font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card ol,.card ul{padding-left:1.2em;margin:.4em 0}.card li{margin:.25em 0}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--land);margin:2px 4px 2px 0}
+.conf{color:var(--coral);font-weight:700}
+.pend{color:var(--soft);font-weight:400;font-size:14px}
+.rname{margin:0 0 4px;font-size:13px;color:var(--soft)}
+.id{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--land);margin:6px 0 4px}
+.unit{flex:none;width:44px;height:30px;border-radius:8px 8px 4px 4px;border:2px dashed var(--soft);display:grid;place-items:center;font-weight:800;color:var(--soft)}
+.unit[style*=background]{border:2px solid rgba(0,0,0,.15)}
+.pass{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.sign{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:6px;background:#111;color:#f7c948;font:800 13px/1.6 "Nunito Sans";letter-spacing:.02em}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:.6em 0}dt{color:var(--soft);font-size:14px}dd{margin:0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft)}
+td.n{text-align:right;white-space:nowrap}
+.alt{background:var(--land)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-size:13px}}
+@media(prefers-reduced-motion:no-preference){#map g.vp{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<p class="kick">Casa Coral · Zihuatanejo</p>
+<h1>Cómo <span class="scr">moverte</span> desde Casa Coral</h1>
+<p>Las combis y taxis de toda la ciudad, dónde se toman, por dónde pasan y hasta dónde llegan. Toca una ruta o una parada en el mapa.</p>
+</div><div class="stripes" aria-hidden="true"><i style="background:#2ec4b6"></i><i style="background:#f7c948"></i><i style="background:#e8506e"></i><i style="background:light-dark(#111,#f3ece4)"></i></div></header>
+
+<main class="band" style="padding-top:16px"><div class="wrap">
+<div class="mapbox" id="box">
+<svg id="map" role="img" aria-label="Mapa de rutas de combi alrededor de Casa Coral"></svg>
+<div class="views"><button data-v="casa" aria-pressed="true">Cerca de casa</button><button data-v="zona" aria-pressed="false">Toda la zona</button></div>
+<div class="ctl"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button></div>
+</div>
+<p class="note">Mapa dibujado a partir de los mapas de rutas del municipio (Planeación Territorial Zihuatanejo) y de Casa Arcoíris. La costa es aproximada; para caminar usa el botón de Google Maps de cada parada. Los círculos punteados son otras paradas autorizadas cerca de la casa.</p>
+<div class="chips" id="chips"></div>
+<div id="info" aria-live="polite">Toca una parada para ver qué combi pasa y cómo llegar caminando desde la casa.</div>
+</div></main>
+
+<section class="band alt"><div class="wrap">
+<h2>Saliendo de la casa</h2>
+<p class="note" style="margin-top:-4px">Las paradas más cercanas son <b>Mariscos Peke</b> y <b>La Noria</b>, a 2 o 3 minutos caminando.</p>
+<div class="card" style="margin-bottom:14px"><h3>Las combis que pasan frente a la casa</h3>
+<div class="pass"><span class="unit" style="background:#c9a227"></span><div><b>Dorada</b>: ruta <b>Ixtapa – La Noria</b>. Te lleva al Centro, a la Central de Autobuses, Chedraui y Soriana, y a Ixtapa. <span class="pend">(por confirmar)</span></div></div>
+<div class="pass"><span class="unit" style="background:#1e88e5"></span><div><b>Azul</b> <span class="pend">(ruta por confirmar)</span></div></div>
+<div class="pass"><span class="unit" style="background:#e8506e"></span><div><b>Rosa</b> <span class="pend">(ruta por confirmar)</span></div></div>
+<div class="pass"><span class="unit" style="background:#2e9e5b"></span><div><b>Verde</b> <span class="pend">(ruta por confirmar)</span></div></div>
+<p class="note" style="margin:.6em 0 0">Antes de subir, lee el letrero del parabrisas o pregúntale al chofer: «¿Pasa por el Centro?».</p></div>
+<div class="steps">
+<div class="card"><h3>Al Centro, mercado o Ixtapa</h3>
+<ol><li>En la parada <b>La Noria</b> o <b>Mariscos Peke</b>, sube a la combi con letrero <b>Ixtapa</b> o <b>Marina Ixtapa</b>.</li>
+<li>Bájate en <b>Centro</b> para el mercado y la playa principal, o sigue hasta la <b>Zona Hotelera de Ixtapa</b> (unos 35 min).</li></ol>
+<span class="tag">$18 aprox.</span><span class="tag">Regresa por la misma ruta</span></div>
+<div class="card"><h3>A Chedraui, Soriana o la Central de Autobuses</h3>
+<ol><li>Toma la misma combi <b>Ixtapa – La Noria</b>: antes de irse a Ixtapa da la vuelta en la <b>Central de Autobuses</b>.</li>
+<li>Bájate en <b>Central de Autobuses</b>: Chedraui está enfrente y Soriana a dos cuadras.</li></ol>
+<span class="tag">Sin transbordo</span><span class="tag">Taxi $45 a $55</span></div>
+<div class="card"><h3>Al aeropuerto</h3>
+<ol><li>Toma la combi <b>Ixtapa – La Noria</b> hasta la <b>Central de Autobuses</b>.</li>
+<li>Ahí mismo pasa la combi <b>Aeropuerto – Coacoyul</b> (trae un avión en el parabrisas). Te deja en la entrada del aeropuerto en unos 40 min.</li>
+<li>Con maletas, mejor <b>taxi</b>: unos $250 desde Zihua.</li></ol>
+<span class="tag">$18 + $21 aprox.</span></div>
+<div class="card"><h3>A Playa La Ropa</h3>
+<ol><li>Llega al Centro (combi de La Noria o 11 min caminando).</li>
+<li>En la parada de <b>conexión</b>, frente a la base de Ixtapa, toma la combi <b>La Ropa</b>. Recorre toda la playa hasta Las Gaviotas.</li></ol>
+<span class="tag">$14 aprox.</span><span class="tag">6 am a 7 pm aprox.</span></div>
+<div class="card"><h3>Al muelle y a Las Gatas</h3>
+<p style="margin:.4em 0">Ninguna combi llega al muelle: está a <b>13 minutos caminando</b> (850 m) por la calle De La Noria. Ahí compras la lancha a Las Gatas.</p>
+<span class="tag">Lancha colectiva $80 por persona</span><span class="tag">Último regreso 5 pm</span></div>
+<div class="card"><h3>Taxi</h3>
+<p style="margin:.4em 0">Sitio de taxis más cercano: <span class="conf">ubicación por confirmar</span>. Los taxis son blancos con un número de 4 cifras. Pregunta la tarifa antes de subir.</p>
+<span class="tag">Mínima en Centro $55</span><span class="tag">De 12 am a 5 am +40%</span></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Las rutas, una por una</h2>
+<p class="note">Cada tarjeta dice cómo se llama la ruta, de qué color es la combi y qué dice el letrero del parabrisas. El color de la línea en el mapa es solo para distinguirla.</p>
+<div class="steps" id="cards"></div>
+<h3 style="margin-top:28px">Otras rutas desde el Centro</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Ruta</th><th>Pasaje</th></tr></thead><tbody>
+<tr><td>Centro – Ixtapa – San José Ixtapa – <b>Barrio Nuevo</b></td><td class="n">$27</td></tr>
+<tr><td>Centro – Ixtapa – San José Ixtapa</td><td class="n">$21</td></tr>
+<tr><td>Centro – Ixtapa – Playa Linda</td><td class="n">$21</td></tr>
+<tr><td>Centro – Ixtapa – Pantla – Buenavista</td><td class="n">$32</td></tr>
+<tr><td>Centro – Las Mesas – 6 de Enero</td><td class="n">$14</td></tr>
+<tr><td>Centro – Playa Larga</td><td class="n">$20</td></tr>
+<tr><td>Centro – Petatlán</td><td class="n">$52</td></tr>
+<tr><td>Centro – La Unión</td><td class="n">$70</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>¿A dónde quieres ir?</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Destino</th><th>Cómo llegar</th><th>Taxi desde Zihua</th></tr></thead><tbody id="dest"></tbody></table></div>
+<p class="note">Tarifas de taxi oficiales vigentes desde el 23 de abril de 2026, según zihuatanejo.net. Combis según la misma fuente; pueden cambiar.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Teléfonos de taxi</h2>
+<p>Pedirlo por teléfono cuesta $5 más. Si lo tomas en un hotel puede salir más caro.</p>
+<dl><dt>APAAZ</dt><dd>755 554 3680 · 755 554 8809 · 755 554 8772</dd><dt>UTAAZ</dt><dd>755 554 4583 · 755 554 3311</dd><dt>UTZI</dt><dd>755 554 4763</dd></dl>
+<p class="note">Los taxis del centro no pueden recogerte dentro del aeropuerto; ahí opera Transporte Terrestre.</p>
+</div></section>
+
+<script>
+{
+// ===== COMBIS: edita aquí el color de cada unidad y lo que dice su letrero =====
+// color: como se ve la combi ("" si no se sabe). hex: el tono para pintar la muestra. ok: true cuando Eri lo confirme.
+const COMBIS={
+ noria: {color:'Dorada',    hex:'#c9a227', letrero:'IXTAPA · MARINA IXTAPA · LA NORIA', ok:false, nota:'la que pasa frente a la casa'},
+ ropa:  {color:'Azul',      hex:'#0288d1', letrero:'LA ROPA',                           ok:false},
+ aero:  {color:'Rojo vino', hex:'#8e1b10', letrero:'AEROPUERTO · COACOYUL (avión en el parabrisas)', ok:false},
+ puerta:{color:'',          hex:'',        letrero:'LA PUERTA',                         ok:false},
+ pantla:{color:'',          hex:'',        letrero:'PANTLA',                            ok:false},
+ correa:{color:'',          hex:'',        letrero:'AGUA DE CORREA',                    ok:false},
+ hujal: {color:'Naranja',   hex:'#f07c1a', letrero:'INFONAVIT · EL HUJAL',              ok:false},
+ barra: {color:'',          hex:'',        letrero:'BARRA DE POTOSÍ',                   ok:false}
+};
+// =====================================================================
+const NS='http://www.w3.org/2000/svg';
+const HOUSE=[-101.56336,17.63902];
+const X=l=>(l+101.56)*106090, Y=l=>(17.64-l)*110600;
+const P=([lo,la])=>[X(lo),Y(la)];
+const gm=(p,mode='walking')=>`https://www.google.com/maps/dir/?api=1&destination=${p[1]},${p[0]}&travelmode=${mode}`;
+
+const NORIA=[[-101.56137,17.63498],[-101.56174,17.63453],[-101.56243,17.63429],[-101.56309,17.63379],[-101.56388,17.63459],[-101.56454,17.63512],[-101.56500,17.63504],[-101.56525,17.63499],[-101.56548,17.63541],[-101.56609,17.63553],[-101.56673,17.63565],[-101.56691,17.63591],[-101.56675,17.63609],[-101.56626,17.63585],[-101.56574,17.63586],[-101.56535,17.63612],[-101.56487,17.63669],[-101.56456,17.63689],[-101.56386,17.63697],[-101.56352,17.63712],[-101.56308,17.63755],[-101.56290,17.63767],[-101.56316,17.63810],[-101.56343,17.63870],[-101.56346,17.63896],[-101.56339,17.63944],[-101.56303,17.64016],[-101.56216,17.64178],[-101.56151,17.64228],[-101.56050,17.64269],[-101.55955,17.64313],[-101.55852,17.64353],[-101.55805,17.64368],[-101.55621,17.64438],[-101.55542,17.64452],[-101.55410,17.64431],[-101.55335,17.64429],[-101.55302,17.64461],[-101.55252,17.64549],[-101.55186,17.64601],[-101.55127,17.64636],[-101.55099,17.64661],[-101.55050,17.64783],[-101.55008,17.64820],[-101.54898,17.64888],[-101.54809,17.64937],[-101.54759,17.64952],[-101.54591,17.64960],[-101.54330,17.64967],[-101.54330,17.64989],[-101.54455,17.64984],[-101.54518,17.65002],[-101.54744,17.65109],[-101.55100,17.65278],[-101.55348,17.65398],[-101.55405,17.65452],[-101.55490,17.65567],[-101.55593,17.65691],[-101.55682,17.65770],[-101.55755,17.65828],[-101.55860,17.65864],[-101.56203,17.65944],[-101.56358,17.65970],[-101.56470,17.65942],[-101.56589,17.65861],[-101.56715,17.65794],[-101.56821,17.65712],[-101.56902,17.65680],[-101.57186,17.65671],[-101.57392,17.65648],[-101.57495,17.65605],[-101.57536,17.65550],[-101.57569,17.65432],[-101.57611,17.65380],[-101.57676,17.65356],[-101.57809,17.65339],[-101.57949,17.65371],[-101.58101,17.65378],[-101.58232,17.65362],[-101.58403,17.65315],[-101.58667,17.65237],[-101.59151,17.65103],[-101.59293,17.65077],[-101.59448,17.65107],[-101.59584,17.65178],[-101.59655,17.65254],[-101.59783,17.65473],[-101.59898,17.65675],[-101.59966,17.65790],[-101.59998,17.65878],[-101.60052,17.65945],[-101.60192,17.66074],[-101.60313,17.66153],[-101.60400,17.66220],[-101.60533,17.66302],[-101.60687,17.66384],[-101.60845,17.66441],[-101.61025,17.66493],[-101.61202,17.66530],[-101.61408,17.66560],[-101.61551,17.66530]];
+
+const ROUTES=[
+{id:'noria',name:'Ixtapa – La Noria',color:'#c9a227',unit:'Por confirmar',sign:'Ixtapa / Marina Ixtapa',fare:'$18',hours:'6:00 am a 11:30 pm aprox.',from:'La Noria, a 2 o 3 minutos de la casa',to:'Marina Ixtapa, pasando por el Centro y la Zona Hotelera',line:NORIA,
+ via:'La Noria → Centro (Av. Morelos) → Central de Autobuses → carretera → Zona Hotelera de Ixtapa → Marina Ixtapa',best:true,
+ stops:[['Mariscos Peke (muy cerca de casa)',-101.5628098,17.640346],['La Noria (muy cerca de casa)',-101.5630942,17.6374027],['Cerro del Almacén',-101.5614688,17.6349744],['Central de Autobuses',-101.543413,17.6495024],['Centro',-101.557201,17.643893],['Av. Morelos',-101.556407,17.644198],['Ixtapa, Kiosco',-101.600874,17.66007],['Hotel Emporio',-101.6028926,17.6610058],['Playa Ixtapa',-101.6124631,17.6651272],['Marina Ixtapa',-101.6155102,17.6652958]]},
+{id:'ropa',name:'La Ropa',color:'#0288d1',unit:'Azul',sign:'La Ropa',fare:'$14',hours:'6:00 am a 7:00 pm aprox.',from:'Centro, junto al mercado',to:'Final de Playa La Ropa (Las Gaviotas / El Vigía) y regresa',
+ via:'Centro → Mercado → Plaza Kioto → Bomberos → Kau Kan → Hilton → Partenón → Catalina → toda La Ropa',
+ stops:[['Inicio de La Ropa (Centro)',-101.5577244,17.6437394],['Conexión con Ixtapa',-101.5572951,17.6437385],['Mercado',-101.5565692,17.6421276],['Plaza Kioto',-101.5521023,17.6413166],['Bomberos',-101.5497283,17.6401621],['Kau Kan',-101.5500696,17.6379256],['Casa Que Canta',-101.5497198,17.635395],['Partenón',-101.5481515,17.634942],['Hotel Catalina',-101.5473891,17.634176],['Delfines',-101.5447837,17.6321367],['3er acceso a la playa',-101.5429112,17.6309459],['Adelitas',-101.5426949,17.6295766],['Iguanas Bazar',-101.541898,17.6258941],['Base y retorno',-101.5452315,17.6253911]]},
+{id:'aero',name:'Aeropuerto – Coacoyul',color:'#a52714',unit:'Rojo vino',sign:'Aeropuerto o Coacoyul, con un avión en el parabrisas',fare:'$21',hours:'Consultar en la base',from:'Centro, junto al Mercado Municipal',to:'Aeropuerto, pasando por Chedraui, Central de Autobuses, Playa Larga y Coacoyul',
+ via:'Mercado → Plaza Kioto → CFE → Cinemex → Hospital → Central de Autobuses → Chedraui → Playa Larga → Coacoyul → Aeropuerto',
+ stops:[['Inicio (Mercado)',-101.5561596,17.6413547],['Plaza Kioto',-101.5521615,17.6412985],['CFE',-101.5517856,17.6460324],['Cinemex',-101.5495374,17.6484605],['Hospital General',-101.5487599,17.6489514],['Central de Autobuses',-101.5444279,17.6495757],['Chedraui',-101.5433485,17.6495562],['Entrada a Playa Larga',-101.4982269,17.6380716],['Coacoyul',-101.4808954,17.639392],['Las Pozas',-101.4678488,17.6297998],['Colonia Aeropuerto',-101.4590747,17.6234033],['Aeropuerto',-101.4642612,17.6089921]]},
+{id:'puerta',name:'La Puerta',color:'#16a34a',unit:'Por confirmar',sign:'La Puerta',fare:'$18',hours:'Consultar en la base',from:'Centro (Av. Morelos)',to:'Colonia La Puerta, pasando por Ixtapa, Flamingos, Morrocoy y Joyas',line:[[-101.55824,17.64362],[-101.55623,17.64438],[-101.55412,17.64434],[-101.55297,17.64481],[-101.55213,17.64589],[-101.55103,17.64663],[-101.55026,17.64811],[-101.54917,17.64869],[-101.54784,17.64941],[-101.54593,17.64955],[-101.54331,17.64963],[-101.54447,17.64984],[-101.54660,17.65067],[-101.55257,17.65350],[-101.55415,17.65464],[-101.55684,17.65772],[-101.55824,17.65855],[-101.56219,17.65948],[-101.56441,17.65957],[-101.56671,17.65820],[-101.56862,17.65692],[-101.57298,17.65663],[-101.57521,17.65583],[-101.57563,17.65454],[-101.57599,17.65395],[-101.57709,17.65351],[-101.57947,17.65370],[-101.58178,17.65374],[-101.58475,17.65290],[-101.59216,17.65087],[-101.59325,17.65076],[-101.59501,17.65133],[-101.59628,17.65220],[-101.59757,17.65424],[-101.59911,17.65693],[-101.59975,17.65809],[-101.60015,17.65905],[-101.60104,17.66010],[-101.60266,17.66127],[-101.60324,17.66212],[-101.60236,17.66286],[-101.60247,17.66374],[-101.60320,17.66658],[-101.60367,17.66950],[-101.60304,17.67049],[-101.60247,17.67138],[-101.60205,17.67245],[-101.60092,17.67363],[-101.59980,17.67495],[-101.59834,17.67508],[-101.59631,17.67456],[-101.59523,17.67374],[-101.59312,17.67183],[-101.59188,17.67067],[-101.59069,17.67010],[-101.58783,17.66997],[-101.58722,17.67012],[-101.58621,17.67011],[-101.58486,17.66988],[-101.58562,17.66846],[-101.58507,17.66760],[-101.58550,17.66686],[-101.58580,17.66603],[-101.58609,17.66519],[-101.58642,17.66494],[-101.58738,17.66535]],
+ via:'Centro → Central de Autobuses → carretera → Ixtapa → Flamingos → Morrocoy → Joyas → La Puerta (40 min, 13.8 km)',
+ stops:[['Centro',-101.557201,17.643893],['Central de Autobuses',-101.543413,17.6495024],['Ixtapa',-101.600874,17.66007],['Paseo de los Pelícanos',-101.603284,17.667705],['Flamingos',-101.593933,17.672476],['Morrocoy',-101.591766,17.670486],['Joyas',-101.58844,17.669884],['La Puerta',-101.585789,17.668691],['Base La Puerta',-101.587366,17.665277]]},
+{id:'pantla',name:'Pantla – Barrio Viejo',color:'#7a5230',unit:'Por confirmar',sign:'Pantla',fare:'$27',hours:'Consultar en la base',from:'Centro (Av. Morelos)',to:'Pantla, pasando por Ixtapa, Barbulillas, Barrio Viejo y La Salitrera',line:[[-101.55820,17.64361],[-101.55576,17.64448],[-101.55373,17.64425],[-101.55254,17.64545],[-101.55110,17.64647],[-101.55007,17.64819],[-101.54835,17.64919],[-101.54692,17.64955],[-101.54330,17.64987],[-101.54516,17.65001],[-101.54667,17.65072],[-101.55065,17.65263],[-101.55343,17.65395],[-101.55418,17.65470],[-101.55574,17.65670],[-101.55755,17.65828],[-101.56201,17.65944],[-101.56399,17.65965],[-101.56545,17.65893],[-101.56736,17.65779],[-101.57032,17.65677],[-101.57495,17.65607],[-101.57559,17.65454],[-101.57610,17.65381],[-101.57768,17.65344],[-101.57935,17.65366],[-101.58141,17.65377],[-101.58463,17.65284],[-101.59243,17.65080],[-101.59498,17.65132],[-101.59631,17.65222],[-101.59797,17.65500],[-101.59927,17.65721],[-101.59982,17.65851],[-101.60050,17.65966],[-101.60306,17.66159],[-101.60310,17.66236],[-101.60210,17.66294],[-101.60257,17.66409],[-101.60300,17.66617],[-101.60331,17.66741],[-101.60345,17.66988],[-101.60271,17.67108],[-101.60150,17.67320],[-101.59896,17.67599],[-101.60107,17.67765],[-101.60398,17.68061],[-101.60672,17.68285],[-101.60817,17.68448],[-101.60932,17.68768],[-101.61004,17.69089],[-101.60928,17.69623],[-101.60950,17.70064],[-101.61108,17.70395],[-101.61582,17.70698],[-101.61653,17.70790],[-101.61583,17.71103],[-101.61369,17.71332],[-101.61011,17.71666],[-101.60765,17.71802],[-101.60499,17.71912],[-101.60281,17.72041],[-101.60139,17.72239],[-101.60093,17.72530],[-101.60162,17.72618],[-101.60448,17.72640],[-101.60936,17.73010],[-101.62142,17.73686],[-101.62326,17.73787],[-101.62615,17.73952],[-101.62836,17.74020],[-101.63210,17.74053],[-101.63335,17.74143]],
+ via:'Centro → Club de Golf → Zona Hotelera de Ixtapa → Barbulillas → Barrio Viejo → La Salitrera → Pantla (55 min, 22.5 km)',
+ stops:[['Centro',-101.557201,17.643893],['Central de Autobuses',-101.543413,17.6495024],['Contramar',-101.593592,17.650437],['Ixtapa',-101.600874,17.66007],['Entronque',-101.599229,17.675467],['Barbulillas',-101.6085464,17.6852962],['Rastro Municipal',-101.6097418,17.7009781],['Barrio Viejo',-101.6150785,17.7063003],['El Capire',-101.6123738,17.7142451],['La Salitrera',-101.6041935,17.719411],['Entronque Vallecitos',-101.6071439,17.7284925],['Colonia 3 de Diciembre',-101.6153875,17.7336029],['Pantla',-101.6332223,17.7414805]]},
+{id:'correa',name:'Agua de Correa',color:'#8b3fb5',unit:'Por confirmar',sign:'Correa',fare:'$14',hours:'Consultar en la base',from:'Centro (Av. Morelos)',to:'Base La Esperanza, en Agua de Correa',line:[[-101.55668,17.64419],[-101.55519,17.64449],[-101.55337,17.64430],[-101.55270,17.64526],[-101.55154,17.64620],[-101.55056,17.64772],[-101.54935,17.64858],[-101.54822,17.64927],[-101.54581,17.64955],[-101.54335,17.64963],[-101.54082,17.64969],[-101.53675,17.64979],[-101.53543,17.64982],[-101.53404,17.64937],[-101.53262,17.64848],[-101.53110,17.64797],[-101.53065,17.64822],[-101.52913,17.64891],[-101.52733,17.64851],[-101.52608,17.64859],[-101.52550,17.64947],[-101.52438,17.64891],[-101.52351,17.64873],[-101.52347,17.64813],[-101.52227,17.64779],[-101.52139,17.64757]],
+ via:'Centro → Chedraui → El Teosintle → Oxxo de La Correa → Neto → Base La Esperanza (22 min, 4.3 km)',
+ stops:[['Av. Morelos',-101.556407,17.644198],['Chedraui',-101.543059,17.6495228],['El Teosintle',-101.536515,17.649706],['Oxxo de La Correa',-101.5299097,17.6489324],['Neto La Correa',-101.5264604,17.6486027],['Base La Esperanza',-101.5213797,17.6474555]]},
+{id:'hujal',name:'Infonavit – El Hujal',color:'#f07c1a',unit:'Naranja',sign:'Infonavit o Hujal',fare:'$14',hours:'Consultar en la base',from:'Base Mercado, en el Centro',to:'Infonavit El Hujal y el Tecnológico',line:[[-101.55601,17.64160],[-101.55507,17.64209],[-101.55504,17.64448],[-101.55367,17.64425],[-101.55241,17.64560],[-101.55099,17.64664],[-101.55007,17.64821],[-101.54796,17.64937],[-101.54564,17.64961],[-101.54330,17.64988],[-101.54628,17.65053],[-101.54939,17.65315],[-101.55162,17.65420],[-101.55292,17.65515],[-101.55448,17.65640],[-101.55535,17.65706],[-101.55463,17.65813],[-101.55443,17.65865],[-101.55380,17.65766],[-101.55192,17.65646],[-101.55125,17.65555],[-101.55214,17.65556],[-101.55401,17.65680],[-101.55467,17.65719]],
+ via:'Mercado → Capaz → Hospital General → Ayuntamiento → Bodega Aurrera → Fovissste → Infonavit → El Hujal (22 min, 4.7 km)',
+ stops:[['Base Mercado',-101.555902,17.64154],['Capaz',-101.550863,17.646668],['Hospital General',-101.549512,17.648362],['Central de Autobuses',-101.543413,17.6495024],['Ayuntamiento',-101.548395,17.649622],['Bodega Aurrera',-101.548707,17.651303],['Infonavit',-101.555772,17.656798],['Base Hujal',-101.554771,17.657221],['Tecnológico',-101.557071,17.657504]]},
+{id:'barra',name:'Barra de Potosí',color:'#0f766e',unit:'Por confirmar',sign:'Barra de Potosí',fare:'Consultar',hours:'Consultar en la base',from:'Entronque del aeropuerto (llegas con la combi Aeropuerto – Coacoyul)',to:'Base Barra de Potosí, junto a la laguna',
+ via:'Entronque Aeropuerto → Marea → Escondite → Hotel Bellavista → Bungalows Solecito → Barra de Potosí. Trazo aproximado entre paradas.',
+ stops:[['Entronque Aeropuerto',-101.4587781,17.6238688],['Marea',-101.4645647,17.5924016],['Las Palmas Luxury',-101.4612457,17.5881561],['Escondite',-101.4551631,17.5823347],['Hotel Bellavista',-101.4441726,17.5683025],['Bungalows Solecito',-101.4385891,17.5484513],['Base Barra de Potosí',-101.4422365,17.5371406]]}
+];
+ROUTES.forEach(r=>{if(!r.line)r.line=r.stops.map(s=>[s[1],s[2]]);const c=COMBIS[r.id]||{};r.unit=c.color||'';r.hex=c.hex||'';r.sign=c.letrero||r.sign;r.ok=!!c.ok;r.nota=c.nota||''});
+const unitTxt=r=>r.unit?`Combi ${esc(r.unit.toLowerCase())}${r.nota?' <span class="pend">('+esc(r.nota)+(r.ok?'':', por confirmar')+')</span>':(r.ok?'':' <span class="pend">(por confirmar)</span>')}`:'<span class="pend">Color de la combi por confirmar</span>';
+const swatch=r=>`<span class="unit" style="${r.hex?'background:'+r.hex:''}">${r.hex?'':'?'}</span>`;
+
+const COAST=[[-102.600,18.300],[-102.600,17.000],[-100.800,17.000],[-101.380,17.470],[-101.420,17.500],[-101.440,17.522],[-101.446,17.536],[-101.443,17.552],[-101.447,17.566],[-101.452,17.578],[-101.459,17.587],[-101.470,17.595],[-101.478,17.601],[-101.486,17.609],[-101.500,17.615],[-101.515,17.619],[-101.530,17.614],[-101.545,17.609],[-101.556,17.611],[-101.5545,17.6165],[-101.5525,17.6197],[-101.548,17.6215],[-101.5440,17.6235],[-101.5432,17.6262],[-101.5440,17.6292],[-101.5462,17.6310],[-101.5480,17.6330],[-101.5500,17.6345],[-101.5507,17.6372],[-101.5517,17.6386],[-101.5532,17.6391],[-101.5548,17.6386],[-101.5568,17.6380],[-101.5585,17.6373],[-101.5596,17.6362],[-101.5605,17.6345],[-101.5622,17.6303],[-101.5640,17.6275],[-101.5680,17.6230],[-101.5725,17.6250],[-101.5765,17.6305],[-101.5785,17.6365],[-101.5850,17.6420],[-101.5920,17.6470],[-101.5975,17.6520],[-101.6005,17.6560],[-101.6060,17.6600],[-101.6130,17.6628],[-101.6200,17.6645],[-101.6290,17.6665],[-101.6390,17.6690],[-101.6430,17.6740],[-101.6440,17.6800],[-101.6470,17.6850],[-101.6560,17.6900],[-101.675,17.705],[-101.700,17.725],[-101.730,17.745],[-101.800,17.790],[-102.000,17.900],[-102.600,18.300]];
+const ISLA=[[-101.6595,17.6745],[-101.6540,17.6740],[-101.6525,17.6785],[-101.6570,17.6800]];
+const PLACES=[['Muelle',-101.5591531,17.636896],['Mercado',-101.5560353,17.6417682],['Playa Principal',-101.5570,17.6385],['La Madera',-101.5524291,17.639053],['Contramar',-101.5621665,17.6303557],['Chedraui y Soriana',-101.5434,17.6483],['Playa La Ropa',-101.5462768,17.6303816],['Las Gatas',-101.5524811,17.6202497],['Ixtapa',-101.6009922,17.6610402],['Playa Linda',-101.6454518,17.6827127],['Isla Ixtapa',-101.656465,17.676803],['Aeropuerto',-101.4637112,17.6061676],['Pantla',-101.6332,17.7415],['Barrio Viejo',-101.6151,17.7063],['Barra de Potosí',-101.4422,17.5371],['La Puerta',-101.5858,17.6687]];
+
+const NEAR=[['Cuitláhuac',-101.5635341,17.6416679],['Av. Lázaro Cárdenas',-101.565695,17.6418796],['Av. La Cantera',-101.5680012,17.6385085],['Deportivo La Noria',-101.5661734,17.6372187],['Marisquería Leo',-101.5630998,17.6339415],['La Majahua',-101.566832,17.6359052],['Las Salinas',-101.5611894,17.6423195],['5 de Mayo',-101.5604221,17.6429204],['Salón Steven\'s',-101.5594783,17.643392]];
+const svg=document.getElementById('map');
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const path=pts=>pts.map((p,i)=>(i?'L':'M')+P(p).map(v=>v.toFixed(1)).join(' ')).join('');
+let sel=null,vb=[0,0,1,1];
+const cs=getComputedStyle(document.documentElement);
+el('path',{d:path(COAST)+'Z',fill:'var(--sea)',stroke:'#79b0b6','stroke-width':2,'vector-effect':'non-scaling-stroke'});
+el('path',{d:path(ISLA)+'Z',fill:'var(--land)',stroke:'#79b0b6','stroke-width':2,'vector-effect':'non-scaling-stroke'});
+const gL=el('g',{}),gS=el('g',{}),gT=el('g',{});
+function draw(){
+ gL.innerHTML='';gS.innerHTML='';gT.innerHTML='';
+ const k=vb[2]/svg.clientWidth;
+ ROUTES.forEach(r=>{const on=!sel||sel===r.id;
+  el('path',{d:path(r.line),fill:'none',stroke:'#fff','stroke-width':on?9:5,'stroke-linejoin':'round','stroke-linecap':'round','vector-effect':'non-scaling-stroke',opacity:on?.9:.3},gL);
+  const l=el('path',{d:path(r.line),fill:'none',stroke:r.color,'stroke-width':on?5:2.5,'stroke-linejoin':'round','stroke-linecap':'round','vector-effect':'non-scaling-stroke',opacity:on?1:.35,style:'cursor:pointer'},gL);
+  l.onclick=()=>pick(r.id);
+  if(on)r.stops.forEach(s=>{const [x,y]=P([s[1],s[2]]);const c=el('circle',{cx:x,cy:y,r:7*k,fill:'#fff',stroke:r.color,'stroke-width':3,'vector-effect':'non-scaling-stroke',style:'cursor:pointer'},gS);c.onclick=e=>{e.stopPropagation();show(r,s)};
+   const hit=el('circle',{cx:x,cy:y,r:16*k,fill:'transparent'},gS);hit.onclick=c.onclick});
+ });
+ if(!sel&&vb[2]<9000)NEAR.forEach(s=>{const [x,y]=P([s[1],s[2]]);const c=el('circle',{cx:x,cy:y,r:5*k,fill:'#fff',stroke:'#555','stroke-width':2,'stroke-dasharray':'2 2','vector-effect':'non-scaling-stroke',style:'cursor:pointer'},gS);c.onclick=e=>{e.stopPropagation();near(s)}});
+ PLACES.forEach((p,i)=>{if(vb[2]>9000&&i<6)return;const [x,y]=P([p[1],p[2]]);const t=el('text',{x:x+9*k,y:y+4*k,'font-size':12*k,'font-weight':700,fill:'var(--ink)',stroke:'var(--land)','stroke-width':3*k,'paint-order':'stroke'},gT);t.textContent=p[0];el('circle',{cx:x,cy:y,r:3*k,fill:'var(--ink)'},gT)});
+ const [hx,hy]=P(HOUSE);
+ el('circle',{cx:hx,cy:hy,r:22*k,fill:'#e2553c',opacity:.22},gT);
+ el('path',{d:`M${hx} ${hy}l${-11*k} ${-16*k}a${13*k} ${13*k} 0 1 1 ${22*k} 0z`,fill:'#e2553c',stroke:'#fff','stroke-width':2,'vector-effect':'non-scaling-stroke'},gT);
+ el('circle',{cx:hx,cy:hy-22*k,r:5*k,fill:'#fff'},gT);
+ const t=el('text',{x:hx+16*k,y:hy-18*k,'font-size':15*k,'font-weight':800,fill:'#e2553c',stroke:'var(--land)','stroke-width':4*k,'paint-order':'stroke','font-family':'Young Serif, serif'},gT);t.textContent='Casa Coral';
+}
+function setVB(b){const W=svg.clientWidth,H=svg.clientHeight;let [x,y,w,h]=b;if(w/h<W/H){const nw=h*W/H;x-=(nw-w)/2;w=nw}else{const nh=w*H/W;y-=(nh-h)/2;h=nh}vb=[x,y,w,h];svg.setAttribute('viewBox',vb.join(' '));draw()}
+function fit(pts,pad=1.15){const xs=pts.map(p=>P(p)[0]),ys=pts.map(p=>P(p)[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const w=(x1-x0)*pad+200,h=(y1-y0)*pad+200;setVB([(x0+x1-w)/2,(y0+y1-h)/2,w,h])}
+const VIEWS={casa:[[-101.5675,17.6335],[-101.5530,17.6455]],zona:[[-101.665,17.535],[-101.435,17.745]]};
+function view(v){document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));fit(VIEWS[v],1)}
+function zoom(f,cx,cy){const [x,y,w,h]=vb;cx??=x+w/2;cy??=y+h/2;setVB([cx-(cx-x)*f,cy-(cy-y)*f,w*f,h*f])}
+document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>view(b.dataset.v));
+document.getElementById('zin').onclick=()=>zoom(.6);document.getElementById('zout').onclick=()=>zoom(1.6);
+let drag=null;
+svg.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,vb.slice()];});
+addEventListener('pointermove',e=>{if(!drag)return;const k=vb[2]/svg.clientWidth;const dx=(e.clientX-drag[0])*k,dy=(e.clientY-drag[1])*k;if(Math.abs(dx)+Math.abs(dy)<2*k)return;vb=[drag[2][0]-dx,drag[2][1]-dy,vb[2],vb[3]];svg.setAttribute('viewBox',vb.join(' '))});
+addEventListener('pointerup',()=>{drag=null});
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect(),k=vb[2]/r.width;zoom(e.deltaY>0?1.2:.83,vb[0]+(e.clientX-r.left)*k,vb[1]+(e.clientY-r.top)*k)},{passive:false});
+
+const info=document.getElementById('info');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(r,s){info.innerHTML=`<span class="sw" style="background:${r.color}"></span><b>${esc(s[0])}</b><br>Ruta <b>${esc(r.name)}</b>: ${unitTxt(r)}, con el letrero <b>«${esc(r.sign)}»</b>. Pasaje ${esc(r.fare)} aprox.<br><a class="btn" href="${gm([s[1],s[2]])}" target="_blank" rel="noopener">Cómo llegar caminando</a>`}
+function near(s){info.innerHTML=`<b>${esc(s[0])}</b><br>Parada autorizada por el municipio cerca de la casa. El mapa oficial no dice qué rutas paran aquí: pregunta al chofer o fíjate en el letrero.<br><a class="btn" href="${gm([s[1],s[2]])}" target="_blank" rel="noopener">Cómo llegar caminando</a>`}
+function pick(id){sel=sel===id?null:id;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.r===sel));if(sel){const r=ROUTES.find(x=>x.id===sel);fit(r.line);info.innerHTML=`<span class="sw" style="background:${r.color}"></span><b>${esc(r.name)}</b>: ${unitTxt(r)}, letrero <b>«${esc(r.sign)}»</b>. De ${esc(r.from)} a ${esc(r.to)}.`}else draw()}
+
+document.getElementById('chips').innerHTML=ROUTES.map(r=>`<button class="chip" data-r="${r.id}" aria-pressed="false"><i style="background:${r.color}"></i>${esc(r.name)}</button>`).join('')+`<button class="chip" data-r="" aria-pressed="false">Ver todas</button>`;
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(c.dataset.r)pick(c.dataset.r);else{sel=null;pick(null);view('zona')}});
+
+document.getElementById('cards').innerHTML=ROUTES.map(r=>`<div class="card"><p class="rname"><span class="sw" style="background:${r.color}"></span>Ruta en el mapa</p><h3>${esc(r.name)}${r.best?' <span class="tag">Pasa junto a la casa</span>':''}</h3>
+<div class="id">${swatch(r)}<div><b>${unitTxt(r)}</b><div class="sign">${esc(r.sign)}</div></div></div>
+<dl><dt>Dónde se toma</dt><dd>${esc(r.from)}</dd><dt>Dónde termina</dt><dd>${esc(r.to)}</dd><dt>Pasaje</dt><dd>${esc(r.fare)} aprox.</dd><dt>Horario</dt><dd>${esc(r.hours)}</dd></dl>
+<p class="note" style="margin:.3em 0 0">${esc(r.via)}</p></div>`).join('');
+
+const DEST=[['Mercado y Playa Principal','Combi Ixtapa – La Noria hasta Centro, o 11 min caminando','$55'],['Muelle','13 min caminando (850 m)','$55'],['Playa La Madera','Combi La Ropa, bajar al final de la calle Josefa Ortiz de Domínguez','$50'],['Playa La Ropa','Combi La Ropa desde el Centro','$70 a $80'],['Playa Las Gatas','Lancha desde el muelle ($80 por persona)','No llega'],['Chedraui, Soriana y Central de Autobuses','Combi Ixtapa – La Noria desde la casa, sin transbordo','$45 a $55'],['Zona Hotelera de Ixtapa','Combi Ixtapa – La Noria, desde la parada La Noria','$120'],['Marina Ixtapa','Combi Ixtapa – La Noria, hasta el final','$120'],['Playa Linda e Isla Ixtapa','Combi Ixtapa – Playa Linda desde el Centro ($21) y lancha a la isla','$180'],['Playa Larga','Combi Aeropuerto, bajar en la entrada y tomar la camioneta a la playa','$140'],['Barra de Potosí','Combi Aeropuerto y conectar con la combi a Barra de Potosí','$480 aprox., sin tarifa oficial'],['Aeropuerto','Combi Ixtapa – La Noria a la Central de Autobuses y ahí la combi Aeropuerto ($21)','$250'],['Barrio Viejo y Pantla','Combi Pantla desde el Centro o la Central de Autobuses','Negociar'],['Barrio Nuevo','Combi Centro – Ixtapa – San José Ixtapa – Barrio Nuevo ($27)','Negociar'],['La Puerta, Flamingos, Morrocoy','Combi La Puerta desde el Centro','$120'],['Agua de Correa','Combi Agua de Correa desde el Centro','$50']];
+document.getElementById('dest').innerHTML=DEST.map(d=>`<tr><td><b>${esc(d[0])}</b></td><td>${esc(d[1])}</td><td class="n">${esc(d[2])}</td></tr>`).join('');
+
+const ro=new ResizeObserver(()=>{if(vb[2]===1)view('casa');else setVB(vb)});ro.observe(svg);
+}
+</script>
+</body>
+</html>

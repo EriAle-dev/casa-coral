@@ -1,0 +1,121 @@
+[
+ {
+  "fecha": "2026-12-04",
+  "hasta": "2026-12-06",
+  "tipo": "mar",
+  "titulo": "Rucco Surfer 2026",
+  "hora": "Vie 17:00 a dom 22:00",
+  "lugar": "Playa Linda, Ixtapa",
+  "desc": "Encuentro de la comunidad surfista mexicana con competencias y ambiente de playa.",
+  "link": "https://www.feelriviera.com/events/rucco-surfer-2026~G5",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Playa+Linda+Ixtapa"
+ },
+ {
+  "fecha": "2026-12-11",
+  "hasta": "2026-12-13",
+  "tipo": "mar",
+  "titulo": "Torneo Internacional de Pesca Triángulo del Sol",
+  "hora": "Vie 6:00 a dom 14:00",
+  "lugar": "Bahía de Zihuatanejo",
+  "desc": "4.º torneo internacional de pesca deportiva, con premios de hasta un millón de pesos. El ambiente está en el muelle cuando regresan las lanchas con sus piezas.",
+  "link": "https://www.feelriviera.com/events/4o-torneo-internacional-de-pesca-deportiva-triangulo-del-sol~GS",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Muelle+Municipal+Zihuatanejo"
+ },
+ {
+  "fecha": "2026-12-14",
+  "tipo": "cultura",
+  "titulo": "Rita, el documental",
+  "hora": "19:30",
+  "lugar": "El Camino Bar y Centro Cultural",
+  "desc": "Proyección del documental de Arturo Díaz Santana sobre la vida y obra de la artista mexicana Rita Guerrero.",
+  "link": "https://www.feelriviera.com/events/rita-el-documental~Gp",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=El+Camino+Bar+Zihuatanejo"
+ },
+ {
+  "fecha": "2026-12-17",
+  "hasta": "2026-12-21",
+  "tipo": "tradicion",
+  "etiqueta": "Fechas por confirmar",
+  "titulo": "Festival Navideño: árbol, posada y desfile",
+  "hora": "Por las noches",
+  "lugar": "Plaza Kioto y Cancha Municipal",
+  "desc": "Cada diciembre el Ayuntamiento enciende el árbol navideño en Plaza Kioto, junto al Paseo del Pescador, abre la villa navideña, hace la posada con conciertos en la Cancha Municipal y el desfile navideño recorre el centro hasta Plaza Kioto; otro desfile pasa por el Boulevard Ixtapa. En 2025 fue del 17 al 21 de diciembre. El programa 2026 aún no se publica: aquí lo actualizaremos.",
+  "link": "https://www.ixtapazihuatanejomexico.com/eventos/",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Plaza+Kioto+Paseo+del+Pescador+Zihuatanejo"
+ },
+ {
+  "fecha": "2026-12-18",
+  "hasta": "2026-12-20",
+  "tipo": "musica",
+  "etiqueta": "+18",
+  "titulo": "ÁUREA 2026",
+  "hora": "Vie 16:00, sáb 18:00, dom 16:00",
+  "lugar": "El Partenón y sedes frente a la bahía",
+  "desc": "Festival de música en tres días: inauguración en El Partenón, pool party, fiesta hasta el amanecer en Capricho del Rey, paseo en catamarán y cierre en Malagua. Cupo limitado, boletos desde $250.",
+  "link": "https://shows.link/aurea-2026/tickets",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Partenon+Zihuatanejo"
+ },
+ {
+  "fecha": "2026-12-24",
+  "tipo": "tradicion",
+  "etiqueta": "Consejo",
+  "titulo": "Nochebuena en Zihua",
+  "hora": "Toda la noche",
+  "lugar": "Centro y Paseo del Pescador",
+  "desc": "Noche de cena en familia y misa de gallo en la parroquia del centro. Muchos restaurantes cierran temprano o trabajan solo con reservación: aparta tu mesa con días de anticipación, o pide a tu anfitriona opciones para cenar en casa.",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Paseo+del+Pescador+Zihuatanejo"
+ },
+ {
+  "fecha": "2026-12-26",
+  "tipo": "musica",
+  "etiqueta": "Troncones",
+  "titulo": "Noches Lúcidas, Winter Beach Party",
+  "hora": "20:00",
+  "lugar": "Restaurante Costa Brava, Troncones",
+  "desc": "Fiesta en la playa de Troncones, a unos 40 minutos en auto al norte de Zihuatanejo.",
+  "link": "https://www.feelriviera.com/events/noches-lucidas-winter-beach-party~GV",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Costa+Brava+Troncones"
+ },
+ {
+  "fecha": "2026-12-31",
+  "tipo": "tradicion",
+  "etiqueta": "Gratis",
+  "titulo": "Noche de gala y pirotecnia de Año Nuevo",
+  "hora": "00:00",
+  "lugar": "Toda la bahía, de Playa Linda a Playa Blanca",
+  "desc": "La tradicional gala de pirotecnia recibe el año desde más de 20 puntos de lanzamiento entre Ixtapa, Zihuatanejo y Playa Blanca, con música en vivo en las canchas y playas. Llega antes de las 23:00 a Playa Principal o Playa La Ropa para tomar lugar en la arena.",
+  "link": "https://www.meganoticias.mx/cdmx/noticia/alistan-gala-de-pirotecnia-para-recibir-2026-en-ixtapa-zihuatanejo/693992",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Playa+Principal+Zihuatanejo"
+ },
+ {
+  "fecha": "2027-02-14",
+  "hasta": "2027-02-27",
+  "tipo": "mar",
+  "titulo": "Zihuatanejo SailFest 2027",
+  "hora": "Dos semanas",
+  "lugar": "Bahía de Zihuatanejo",
+  "desc": "El festival de veleros que llena la bahía de regatas, paseos en velero, música y subastas, todo para recaudar fondos para la educación de niñas y niños de Zihuatanejo con Por Los Niños.",
+  "link": "https://www.feelriviera.com/events/zihuatanejo-sailfest-2027~GZ",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Muelle+Municipal+Zihuatanejo"
+ },
+ {
+  "fecha": "2027-03-04",
+  "hasta": "2027-03-07",
+  "tipo": "cultura",
+  "titulo": "México Surf Film Festival 2027",
+  "hora": "Cuatro días",
+  "lugar": "Zihuatanejo",
+  "desc": "Cuarta edición del festival de cine de surf y cultura costera.",
+  "link": "https://www.feelriviera.com/events/mexico-surf-film-festival-2027~G6"
+ },
+ {
+  "fecha": "2027-03-06",
+  "hasta": "2027-03-13",
+  "tipo": "musica",
+  "titulo": "Festival Internacional de la Guitarra",
+  "hora": "18:00 a 23:00",
+  "lugar": "Zihuatanejo",
+  "desc": "Edición XXIII: una semana de guitarristas de todo el mundo tocando en restaurantes y foros frente al mar.",
+  "link": "https://www.feelriviera.com/events/xxiii-zihuatanejo-international-guitar-festival-2027~8a"
+ }
+]

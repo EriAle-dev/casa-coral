@@ -1,0 +1,20 @@
+name: Sincronizar agenda con Google Calendar
+on:
+  schedule:
+    - cron: "17 * * * *"   # cada hora
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node sync/ics-a-json.mjs "${{ vars.GOOGLE_ICS_URL }}" agenda/events.json
+      - run: |
+          git config user.name "agenda-bot"
+          git config user.email "agenda-bot@users.noreply.github.com"
+          git add agenda/events.json
+          git diff --cached --quiet || (git commit -m "Actualizar agenda" && git push)

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda Zihuatanejo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm and minimal, a host's handwritten note to her guests
+   IDEA a watercolour postcard of the bay clipped above a clean white wall calendar
+   PICTURE brush-edged watercolour SVG of Zihuatanejo bay (sky wash, hills, turquoise sea, panga, sun) as a 30% band
+   COLOUR white ground and black ink lead; turquoise #12a5a8, sun yellow #f5b700 and a soft rose #ff5a6e mark event types
+   TYPE Parisienne script for title and month + Nunito Sans for text
+   LAYOUT laptop: watercolour band, month bar, grid left and month list right; phone: band, bar, grid with dots, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101414);--ink:light-dark(#151515,#f4f1ea);--soft:light-dark(#5e6566,#a9b3b3);--line:light-dark(#ececec,#2a3232);--card:light-dark(#ffffff,#171d1d);--tint:light-dark(#eef9f8,#16302f);--tq:#12a5a8;--sun:#f5b700;--rose:#ff5a6e;--blk:light-dark(#151515,#f4f1ea)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;line-height:1.05;margin:0}
+.script{font-family:"Parisienne","Brush Script MT",cursive}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{position:relative;height:clamp(210px,32vh,300px);background:#fff;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .t{position:relative;padding-top:clamp(18px,4vh,34px);color:#151515}
+.hero .t p{margin:0;font-weight:800;font-size:15px}
+.hero h1{font-size:clamp(40px,6vw,64px);max-width:13ch;text-wrap:balance;margin-top:2px}
+.bar{padding-block:16px;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar h2{font-size:clamp(38px,5vw,52px);flex:1;text-transform:capitalize;color:var(--ink)}
+.nav{display:flex;gap:8px}
+button{font:inherit;cursor:pointer}
+.nb{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--tq);background:transparent;color:var(--tq);font-size:22px;line-height:1}
+.nb:hover{background:var(--tq);color:#fff}
+.hoy{height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--sun);color:#151515;font-weight:800}
+button:focus-visible,a:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin-top:10px}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.keys i,.dots i,.mk{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+main{padding-block:clamp(20px,3vw,40px)}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.dow,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow div{font-size:13px;font-weight:800;color:var(--soft);text-align:center;padding-bottom:4px}
+.day{position:relative;min-height:clamp(54px,9vw,104px);border-radius:12px;background:var(--card);border:1px solid var(--line);padding:6px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:3px}
+.day.out{visibility:hidden}
+.day:disabled{cursor:default}
+.day .n{font-weight:800;font-size:15px}
+.day.ev{background:var(--tint);border-color:transparent}
+.day.ev:hover{outline:2px solid var(--tq)}
+.day.today .n{background:var(--blk);color:var(--bg);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;margin:-2px}
+.day .tag{font-size:13px;line-height:1.2;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding-left:7px;border-left:3px solid var(--c)}
+.dots{display:none;gap:3px;margin-top:auto}
+@media(max-width:600px){.day .tag{display:none}.dots{display:flex}.day{padding:5px;border-radius:9px}.dow,.grid{gap:4px}}
+.hint{font-size:14px;color:var(--soft);margin:12px 0 0}
+.list h3{font-size:44px;margin-bottom:6px;text-transform:capitalize}
+.item{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;color:var(--ink)}
+.item:hover .it{color:var(--tq)}
+.item .d{font-size:30px;font-weight:800;line-height:1;white-space:nowrap}
+.item .d small{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-top:4px}
+.it{font-weight:800;display:block}
+.im{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.empty{border-top:1px solid var(--line);padding:16px 0;color:var(--soft)}
+.ej{display:inline-block;font-size:13px;font-weight:700;background:var(--sun);color:#151515;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+dialog{border:0;padding:0;border-radius:20px;width:min(520px,calc(100vw - 24px));max-height:85vh;background:var(--card);color:var(--ink);box-shadow:0 20px 50px #0003}
+dialog::backdrop{background:#0b2b2b80}
+@media(max-width:600px){dialog{margin:auto auto 0;border-radius:20px 20px 0 0;width:100vw;max-width:100vw}}
+.dh{padding:18px 20px 12px;display:flex;align-items:start;gap:12px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:44px;flex:1}
+.dh p{margin:2px 0 0;font-weight:800;text-transform:capitalize;color:var(--tq)}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);color:var(--ink);font-size:22px;flex:none}
+.db{padding:4px 20px 20px}
+.ev1{padding:14px 0 14px 14px;border-bottom:1px solid var(--line);border-left:4px solid var(--c);margin-top:12px}
+.ev1:last-child{border-bottom:0}
+.ev1 h4{margin:0;font-size:19px}
+.meta{font-size:14px;color:var(--soft);margin:2px 0 6px}
+.ev1 p{margin:0 0 10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;font-weight:800;text-decoration:none;background:var(--tq);color:#fff}
+.acts a.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.boat{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(3px)}}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .18 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fff3d6"/><stop offset="1" stop-color="#ffe0c2"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd0cf"/><stop offset="1" stop-color="#0f8f94"/></linearGradient>
+    </defs>
+    <rect width="1200" height="300" fill="url(#sky)"/>
+    <g filter="url(#wc)">
+      <circle cx="960" cy="150" r="70" fill="#f5b700" opacity=".35"/>
+      <circle cx="960" cy="150" r="46" fill="#f5b700" opacity=".75"/>
+      <path d="M500 215 C610 120 720 115 820 170 C900 125 1010 100 1210 150 V300 H500Z" fill="#9fd6c4" opacity=".7"/>
+      <path d="M-10 205 C110 120 260 105 380 165 C460 130 560 150 650 215 V300 H-10Z" fill="#5fae9b" opacity=".75"/>
+      <path d="M770 222 C870 180 1010 168 1210 200 V300 H770Z" fill="#2f7f72" opacity=".85"/>
+      <rect x="-10" y="214" width="1220" height="96" fill="url(#sea)"/>
+      <path d="M-10 214 Q300 206 600 216 T1210 212 V226 H-10Z" fill="#a8ecea" opacity=".8"/>
+    </g>
+    <g fill="#fff" opacity=".7"><rect x="890" y="236" width="140" height="3" rx="1.5"/><rect x="915" y="248" width="90" height="3" rx="1.5"/><rect x="935" y="260" width="50" height="3" rx="1.5"/></g>
+    <g class="boat"><path d="M640 246 h92 l-15 15 h-64z" fill="#ffffff"/><path d="M640 246 h92 l-2 3 h-88z" fill="#151515"/><rect x="687" y="222" width="3" height="24" fill="#151515"/><path d="M690 222 l24 20 h-24z" fill="#ff5a6e"/></g>
+    <g fill="#151515" filter="url(#wc)"><path d="M1090 300 q6 -78 22 -122 l6 2 q-14 44 -18 120z"/><path d="M1114 180 q-44 -12 -68 10 q34 -6 66 -4z M1114 180 q32 -28 72 -20 q-38 4 -68 24z M1114 180 q-8 -34 -44 -48 q34 22 40 50z M1114 180 q24 -6 50 20 q-30 -14 -52 -16z"/></g>
+    <rect width="1200" height="300" filter="url(#grain)" opacity=".5"/>
+  </svg>
+  <div class="t band"><div class="wrap"><p>Casa Coral te recomienda</p><h1 class="script">Qué hacer en Zihuatanejo</h1></div></div>
+</header>
+
+<div class="bar band"><div class="wrap">
+  <h2 class="script" id="mes">Diciembre 2026</h2>
+  <div class="nav">
+    <button class="nb" id="prev" aria-label="Mes anterior">‹</button>
+    <button class="hoy" id="hoy">Este mes</button>
+    <button class="nb" id="next" aria-label="Mes siguiente">›</button>
+  </div>
+</div>
+<div class="wrap keys" id="keys"></div>
+</div>
+
+<main class="band"><div class="wrap cols">
+  <section aria-label="Calendario">
+    <div class="dow"><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div></div>
+    <div class="grid" id="grid"></div>
+    <p class="hint">Toca un día marcado para ver qué hay y cómo llegar.</p>
+  </section>
+  <section class="list" aria-label="Eventos del mes">
+    <h3 class="script" id="lt">Este mes</h3>
+    <div id="list"></div>
+    <p class="note" id="note"></p>
+  </section>
+</div></main>
+
+<footer class="band"><div class="wrap">Casa Coral · Zihuatanejo, Guerrero. Horarios sujetos a cambio, confirma con el organizador.</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><div style="flex:1"><h3 class="script" id="dt"></h3><p id="dd"></p></div><button class="x" id="cx" aria-label="Cerrar">×</button></div>
+  <div class="db" id="dbody"></div>
+</dialog>
+
+<script>
+{
+/* ============ EVENTOS: edita solo esta lista ============
+   fecha: "AAAA-MM-DD"          (obligatorio)
+   hasta: "AAAA-MM-DD"          (opcional, si dura varios días)
+   cada:  "sabado"              (opcional, se repite ese día de la semana entre fecha y hasta)
+   tipo:  "mar" | "musica" | "cultura" | "tradicion"   (color del evento)
+   hora, lugar, desc, link (más información), mapa (Google Maps)
+   etiqueta: "Gratis"           (opcional, etiqueta amarilla: "+18", "Por confirmar", etc.) */
+const EVENTOS = [
+  {fecha:"2026-12-04", hasta:"2026-12-06", tipo:"mar", titulo:"Rucco Surfer 2026", hora:"Vie 17:00 a dom 22:00", lugar:"Playa Linda, Ixtapa", desc:"Encuentro de la comunidad surfista mexicana con competencias y ambiente de playa.", link:"https://www.feelriviera.com/events/rucco-surfer-2026~G5", mapa:"https://www.google.com/maps/search/?api=1&query=Playa+Linda+Ixtapa"},
+  {fecha:"2026-12-11", hasta:"2026-12-13", tipo:"mar", titulo:"Torneo Internacional de Pesca Triángulo del Sol", hora:"Vie 6:00 a dom 14:00", lugar:"Bahía de Zihuatanejo", desc:"4.º torneo internacional de pesca deportiva, con premios de hasta un millón de pesos. El ambiente está en el muelle cuando regresan las lanchas con sus piezas.", link:"https://www.feelriviera.com/events/4o-torneo-internacional-de-pesca-deportiva-triangulo-del-sol~GS", mapa:"https://www.google.com/maps/search/?api=1&query=Muelle+Municipal+Zihuatanejo"},
+  {fecha:"2026-12-14", tipo:"cultura", titulo:"Rita, el documental", hora:"19:30", lugar:"El Camino Bar y Centro Cultural", desc:"Proyección del documental de Arturo Díaz Santana sobre la vida y obra de la artista mexicana Rita Guerrero.", link:"https://www.feelriviera.com/events/rita-el-documental~Gp", mapa:"https://www.google.com/maps/search/?api=1&query=El+Camino+Bar+Zihuatanejo"},
+  {fecha:"2026-12-17", hasta:"2026-12-21", tipo:"tradicion", etiqueta:"Fechas por confirmar", titulo:"Festival Navideño: árbol, posada y desfile", hora:"Por las noches", lugar:"Plaza Kioto y Cancha Municipal", desc:"Cada diciembre el Ayuntamiento enciende el árbol navideño en Plaza Kioto, junto al Paseo del Pescador, abre la villa navideña, hace la posada con conciertos en la Cancha Municipal y el desfile navideño recorre el centro hasta Plaza Kioto; otro desfile pasa por el Boulevard Ixtapa. En 2025 fue del 17 al 21 de diciembre. El programa 2026 aún no se publica: aquí lo actualizaremos.", link:"https://www.ixtapazihuatanejomexico.com/eventos/", mapa:"https://www.google.com/maps/search/?api=1&query=Plaza+Kioto+Paseo+del+Pescador+Zihuatanejo"},
+  {fecha:"2026-12-18", hasta:"2026-12-20", tipo:"musica", etiqueta:"+18", titulo:"ÁUREA 2026", hora:"Vie 16:00, sáb 18:00, dom 16:00", lugar:"El Partenón y sedes frente a la bahía", desc:"Festival de música en tres días: inauguración en El Partenón, pool party, fiesta hasta el amanecer en Capricho del Rey, paseo en catamarán y cierre en Malagua. Cupo limitado, boletos desde $250.", link:"https://shows.link/aurea-2026/tickets", mapa:"https://www.google.com/maps/search/?api=1&query=Partenon+Zihuatanejo"},
+  {fecha:"2026-12-24", tipo:"tradicion", etiqueta:"Consejo", titulo:"Nochebuena en Zihua", hora:"Toda la noche", lugar:"Centro y Paseo del Pescador", desc:"Noche de cena en familia y misa de gallo en la parroquia del centro. Muchos restaurantes cierran temprano o trabajan solo con reservación: aparta tu mesa con días de anticipación, o pide a tu anfitriona opciones para cenar en casa.", mapa:"https://www.google.com/maps/search/?api=1&query=Paseo+del+Pescador+Zihuatanejo"},
+  {fecha:"2026-12-26", tipo:"musica", etiqueta:"Troncones", titulo:"Noches Lúcidas, Winter Beach Party", hora:"20:00", lugar:"Restaurante Costa Brava, Troncones", desc:"Fiesta en la playa de Troncones, a unos 40 minutos en auto al norte de Zihuatanejo.", link:"https://www.feelriviera.com/events/noches-lucidas-winter-beach-party~GV", mapa:"https://www.google.com/maps/search/?api=1&query=Costa+Brava+Troncones"},
+  {fecha:"2026-12-31", tipo:"tradicion", etiqueta:"Gratis", titulo:"Noche de gala y pirotecnia de Año Nuevo", hora:"00:00", lugar:"Toda la bahía, de Playa Linda a Playa Blanca", desc:"La tradicional gala de pirotecnia recibe el año desde más de 20 puntos de lanzamiento entre Ixtapa, Zihuatanejo y Playa Blanca, con música en vivo en las canchas y playas. Llega antes de las 23:00 a Playa Principal o Playa La Ropa para tomar lugar en la arena.", link:"https://www.meganoticias.mx/cdmx/noticia/alistan-gala-de-pirotecnia-para-recibir-2026-en-ixtapa-zihuatanejo/693992", mapa:"https://www.google.com/maps/search/?api=1&query=Playa+Principal+Zihuatanejo"},
+  {fecha:"2027-02-14", hasta:"2027-02-27", tipo:"mar", titulo:"Zihuatanejo SailFest 2027", hora:"Dos semanas", lugar:"Bahía de Zihuatanejo", desc:"El festival de veleros que llena la bahía de regatas, paseos en velero, música y subastas, todo para recaudar fondos para la educación de niñas y niños de Zihuatanejo con Por Los Niños.", link:"https://www.feelriviera.com/events/zihuatanejo-sailfest-2027~GZ", mapa:"https://www.google.com/maps/search/?api=1&query=Muelle+Municipal+Zihuatanejo"},
+  {fecha:"2027-03-04", hasta:"2027-03-07", tipo:"cultura", titulo:"México Surf Film Festival 2027", hora:"Cuatro días", lugar:"Zihuatanejo", desc:"Cuarta edición del festival de cine de surf y cultura costera.", link:"https://www.feelriviera.com/events/mexico-surf-film-festival-2027~G6"},
+  {fecha:"2027-03-06", hasta:"2027-03-13", tipo:"musica", titulo:"Festival Internacional de la Guitarra", hora:"18:00 a 23:00", lugar:"Zihuatanejo", desc:"Edición XXIII: una semana de guitarristas de todo el mundo tocando en restaurantes y foros frente al mar.", link:"https://www.feelriviera.com/events/xxiii-zihuatanejo-international-guitar-festival-2027~8a"}
+];
+/* ======================================================== */
+
+const TIPOS={mar:["Mar y deporte","#12a5a8"],musica:["Música y fiesta","#ff5a6e"],cultura:["Cultura","#f5b700"],tradicion:["Tradición","var(--blk)"]};
+const tipo=e=>TIPOS[e.tipo]?e.tipo:"cultura";
+const col=e=>TIPOS[tipo(e)][1];
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const CADA={domingo:0,lunes:1,martes:2,miercoles:3,"miércoles":3,jueves:4,viernes:5,sabado:6,"sábado":6};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const parse=s=>{const [y,m,d]=String(s).split("-").map(Number);return new Date(y,m-1,d)};
+const key=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+const safe=u=>/^https?:\/\//i.test(u||"")?u:"";
+const tagH=e=>e.etiqueta?'<span class="ej">'+esc(e.etiqueta)+'</span>':"";
+
+document.getElementById("keys").innerHTML=Object.values(TIPOS).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join("");
+
+let porDia={};
+function indexar(lista){
+  porDia={};
+  for(const e of lista){
+    const a=parse(e.fecha),b=e.hasta?parse(e.hasta):a,w=e.cada!=null?CADA[String(e.cada).toLowerCase()]:null;
+    for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){
+      if(w!=null&&d.getDay()!==w)continue;
+      (porDia[key(d)]??=[]).push(e);
+    }
+  }
+}
+indexar(EVENTOS);
+
+const now=new Date();
+let y=now.getFullYear(),m=now.getMonth();
+const grid=document.getElementById("grid"),list=document.getElementById("list"),dlg=document.getElementById("dlg");
+
+function fromHash(){
+  const h=location.hash.slice(1).toLowerCase().match(/^([a-z]+)-(\d{4})$/);
+  if(h&&MESES.includes(h[1])){m=MESES.indexOf(h[1]);y=+h[2]}
+}
+function render(){
+  document.getElementById("mes").textContent=MESES[m][0].toUpperCase()+MESES[m].slice(1)+" "+y;
+  document.getElementById("lt").textContent="Todo "+MESES[m];
+  const first=new Date(y,m,1),off=(first.getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+  let h="";
+  for(let i=0;i<off;i++)h+='<div class="day out"></div>';
+  for(let d=1;d<=n;d++){
+    const dt=new Date(y,m,d),ev=porDia[key(dt)]||[],t=key(dt)===key(now);
+    const lab=d+" de "+MESES[m]+(ev.length?", "+ev.length+" evento"+(ev.length>1?"s":""):"");
+    h+=`<button class="day${ev.length?" ev":""}${t?" today":""}" data-d="${d}" aria-label="${esc(lab)}"${ev.length?"":" disabled"}><span class="n">${d}</span>${ev.slice(0,2).map(e=>`<span class="tag" style="--c:${col(e)}">${esc(e.titulo)}</span>`).join("")}<span class="dots">${ev.slice(0,3).map(e=>`<i style="background:${col(e)}"></i>`).join("")}</span></button>`;
+  }
+  grid.innerHTML=h;
+  const seen=new Set(),items=[];
+  for(let d=1;d<=n;d++)for(const e of porDia[key(new Date(y,m,d))]||[]){if(!seen.has(e)){seen.add(e);items.push([d,e])}}
+  list.innerHTML=items.length?items.map(([d,e])=>{
+    const dt=new Date(y,m,d),rango=e.cada?"Cada "+esc(e.cada):e.hasta?"Hasta el "+parse(e.hasta).getDate()+" de "+MESES[parse(e.hasta).getMonth()]:esc(e.hora||"");
+    return `<button class="item" data-d="${d}"><span class="d">${d}<small>${DIAS[dt.getDay()].slice(0,3)}</small></span><span><span class="it">${esc(e.titulo)}${tagH(e)}</span><span class="im"><span class="mk" style="background:${col(e)}"></span>${rango}${e.lugar?" · "+esc(e.lugar):""}</span></span></button>`}).join("")
+  :'<p class="empty">Estamos armando la agenda de este mes. Mientras, pregúntale a tu anfitriona por sus recomendaciones.</p>';
+  document.getElementById("note").textContent=items.length?"Fechas tomadas de las carteleras locales y del Ayuntamiento. Confirma horarios en el enlace de cada evento.":"";
+}
+function open(d){
+  const dt=new Date(y,m,d),ev=porDia[key(dt)]||[];
+  if(!ev.length)return;
+  document.getElementById("dt").textContent=d+" de "+MESES[m];
+  document.getElementById("dd").textContent=DIAS[dt.getDay()];
+  document.getElementById("dbody").innerHTML=ev.map(e=>{
+    const L=safe(e.link),M=safe(e.mapa);
+    return `<div class="ev1" style="--c:${col(e)}"><h4>${esc(e.titulo)}${tagH(e)}</h4><div class="meta">${[e.hora,e.lugar].filter(Boolean).map(esc).join(" · ")}</div>${e.desc?`<p>${esc(e.desc)}</p>`:""}<div class="acts">${L?`<a href="${esc(L)}" target="_blank" rel="noopener">Más información</a>`:""}${M?`<a class="${L?"alt":""}" href="${esc(M)}" target="_blank" rel="noopener">Cómo llegar</a>`:""}</div></div>`}).join("");
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+}
+function go(k){m+=k;if(m<0){m=11;y--}if(m>11){m=0;y++}history.replaceState(null,"","#"+MESES[m]+"-"+y);render()}
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b)open(+b.dataset.d)});
+list.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b)open(+b.dataset.d)});
+document.getElementById("prev").onclick=()=>go(-1);
+document.getElementById("next").onclick=()=>go(1);
+document.getElementById("hoy").onclick=()=>{y=now.getFullYear();m=now.getMonth();go(0)};
+document.getElementById("cx").onclick=()=>dlg.close?dlg.close():dlg.removeAttribute("open");
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+addEventListener("keydown",e=>{if(dlg.open)return;if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)});
+addEventListener("hashchange",()=>{fromHash();render()});
+fromHash();render();
+/* Si junto a la página hay un events.json (generado desde Google Calendar y la revisión semanal), se usa ese */
+fetch("events.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){indexar(j);render()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>

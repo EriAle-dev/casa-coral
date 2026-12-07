@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa Coral Zihuatanejo</title>
+<link rel="icon" href="img/logo-mini.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Allison&family=Hammersmith+One&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Erika te recibe en su casa: cálida, cercana, con detalle; frases cortas y con emoción.
+   IDEA: una revista de viaje minimalista: mucho blanco, fotos naturales y títulos en letra de mano como el folleto.
+   COLOUR and TYPE: blanco y arena de base, negro para el texto; rosa coral (tipo Airbnb), amarillo y turquesa como acentos; oro solo en estrellas.
+   Allison (script, como MoonTime del folleto) + Hammersmith One + Montserrat.
+   LAYOUT: mini app móvil con barra inferior; en pantallas anchas, una columna de 780px. */
+:root{color-scheme:light;
+--bg:#ffffff;--sand:#faf6f0;--card:#ffffff;--ink:#1c1c1e;--soft:#6b6b70;--line:#ece7df;
+--rosa:#e8506a;--rosa2:#fde8ec;--amar:#f3c13a;--amar2:#fdf4d8;--turq:#1fa9a5;--turq2:#e1f4f3;--cel:#a5d2d7;--gold:#d4a73c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+h1,h2,h3,h4{font-family:"Hammersmith One",Montserrat,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,8vw,46px)}h3{font-size:21px}
+.script{font-family:Allison,cursive;font-weight:400;line-height:.9}
+a{color:var(--rosa)}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+/* Hero */
+.hero{position:relative;min-height:62vh;max-height:640px;display:flex;align-items:flex-end;color:#fff;background:#3a6f78 url(img/hero.jpg) center 65%/cover;padding-top:env(safe-area-inset-top)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.55))}
+.hero .wrap{position:relative;z-index:1;padding-bottom:26px;width:100%}
+.hero .script{font-size:64px;display:block;margin-bottom:-4px;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.hero h1{text-shadow:0 2px 16px rgba(0,0,0,.3)}
+.hero p{font-size:16px;margin:10px 0 0;max-width:38ch;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{display:inline-flex;gap:6px;align-items:center;background:#fff;color:var(--ink);border-radius:99px;padding:7px 14px;font-weight:600;font-size:13.5px}
+.stars{display:inline-flex;gap:1px;color:var(--gold)}
+.star{width:15px;height:15px;flex:none}
+/* Vistas */
+.view{display:none;padding:24px 0 8px}.view.on{display:block}
+.vt{text-align:center;margin:4px 0 18px}
+.vt .script{font-size:62px;color:var(--ink);display:block}
+.vt p{color:var(--soft);margin:2px auto 0;max-width:40ch}
+.lead{color:var(--soft);margin:0 0 16px}
+/* Historias: todas visibles */
+.rings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 6px;padding:4px 0 20px}
+.ring{border:0;background:none;color:var(--ink);font:600 12px Montserrat,sans-serif;cursor:pointer;text-align:center;padding:0;line-height:1.25}
+.ring i{display:block;width:100%;max-width:74px;aspect-ratio:1;margin:0 auto 6px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,var(--rosa),var(--amar),var(--turq),var(--rosa))}
+.ring i b{display:block;width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:var(--sand) center/cover}
+.ring.seen i{background:var(--line)}
+/* Anfitriona */
+.host{background:var(--sand);border-radius:26px;padding:22px 20px;margin-bottom:18px;text-align:center}
+.host img{width:118px;height:118px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 22px rgba(0,0,0,.12)}
+.host .script{font-size:54px;display:block;margin-top:6px}
+.host p{margin:8px auto 0;max-width:46ch;text-align:left}
+.host .firma{font-family:Allison,cursive;font-size:44px;text-align:right;margin:4px 6px 0}
+.chipsline{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+/* Mosaico de accesos */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:2px;min-height:112px}
+.tile b{font-family:"Hammersmith One",sans-serif;font-weight:400;font-size:18px}.tile span{color:var(--soft);font-size:13.5px;line-height:1.4}
+.ico{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin-bottom:8px}
+.ico svg{width:22px;height:22px}
+.c-rosa{background:var(--rosa2);color:var(--rosa)}.c-amar{background:var(--amar2);color:#b58700}.c-turq{background:var(--turq2);color:var(--turq)}.c-ink{background:var(--ink);color:#fff}
+.tile.big{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;background:var(--ink);color:#fff;border:0}
+.tile.big span{color:#d9d9de}.tile.big .ico{margin:0;background:#fff;color:var(--ink)}
+/* Club */
+.club{border-radius:26px;overflow:hidden;margin:20px 0;background:var(--rosa2)}
+.club .top{padding:22px 20px 6px;text-align:center}
+.club .script{font-size:56px;display:block;color:var(--rosa)}
+.club .top p{margin:4px auto 0;max-width:42ch}
+.steps{display:grid;gap:10px;padding:14px 16px 6px}
+.step{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;background:#fff;border-radius:18px;padding:14px}
+.step .n{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:"Hammersmith One";font-size:20px}
+.step b{display:block}.step span{font-size:14px;color:var(--soft)}
+.cta{display:flex;align-items:center;justify-content:center;min-height:52px;margin:12px 16px 6px;border-radius:99px;background:var(--rosa);color:#fff;font-weight:700;text-decoration:none}
+.club .note{padding:0 18px 18px;text-align:center}
+/* Tarjetas */
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:16px}
+.card .ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sand) center/cover}
+.card .noph{aspect-ratio:3/1;display:flex;align-items:center;justify-content:center;font-family:Allison,cursive;font-size:56px;color:#fff;padding:0 16px;text-align:center;line-height:1}
+.g1{background:linear-gradient(135deg,#1fa9a5,#a5d2d7)}.g2{background:linear-gradient(135deg,#e8506a,#f6a6a0)}.g3{background:linear-gradient(135deg,#e0a91a,#f7d777)}.g4{background:linear-gradient(135deg,#1c1c1e,#4a4a52)}
+.card .in{padding:16px 18px 18px}.card p{margin:6px 0 0}
+.card .cap{font-size:12.5px;color:var(--soft);margin-top:-2px;padding:6px 18px 0}
+.sub{font-size:14.5px;margin:10px 0 0;padding-left:12px;border-left:3px solid var(--amar)}
+.sub b{font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--turq2);color:#0f6e6b}
+.tag.no{background:var(--rosa2);color:#b02a43}
+.tag.pet{background:var(--amar2);color:#8a6500}
+.tag.fav{background:var(--ink);color:#fff}
+.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;margin-right:16px;color:var(--rosa)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.chip{flex:none;min-height:42px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px Montserrat,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* Plan perfecto */
+.tip{background:var(--amar2);border-radius:24px;padding:20px 18px;margin:8px 0 20px}
+.tip .script{font-size:50px;display:block}
+.tip .why{margin:2px 0 10px;color:#5a4a1a}
+.plan{list-style:none;margin:0;padding:0}
+.plan li{display:grid;grid-template-columns:4.4em 1fr;gap:10px;padding:8px 0;border-top:1px dashed #ead9a6}
+.plan li:first-child{border:0}.plan time{font-weight:700;color:var(--ink);white-space:nowrap}
+.tip.t2{background:var(--turq2)}.tip.t2 .plan li{border-color:#bfe3e1}.tip.t2 .why{color:#24504e}
+.tip.t3{background:var(--rosa2)}.tip.t3 .plan li{border-color:#f5c4cd}.tip.t3 .why{color:#6a2a35}
+/* Casa */
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-bottom:6px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(78%,340px);scroll-snap-align:start;margin:0}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block}
+.gal figcaption{font-size:13.5px;color:var(--soft);margin-top:5px}
+.amen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.amen span{background:var(--sand);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:600}
+.sec{margin:28px 0 10px}.sec .script{font-size:46px;display:block}
+.sec p{margin:0;color:var(--soft)}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:10px}
+summary{min-height:52px;padding:14px 16px;cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--rosa);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details .body{padding:0 16px 16px}
+details .body p{margin:0 0 8px}
+details .body ul{margin:0 0 8px;padding-left:20px}
+blockquote{margin:6px 0 10px;padding:10px 14px;background:var(--sand);border-left:3px solid var(--turq);border-radius:0 12px 12px 0;font-size:14.5px}
+blockquote em{font-style:italic}
+.src{font-size:14px;font-weight:700;display:inline-block;min-height:32px}
+.grp{margin:20px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-family:Montserrat;font-weight:700}
+.attn{background:var(--turq2);border-radius:22px;padding:18px;margin:16px 0}
+.attn ul{padding-left:20px;margin:10px 0 0}
+/* Directorio */
+.search{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font:16px Montserrat,sans-serif;padding:0 14px;margin-bottom:12px}
+.prov{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.prov h3{font-size:19px}
+.prov .meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13.5px;color:var(--soft);margin-top:4px}
+.rate{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ink)}
+.rate .star{color:var(--gold)}
+.acts{display:flex;flex-wrap:wrap}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.empty{color:var(--soft);padding:20px 0}
+.hrs{margin-top:-6px}.hrs .chip{min-height:38px;font-size:13px;background:var(--sand);border-color:transparent}.hrs .chip[aria-pressed=true]{background:var(--rosa);color:#fff}
+.dgrp{font-family:Allison,cursive;font-size:46px;line-height:1;margin:18px 0 6px}
+.sos{border:1px solid var(--line);border-radius:22px;padding:18px;margin:10px 0 18px}
+footer{text-align:center;padding:26px 0 10px;color:var(--soft);font-size:13px}
+footer img{width:64px;height:64px;border-radius:50%;display:block;margin:0 auto 8px}
+footer .script{font-size:34px;color:var(--ink)}
+.lng{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;display:flex;gap:2px;background:rgba(255,255,255,.94);border-radius:99px;padding:3px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.lng button{min-width:46px;min-height:38px;border:0;border-radius:99px;background:none;color:var(--ink);font:700 13px Montserrat,sans-serif;cursor:pointer}
+.lng button[aria-pressed=true]{background:var(--ink);color:#fff}
+.lnk{border:0;background:none;color:var(--rosa);font:700 13px Montserrat,sans-serif;cursor:pointer;min-height:40px;text-decoration:underline}
+/* Barra inferior */
+nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav.bar a{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 10px;text-decoration:none;color:var(--soft);font-size:12px;font-weight:600}
+nav.bar svg{width:23px;height:23px}
+nav.bar a[aria-current=page]{color:var(--rosa)}
+/* Historias a pantalla completa */
+#sv{position:fixed;inset:0;z-index:20;background:#111;display:none;color:#fff}
+#sv.on{display:block}
+#sv .bg{position:absolute;inset:0;background:center/cover}
+#sv .bg.nophoto{background:linear-gradient(160deg,#e0a91a,#e8506a)}
+#sv .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 25%,rgba(0,0,0,.15) 45%,rgba(0,0,0,.85))}
+#sv .bars{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:4px;z-index:2}
+#sv .bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+#sv .bars i b{display:block;height:100%;width:0;background:#fff}
+#sv .txt{position:absolute;left:0;right:0;bottom:0;padding:24px 22px calc(40px + env(safe-area-inset-bottom));z-index:2;max-width:620px;margin:0 auto;pointer-events:none}
+#sv .k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amar)}
+#sv h2{font-family:Allison,cursive;font-size:68px;line-height:.95;margin-top:4px}
+#sv .txt p{font-size:18.5px;line-height:1.55;margin:10px 0 0}
+#sv .dato{display:inline-block;margin-top:12px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:14px;padding:8px 12px;font-size:15px}
+#sv .x{position:absolute;top:calc(22px + env(safe-area-inset-top));right:10px;z-index:3;width:44px;height:44px;border:0;background:none;color:#fff;font-size:30px;cursor:pointer}
+#sv .zone{position:absolute;top:0;bottom:0;width:40%;z-index:1;border:0;background:none;cursor:pointer}
+#sv .zl{left:0}#sv .zr{right:0;width:60%}
+:focus-visible{outline:3px solid var(--amar);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.view.on{animation:up .35s ease}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile.big{grid-column:span 3}.amen{grid-template-columns:repeat(3,minmax(0,1fr))}.rings{grid-template-columns:repeat(10,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script src="directorio.js"></script>
+<script src="en.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.6 0 1 .4 1.2 1l1.9 5.3 5.6.3c1.2.1 1.6 1.5.7 2.2l-4.4 3.4 1.5 5.4c.3 1.1-1 2-2 1.3L12 18.3l-4.5 3.1c-1 .7-2.3-.2-2-1.3l1.5-5.4-4.4-3.4c-.9-.7-.5-2.1.7-2.2l5.6-.3 1.9-5.3c.2-.6.6-1 1.2-1z"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></symbol>
+ <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12z"/><path d="M10 21v-6h4v6"/></symbol>
+ <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><circle cx="16" cy="7" r="3"/></symbol>
+ <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M7 21v-3M17 21v-3"/></symbol>
+ <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z"/></symbol>
+</svg>
+
+<header class="hero">
+ <div class="lng" role="group" aria-label="Idioma / Language"><button data-l="es" lang="es">ES</button><button data-l="en" lang="en">EN</button></div>
+ <div class="wrap">
+  <span class="script">Casa Coral</span>
+  <h1>Bienvenido a tu casa junto al mar</h1>
+  <p>Tu guía de Casa Coral y de Zihua: la casa, las playas, dónde comer y todo lo que hay que vivir.</p>
+  <div class="badges">
+   <span class="badge"><span class="stars" aria-hidden="true"><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg></span>Anfitriona 5 estrellas, más de 5 años</span>
+   <span class="badge">13 min a pie del muelle</span>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+<!-- INICIO -->
+<section class="view" id="v-inicio">
+ <div class="rings" id="rings" aria-label="Historias del pueblo"></div>
+
+ <div class="host">
+  <img src="img/erika2.jpg" alt="Erika, tu anfitriona">
+  <span class="script">Hola, soy Erika</span>
+  <p>Cuando decidí abrir Casa Coral me hice una pregunta: <b>¿qué me gustaría encontrar a mí al llegar a un Airbnb?</b> Me encanta viajar y conocer lugares nuevos, y sé lo bonito que se siente llegar a una casa donde alguien pensó en cada detalle. Así la preparé: como la habría querido para mí.</p>
+  <p>Llevo más de 5 años recibiendo huéspedes, y lo que más me dicen es que soy cercana, amable y que les aviso las cosas justo cuando las necesitan. Eso es lo que quiero para ti: que descanses, comas rico, conozcas Zihua como local y te vayas con ganas de volver.</p>
+  <p class="firma">Erika</p>
+  <div class="chipsline"><span class="tag">Cercana</span><span class="tag pet">Detallista</span><span class="tag no">Viajera</span></div>
+ </div>
+
+ <div class="tiles">
+  <a class="tile big" href="#casa"><span class="ico"><svg><use href="#i-house"/></svg></span><span><b>Mi casa, tu casa</b><br><span>Cómo usar todo, cuándo te atiendo y las reglas explicadas.</span></span></a>
+  <a class="tile" href="#playas"><span class="ico c-rosa"><svg><use href="#i-wave"/></svg></span><b>Playas</b><span>Cuál elegir y tu plan perfecto</span></a>
+  <a class="tile" href="#planes"><span class="ico c-amar"><svg><use href="#i-compass"/></svg></span><b>Planes</b><span>Bici, tortugas, ballenas, museos</span></a>
+  <a class="tile" href="#directorio"><span class="ico c-turq"><svg><use href="#i-list"/></svg></span><b>Comer y pedir</b><span>Lugares verificados y a domicilio</span></a>
+  <a class="tile" href="agenda/"><span class="ico c-rosa"><svg><use href="#i-cal"/></svg></span><b>Agenda</b><span>Eventos de este mes</span></a>
+  <a class="tile" href="transporte/"><span class="ico c-turq"><svg><use href="#i-bus"/></svg></span><b>Cómo moverte</b><span>Combis, taxis y rutas</span></a>
+  <a class="tile" href="#beneficios"><span class="ico c-amar"><svg><use href="#i-gift"/></svg></span><b>Club Casa Coral</b><span>Regalos para tu próxima visita</span></a>
+ </div>
+
+ <section class="club" id="beneficios">
+  <div class="top">
+   <span class="script">Club Casa Coral</span>
+   <p>Si ya eres parte de esta casa, queremos consentirte la próxima vez. Regístrate una sola vez y te avisamos por WhatsApp de tus beneficios.</p>
+  </div>
+  <div class="steps">
+   <div class="step"><span class="n c-rosa">1</span><div><b>Bienvenida de socio</b><span>Al registrarte recibes un regalo de bienvenida para tu próxima estancia.</span></div></div>
+   <div class="step"><span class="n c-amar">2</span><div><b>Mientras más vuelves, más te consentimos</b><span>Desde tu segunda visita, un descuento especial en tu reservación de Airbnb, y en la tercera un detalle sorpresa en la casa.</span></div></div>
+   <div class="step"><span class="n c-turq">3</span><div><b>Recomienda y gana</b><span>Cuando alguien que nos recomendaste se hospeda, ustedes dos reciben un detalle.</span></div></div>
+   <div class="step"><span class="n c-ink">4</span><div><b>Entérate primero</b><span>Fechas especiales, temporada de ballenas y promociones antes que nadie. Síguenos en Facebook: Casa Coral Zihua.</span></div></div>
+  </div>
+  <a class="cta" href="https://forms.gle/Bwadu4sKejag4jH99">Quiero ser parte del club</a>
+  <p class="note">Las reservaciones y descuentos siempre se hacen dentro de Airbnb. Solo usamos tus datos para enviarte beneficios de Casa Coral y puedes darte de baja cuando quieras.</p>
+ </section>
+
+ <div class="sos"><h3>Si algo pasa</h3><p style="margin:6px 0 0">Emergencias: <b>911</b>. Para cualquier cosa de la casa, escríbenos por la app de Airbnb.</p></div>
+</section>
+
+<!-- MI CASA, TU CASA -->
+<section class="view" id="v-casa">
+ <div class="vt"><span class="script">Mi casa, tu casa</span><p>Casa privada para hasta 6 personas, en una zona tranquila, plana y caminable.</p></div>
+ <div class="gal" id="gal"></div>
+ <div class="amen" id="amen"></div>
+
+ <div class="attn" id="horarios">
+  <h3>Cuándo y cómo te atiendo</h3>
+  <p style="margin:6px 0 0">Estoy aquí para ayudarte. También tengo una familia a la que me dedico: desde las 9:00 p.m. es nuestro tiempo juntos.</p>
+  <ul>
+   <li><b>Durante el día:</b> escríbeme por Airbnb y te respondo lo antes posible.</li>
+   <li><b>Después de las 9:00 p.m.:</b> solo urgencias, al número que aparece en la app.</li>
+   <li><b>Gas, agua, mantenimiento y limpieza</b> trabajan hasta las 6:00 p.m. Si no es emergencia, lo resolvemos al día siguiente.</li>
+  </ul>
+  <p style="margin:8px 0 0">¿Necesitas algo especial? Avísame con tiempo y en horario de día, así los proveedores pueden atenderte.</p>
+ </div>
+
+ <div class="sec"><span class="script">Guía rápida</span><p>Lo práctico para que todo funcione perfecto.</p></div>
+ <div id="guia"></div>
+
+ <div class="sec" id="reglas"><span class="script">Reglas, explicadas</span><p>Existen por la sana convivencia con los vecinos y para que la casa esté perfecta para ti y para quien llegue después. Donde lo pide Airbnb o la ley, te dejamos la fuente.</p></div>
+ <div id="rules"></div>
+</section>
+
+<!-- PLAYAS -->
+<section class="view" id="v-playas">
+ <div class="vt"><span class="script">Playas</span><p>Bahía de agua tranquila, mar abierto para caminar y comer rico, Ixtapa a 20 minutos y excursiones que valen el viaje.</p></div>
+ <div class="chips" role="group" aria-label="Filtrar playas" id="pf"></div>
+ <div id="plist"></div>
+ <div id="pplan"></div>
+</section>
+
+<!-- PLANES -->
+<section class="view" id="v-planes">
+ <div class="vt"><span class="script">Planes</span><p>Naturaleza, cultura y sabor para cuando ya te diste tu primer chapuzón.</p></div>
+ <div class="chips" role="group" aria-label="Filtrar planes" id="xf"></div>
+ <div id="xlist"></div>
+ <div class="sec"><span class="script">Mis planes perfectos</span><p>Elige uno y vívelo como lo vivo yo.</p></div>
+ <div class="chips" role="group" aria-label="Elegir plan perfecto" id="mpf"></div>
+ <div id="mplan"></div>
+</section>
+
+<!-- DIRECTORIO -->
+<section class="view" id="v-directorio">
+ <div class="vt"><span class="script">Comer y pedir</span><p>Solo lugares vigentes y muy bien calificados por cientos de viajeros, más los favoritos de Erika.</p></div>
+ <input class="search" id="q" type="search" placeholder="Busca: tacos, mariscos, snorkel…" aria-label="Buscar en el directorio">
+ <div class="chips" role="group" aria-label="Categoría" id="df"></div>
+ <div class="chips hrs" role="group" aria-label="Horario" id="dh"></div>
+ <div id="dlist"></div>
+ <p class="note">Calificaciones de Google revisadas en diciembre de 2026. Confirma horarios antes de ir.</p>
+</section>
+
+<footer>
+ <img src="img/logo-mini.png" alt="">
+ <span class="script">Casa Coral</span><br>Zihuatanejo, Guerrero · Hecho con cariño por Erika<br><button class="lnk" data-l="en" lang="en">Read in English</button>
+</footer>
+</main>
+
+<nav class="bar" aria-label="Secciones">
+ <a href="#inicio"><svg><use href="#i-home"/></svg>Inicio</a>
+ <a href="#casa"><svg><use href="#i-house"/></svg>Mi casa</a>
+ <a href="#playas"><svg><use href="#i-wave"/></svg>Playas</a>
+ <a href="#planes"><svg><use href="#i-compass"/></svg>Planes</a>
+ <a href="#directorio"><svg><use href="#i-list"/></svg>Comer</a>
+</nav>
+
+<div id="sv" role="dialog" aria-modal="true" aria-label="Historia">
+ <div class="bg" id="svbg"><video id="svv" muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none"></video></div><div class="bars" id="svbars"></div>
+ <button class="zone zl" id="svp" aria-label="Anterior"></button><button class="zone zr" id="svn" aria-label="Siguiente"></button>
+ <button class="x" id="svx" aria-label="Cerrar">×</button>
+ <div class="txt"><span class="k" id="svk"></span><h2 id="svh"></h2><p id="svt"></p><span class="dato" id="svd"></span></div>
+</div>
+
+<script>
+{
+let ORIG=null,LANG="es";
+const build=L=>{
+const E=L==="en"&&window.EN?window.EN:null;
+document.documentElement.lang=L;
+document.querySelectorAll(".lng button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+if(window.EN){
+ if(!ORIG)ORIG={h:Object.fromEntries(Object.keys(EN.html).map(k=>[k,document.querySelector(k).innerHTML])),a:EN.attrs.map(([sel,at])=>document.querySelector(sel).getAttribute(at))};
+ for(const k in EN.html)document.querySelector(k).innerHTML=E?EN.html[k]:ORIG.h[k];
+ EN.attrs.forEach(([sel,at,v],i)=>document.querySelector(sel).setAttribute(at,E?v:ORIG.a[i]));
+}
+const U=E?E.ui:{llegar:"Cómo llegar →",oficial:"Sitio oficial →",operadores:"Ver operadores →",resenas:"reseñas en Google",fav:"Favorito de Erika",llamar:"Llamar",sitio:"Sitio →",mapa:"Mapa →",vacio:"No encontramos nada con esa búsqueda.",llevar:"Para llevar",otros:"Más opciones",de:"de",nopet:"No pet-friendly",pet:"Pet-friendly"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q+", Guerrero, México");
+const star='<svg class="star"><use href="#i-star"/></svg>';
+const tag=(x,c)=>`<span class="tag${c?" "+c:""}">${esc(x)}</span>`;
+const chips=(el,list,cur,fn)=>{el.innerHTML=list.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${esc(l)}</button>`).join("");el.onclick=e=>{const b=e.target.closest(".chip");if(b)fn(b.dataset.k)}};
+const media=(x,alt)=>x.v?`<video class="ph" src="img/v_${x.v}.mp4" poster="img/${x.img}.jpg" muted loop playsinline autoplay preload="none" aria-label="${esc(alt)}"></video>`:x.img?`<img class="ph" src="img/${x.img}.jpg" alt="${esc(alt)}" loading="lazy">`:`<div class="noph g${x.c||1}" aria-hidden="true">${esc(alt)}</div>`;
+const planBox=(p,cls)=>`<div class="tip ${cls||""}"><span class="script">${esc(p.h)}</span><p class="why">${esc(p.w)}</p><ol class="plan">${p.s.map(([t,d])=>`<li><time>${esc(t)}</time><span>${esc(d)}</span></li>`).join("")}</ol>${p.n?`<p class="note">${esc(p.n)}</p>`:""}</div>`;
+const AB=E?"https://www.airbnb.com/help/article/":"https://www.airbnb.mx/help/article/";
+
+/* ---------- Casa ---------- */
+const FOTOS=[["sala","Sala con aire acondicionado"],["alberca3","Tu alberca privada"],["frente","Frente de la casa: alberca y sillas para descansar"],["recamara","Recámara principal con balcón"],["cocina2","Cocina con licuadora, cafetera y microondas"],["cocina","Cocina y comedor"],["asador2","Asador para tu parrillada"],["recamara2","Segunda recámara"],["regadera","Baño completo"],["balcon","Vista desde el balcón"]].map((x,i)=>E?[x[0],E.FOTOS[i]||x[1]]:x);
+document.getElementById("gal").innerHTML=FOTOS.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("");
+const AMEN=E?E.AMEN:["Hasta 6 personas","Alberca privada","3 aires acondicionados","Wi-Fi 100 megas","Home office","Asador","Bicicletas","Juegos de mesa","Lavadora","Smart TV","Pet-friendly","Paneles solares"];
+document.getElementById("amen").innerHTML=AMEN.map(a=>`<span>${esc(a)}</span>`).join("");
+
+const GUIA=E?E.GUIA:[
+ ["Llegada y portón",["Llegada desde las 3:00 p.m. Un coanfitrión te recibe y te entrega las llaves de la casa y del portón peatonal.","El portón eléctrico es solo para autos: ábrelo y ciérralo por completo, su mecanismo es delicado. Usa el estacionamiento señalizado."]],
+ ["Aire acondicionado",["Hay 3 equipos: sala y uno por recámara. Enfría poco a poco, bajando de 2 en 2 grados, con puertas y ventanas cerradas.","Si sales varias horas, apágalos. Deja los controles donde los encontraste."]],
+ ["Cocinar sin que suene la alarma",["Prende la campana (a la derecha es más fuerte, al centro se apaga), apaga el aire y abre al menos 2 puertas. Usa el ventilador para refrescar. Así no se activa el detector de humo."]],
+ ["Café y agua",["La cafetera y el despachador del refri van solo con agua de garrafón. Una cucharadita al ras por taza; la cafetera se prende del costado."]],
+ ["Wi-Fi y TV",["Wi-Fi de 100 megas. Los datos de conexión están en la tarjeta de bienvenida de la casa.","En la Smart TV usa el botón Smart Hub y cierra tu sesión de Netflix u otras apps al salir."]],
+ ["Alberca",["Abierta de 8:00 a 22:00. Mide 4 × 2 m y 1 m de profundidad, así que no se permiten clavados, ni subirse al macetero o a las piedras.",["Antes de entrar, enjuágate en la regadera exterior para quitar arena, sudor y bloqueador; usa solo bloqueador natural.","Niñas y niños siempre con un adulto y con salvavidas o flotador; los bebés, con pañal de alberca.","Dentro de la alberca, nada de comida, bebidas, vidrio ni objetos punzocortantes.","No entres después de comer ni si tomaste alcohol."]]],
+ ["Arena y trajes de baño",["Quítate la arena en la regadera exterior antes de entrar a la casa o a la alberca, sin dejar correr el agua de más.","Pon a secar tus trajes de baño y toallas al sol: ya secos, la arena se sacude sola y luego puedes lavarlos.","Si queda arena en el baño, deja que seque y recógela con escoba."]],
+ ["Tu peludo en casa",["Te prestamos camita, platitos y una toallita para él.","Báñalo en la regadera exterior al volver de la playa. Si quiere chapotear, pide con anticipación su alberca de mascotas."]],
+ ["El día de tu salida",["Salida a las 11:00 a.m. Avísanos la noche anterior a qué hora te vas.","Quita los restos de comida de los trastes y enjuágalos, vacía el refrigerador, saca la basura desde la noche anterior, apaga aires y luces y revisa que no olvides nada. Un anfitrión siempre te despide."]]
+];
+const para=x=>Array.isArray(x)?`<ul>${x.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:`<p>${esc(x)}</p>`;
+document.getElementById("guia").innerHTML=GUIA.map(([t,d])=>`<details><summary>${esc(t)}</summary><div class="body">${d.map(para).join("")}</div></details>`).join("");
+
+const LGT="https://www.diputados.gob.mx/LeyesBiblio/pdf/LGT.pdf",DP="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf";
+const RULES=E?E.RULES(AB,LGT,DP):[
+ ["Llegada",[
+  ["Máximo 6 personas registradas","Solo pueden hospedarse las personas incluidas en la reservación."],
+  ["Identificación oficial","Cada adulto muestra su INE o pasaporte vigente al llegar. Si prefieres, envíala antes por el chat de Airbnb para agilizar tu entrada.",LGT,"Ley General de Turismo, artículo 58, fracción X Ter",'La ley pide que, cuando viajan menores, los adultos acrediten <em>“su mayoría de edad a través de documentos oficiales”</em>.'],
+  ["Si viajas con niñas, niños o adolescentes","Muestra el acta de nacimiento u otro documento que acredite el parentesco, la tutela o la custodia. Es una reforma del 13 de noviembre de 2026 para proteger a los menores.",LGT,"Ley General de Turismo, artículo 58, fracción X Ter",'<em>“…deberán requerir a los turistas que sean acompañados por menores de edad, acreditar el parentesco, la patria potestad, tutela o guarda y custodia que tengan con los menores […] de lo contrario, se les deberá negar el servicio y se dará aviso a las autoridades investigadoras correspondientes…”</em>'],
+  ["Tus datos están protegidos","Solo los usamos para el control de acceso y se tratan de forma confidencial.",DP,"Ley Federal de Protección de Datos Personales"]]],
+ ["Convivencia",[
+  ["Cuida la casa como tu hogar","Casa Coral no es un hotel: es una casa que compartimos contigo.",AB+"2894","Lo dice Airbnb: reglas fundamentales para huéspedes"],
+  ["Sin fiestas ni reuniones","Horario de silencio de 22:00 a 08:00.",AB+"3345","Lo dice Airbnb: política sobre conductas molestas"],
+  ["Cero tolerancia a drogas","Ni drogas, ni estupefacientes, ni actividades ilícitas. Si ocurre, daremos aviso a las autoridades."],
+  ["Fumar solo al aire libre","Excepto en el balcón y el área de lavado."]]],
+ ["Clima tropical e insectos",[
+  ["Trastes y comida","Lava tus trastes después de usarlos y no dejes comida fuera del refri ni croquetas servidas."],
+  ["Basura","Sácala en bolsa cerrada al contenedor que está afuera del condominio en cuanto se llene, y siempre la noche anterior a tu salida. El camión pasa diario a las 6:00 a.m."]]],
+ ["Agua, alberca y mascotas",[
+  ["Agua y lavadora","La casa se abastece con un tinaco y una cisterna. En estancias cortas usa máximo 2 cargas de lavadora; en estancias largas, lava cuando llegue el agua del servicio público. Detergentes, suavizantes y cualquier otro producto para lavar corren por tu cuenta."],
+  ["Alberca de 8:00 a 22:00","Sin clavados y niños siempre con un adulto. Todos los detalles están en la guía rápida."],
+  ["Mascotas bienvenidas","Con correa siempre que salgan de la casa, nada de subirse a los muebles y sus necesidades en el patio; hay que recogerlas. La alberca principal no es para ellos: pregunta por su alberca de mascotas."]]],
+ ["Estancias largas",[
+  ["Como en casa","Al llegar tendrás lo necesario para empezar; después, surte tus insumos como lo harías en tu hogar. Cada 15 días nuestro personal hace aseo en un horario que acordemos contigo, y la lavadora se usa conforme llegue el agua del servicio público. Si necesitas algo más, pídelo con tiempo por Airbnb y lo coordinamos."]]],
+ ["Limpieza, daños y comunicación",[
+  ["Daños o limpieza profunda","Lo que vaya más allá del uso normal se gestiona a través de Airbnb.",AB+"1415","Lo dice Airbnb: cómo funcionan los cobros por daños"],
+  ["Avísanos al momento","Hacemos todo para que la casa esté al 100%, pero la vida sucede. Si algo falla, escríbenos en cuanto pase. Gas, agua y otros proveedores solo trabajan en horario laboral, así que pide lo que necesites con anticipación."]]],
+ ["Salida",[
+  ["Avisa tu hora de salida","La noche anterior. Salida tardía de hasta 1 hora sin costo, según disponibilidad; si llega otro huésped ese día, solo 20 minutos. Más tiempo cuesta 50% de la noche vigente y se cobra por Airbnb."]]]
+];
+document.getElementById("rules").innerHTML=RULES.map(([g,items])=>`<h4 class="grp">${esc(g)}</h4>`+items.map(([t,d,u,ul,quote])=>`<details><summary>${esc(t)}</summary><div class="body"><p>${esc(d)}</p>${quote?`<blockquote>${quote}</blockquote>`:""}${u?`<a class="src" href="${u}">${esc(ul)} →</a>`:""}</div></details>`).join("")).join("")+(E?E.ui.rulesnote(AB):`<p class="note">Todas estas reglas están en el anuncio de Airbnb. <a href="${AB}472">Así funcionan las reglas de la casa en Airbnb</a>.</p>`);
+
+/* ---------- Playas ---------- */
+const NOPET=U.nopet,PET=U.pet;
+const PLAYAS=[
+ {n:"Las Gatas",g:"bahia",img:"gatas3",t:"Como una alberca gigante: un rompeolas de piedra deja el agua casi sin olas y transparente. Ideal para niños, para nadar sin miedo y para ver peces de colores con visor. Llegas en lancha desde el muelle en 10 minutos o, si eres aventurero, por el sendero rocoso desde La Ropa.",ok:["Para nadar","Niños","Snorkel"],pet:false,no:["Lleva zapato acuático"]},
+ {n:"La Ropa",g:"bahia",img:"ropa2",t:"Arena suave y dorada, oleaje que apenas murmura y restaurantes con camastros a la orilla. De día es para nadar; al caer la tarde, para ver el atardecer con los pies en el agua. De noche su andador es de los más bonitos y, con suerte, verás tortugas desovar.",ok:["Para nadar","Atardecer","Taxi o combi"],pet:false,no:["Lleva efectivo"]},
+ {n:"La Madera",g:"bahia",img:"sirena2",cap:"La sirena de bronce entre La Madera y el Paseo del Pescador",t:"Llegas caminando desde casa por el Paseo del Pescador. Entre los dos te espera la sirena de bronce, sentada en su roca mirando la bahía: la foto obligada. Oleaje suave, bares con vista y desayunos frente al mar. Se llama así porque en los años 20 aquí se cargaban maderas finas.",ok:["A pie desde casa","Oleaje suave"],pet:true,no:[]},
+ {n:"Principal",g:"bahia",img:"principal3",t:"El corazón del pueblo. De mañana, las lanchas de los pescadores y el mejor amanecer entre 6:40 y 7:30. De tarde, las canchas frente al mar, el nuevo andador y familias por todos lados. De noche se prende: restaurantes de mariscos con música, bares, karaoke para cantar a todo pulmón y la zona peatonal a dos calles. Para nadar, mejor otra: aquí llegan las lanchas.",ok:["A pie desde casa","Amanecer","Vida nocturna"],pet:true,no:["Mejor no nadar"]},
+ {n:"Contramar",g:"bahia",img:"contramar",t:"Playita escondida a la que se llega por un sendero difícil. Solo para aventureros, con calzado firme y agua para el camino.",ok:["Aventura"],pet:true,no:["Sendero difícil"]},
+ {n:"La Majahua",g:"abierto",img:"majahua",v:"majahua",t:"Una de las playas secretas de Zihua, a 5 minutos por el camino viejo a Ixtapa: virgen, sin restaurantes y con una vista que parece pintada. Ve al atardecer: el cielo se pone rosa y morado detrás de las palmeras y no te vas a arrepentir. Lleva agua, algo de comer y repelente de mosquitos.",ok:["Atardecer","Surf","Fotos"],pet:true,no:["Corrientes peligrosas: no nadar"]},
+ {n:"Larga",g:"abierto",img:"larga3",t:"12 km de arena antes del aeropuerto: caminatas eternas, caballos y atardeceres dorados con los Morros de Potosí al fondo. Las enramadas te prestan alberca, baño y regadera con tu consumo, y la comida es muy rica. La favorita de los peludos.",ok:["Atardecer","Alberca en enramadas","Caballos"],pet:true,no:["Oleaje fuerte: no nadar"]},
+ {n:"Blanca",g:"abierto",img:"blanca2",t:"Arena clara, mar abierto y enramadas con alberca frente al mar donde la comida es casi gourmet. De diciembre a marzo, con suerte, ballenas y delfines a lo lejos; todo el año, pelícanos y garzas. Aquí está el campamento tortuguero Ayotlcalli.",ok:["Tortugas","Alberca en enramadas"],pet:true,no:["Oleaje muy fuerte"]},
+ {n:"Barra de Potosí",g:"abierto",img:"kayak",t:"Un pueblito de pescadores donde el mar abraza una laguna de agua tranquila: manglar con más de 20 especies de aves, kayak al amanecer y tiritas de pescado en las enramadas. Aquí la comida es de pueblo, hecha con calma. El mar se pone bravo en algunas temporadas: nada en la laguna. Puedes ir en auto (unos 40 min) o en transporte público con 2 combis: una de casa al aeropuerto (en mi guía era la de franja azul) y otra del aeropuerto a Barra (la de franja verde). Confirma con el chofer, las rutas cambian.",sub:"<b>Experiencia que recomiendo:</b> cocina comida mexicana con una familia del pueblo (tortillas, salsas, guacamole) y comparte la mesa con ellos. Se reserva en Airbnb Experiencias: 4.92 con 48 reseñas.",u:"https://www.airbnb.mx/experiences/504639",ul:"Ver la experiencia",ok:["Laguna para niños","Kayak","Aves"],pet:true,no:["Mar bravo en temporadas","Lleva efectivo"]},
+ {n:"Manzanillo",g:"abierto",c:1,t:"El paseo con mejor relación costo-beneficio: los lancheros del muelle te llevan por la bahía, los Morros de Potosí y Playa Blanca hasta esta playa virgen. Aunque está en mar abierto, el agua es casi como una alberca: sin olas o muy suaves, totalmente cristalina y con fondo de máximo 5 metros, perfecta para nadar entre peces de arrecife de colores. No hay restaurantes, pero puedes llevar tus alimentos y bebidas y comer en la lancha, de ida o de regreso, para aprovechar al máximo el tiempo en el agua. Lleva visor y bloqueador natural. Unas 5 horas, y en temporada, con suerte, ballenas y delfines en el camino.",ok:["Tour en lancha","Snorkel","Delfines y ballenas"],pet:true,no:["Sin servicios"]},
+ {n:"Isla Ixtapa",g:"ixtapa",img:"islaixtapa",t:"Una isla de agua cristalina a 10 minutos en lancha desde Playa Linda, con venados que pasean entre los visitantes. Tiene cuatro playas:",list:["Cuachalalate: la principal, donde llegan las lanchas, con restaurantes de mariscos, masajes en la arena y renta de visores y kayaks.","Varadero: agua tranquila y restaurantes con mesas en la arena; ideal para comer pescado a la talla.","Coral: la del snorkel, con arrecife de coral y peces de colores a pocos metros de la orilla.","Carey: la más pequeña y tranquila, sin restaurantes, para tomar el sol en calma."],sub:"<b>Cómo llegar:</b> en auto o taxi a Playa Linda y ahí toma la lancha. Salen desde las 8:00 a.m. y la última regresa hacia las 5 o 6 p.m.: pregunta el horario al comprar tu boleto y no lo pierdas.",ok:["Snorkel","Para nadar","Niños"],pet:false,no:[]},
+ {n:"Linda",g:"ixtapa",img:"linda",t:"La playa frente al Parque Ecológico Aztlán. Mi mañana ideal: estaciona en la entrada, pedalea la ciclopista entre la selva y, al salir, desayuna frente al mar con el sonido de las olas, la música y el bullicio de las familias. De aquí salen las lanchas a Isla Ixtapa; hay cocos frescos, artesanías y, junto, el cocodrilario.",ok:["Familias","Desayuno frente al mar","Kayak"],pet:true,no:["Revisa banderas"]},
+ {n:"El Palmar",g:"ixtapa",img:"palmar",t:"La gran playa de la zona hotelera de Ixtapa: 3 km de arena frente a los hoteles, con paseos en paracaídas, banana y motos acuáticas. Atardeceres preciosos y temporada de tortugas. Mar abierto: revisa las banderas antes de meterte.",ok:["Atardecer","Deportes acuáticos"],pet:true,no:["Mar abierto"]},
+ {n:"Troncones",g:"excursion",img:"troncones",t:"Pueblito surfero a 30 minutos: playa casi virgen, olas para todos los niveles y escuelas de surf. Tiene una vibra muy especial, con frecuentes torneos de surf, fiestas en la playa y eventos culturales y musicales. Revisa la agenda: casi siempre hay algo.",ok:["Surf","Eventos","Excursión"],pet:true,no:["Mar abierto"]},
+ {n:"Bahía de Papanoa",g:"excursion",img:"papanoa3",cap:"Hamacas en el agua bajo las palapas, en la Bahía de Papanoa",t:"A 1 h 15 del aeropuerto por la carretera costera. La magia está en sus bahías cerradas de agua tranquila: palapas sobre el agua donde comes mariscos y te mecen las hamacas casi tocando el mar. Sube al mirador por la vista y tómate la foto en las letras de colores. Ojo de Agua es playa incluyente.",ok:["Excursión de un día","Agua tranquila","Playa incluyente"],pet:true,no:["En auto"]}
+].map((p,i)=>E&&E.PLAYAS[i]?{...p,...E.PLAYAS[i]}:p);
+const pname=p=>E?p.n:/^(Isla|Barra|Bahía|Troncones)/.test(p.n)?p.n:"Playa "+p.n;
+const PF=E?E.PF:[["todas","Todas"],["bahia","En la bahía"],["abierto","Mar abierto"],["ixtapa","Ixtapa"],["excursion","Excursiones"]];
+const PPLAN=E?E.PPLAN:{
+ todas:{h:"Atardecer en La Ropa",w:"Mi plan favorito, sencillo y perfecto.",s:[["5:30","Sal de casa en taxi o combi rumbo a Playa La Ropa."],["6:00","Busca un lugar frente al mar, quítate los zapatos y siente el agua en los pies."],["6:30","Pide una cerveza fría, un coco o tu bebida favorita y platica sin prisa."],["7:00","El sol se esconde detrás de la bahía: guarda el celular un momento y solo mira."],["Noche","Camina el andador y cena ahí mismo con música."]],n:"Cuando el cielo se pone naranja, entiendes por qué la gente vuelve."},
+ bahia:{h:"Mi plan perfecto para Las Gatas",w:"Un día de mar tranquilo, snorkel y comida sin prisa.",s:[["8:00","Desayuno ligero en casa: huevito, fruta y café."],["9:00","Salimos caminando al muelle."],["9:30","Lancha colectiva (unos $100 por persona, regreso 5 pm) o privada ($700 a $800 hasta 10 personas). No pierdas tu boleto."],["10:30","Elige enramada: con tu consumo te prestan baño, regadera y mesa. Solo efectivo."],["11:00","Pide la comida para la 1 o 2 pm y a nadar hasta las 12:30."],["14:00","Comida sin prisa."],["15:00","Mientras baja el sol intenso, camina al final de la playa entre sombra y pececitos o date un masaje frente al mar."],["16:00","Otra hora u hora y media de nadar en esa inmensa alberca sin olas."],["Tarde","Regreso en lancha con el atardecer."]],n:"Lleva zapato acuático: hay piedrecitas de arrecife. Precios de mi última visita; pueden variar."},
+ abierto:{h:"Enramada con alberca",w:"Playa Larga o Playa Blanca: mar abierto para ver, alberca para nadar.",s:[["11:00","Taxi o auto rumbo a Playa Larga o Playa Blanca (15 a 20 min)."],["11:30","Escoge enramada: con tu consumo usas su alberca frente al mar, baño y regadera."],["12:00","Alberca, camastro y una michelada mirando las olas."],["14:00","Tiritas de pescado, pescado a la talla o una mariscada espectacular para compartir."],["17:00","Caminata por la orilla con tu peludo y atardecer dorado con los Morros de Potosí al fondo."]],n:"El mar aquí es fuerte: disfrútalo desde la orilla y nada en la alberca. En temporada, con suerte, verás ballenas y delfines saltando a lo lejos: un espectáculo."},
+ ixtapa:{h:"Bici, desayuno e isla",w:"Un día completo en Ixtapa.",s:[["7:30","Pedalea la ciclopista del Parque Aztlán (mira el plan de bici en Planes)."],["9:30","Desayuno frente al mar en Playa Linda."],["10:30","Lancha a Isla Ixtapa."],["11:00","Snorkel en Playa Coral entre arrecifes."],["14:00","Comida en Varadero o Cuachalalate y, si se antoja, un masaje en la arena."],["17:00","Última lancha de regreso y atardecer en el Mirador de Ixtapa."]]},
+ excursion:{h:"Día en Barra de Potosí",w:"Pueblo, laguna y comida hecha con calma.",s:[["8:00","En auto: toma la carretera rumbo al aeropuerto y sigue a Barra de Potosí (unos 40 min). En transporte público: son 2 combis, una de casa al aeropuerto y otra del aeropuerto a Barra (franja azul y luego franja verde; confirma con el chofer)."],["9:00","Kayak en la laguna entre manglares y aves."],["11:00","Cocina con una familia local (experiencia de Airbnb) o descansa en una enramada."],["14:00","Tiritas de pescado y pescado a la talla con los pies en la arena."],["17:00","Atardecer en la playa antes de volver."]]}
+};
+const pf=document.getElementById("pf"),pl=document.getElementById("plist"),pp=document.getElementById("pplan");
+const drawP=k=>{chips(pf,PF,k,drawP);pl.innerHTML=PLAYAS.filter(p=>k==="todas"||p.g===k).map(p=>`<article class="card">${media(p,pname(p))}${p.cap?`<p class="cap">${esc(p.cap)}</p>`:""}<div class="in"><h3>${esc(pname(p))}</h3><p>${esc(p.t)}</p>${p.list?`<ul style="margin:8px 0 0;padding-left:20px">${p.list.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}${p.sub?`<p class="sub">${p.sub}</p>`:""}<div class="tags">${p.ok.map(x=>tag(x)).join("")}${tag(p.pet?PET:NOPET,p.pet?"pet":"no")}${p.no.map(x=>tag(x,"no")).join("")}</div><a class="go" href="${maps(pname(p))}">${U.llegar}</a>${p.u?`<a class="go" href="${p.u}">${esc(p.ul)} →</a>`:""}</div></article>`).join("");pp.innerHTML=planBox(PPLAN[k],k==="ixtapa"?"t2":k==="todas"?"t3":"")};
+drawP("todas");
+
+/* ---------- Planes ---------- */
+const PLANES=[
+ {g:"natura",n:"Bici por la ciclopista del Parque Aztlán",img:"bici",cap:"Las bicis de Casa Coral, con su canastita, en la ciclopista",t:"La casa tiene bicicletas para ti. Súbelas al auto, estaciónate en la entrada de Playa Linda (junto al Oxxo) y entra al Parque Ecológico Aztlán: unos 4.5 km de ciclopista bajo la sombra de la selva, lejos de los coches, entre tejones, garzas e iguanas. Llega hasta la otra entrada, regresa y termina desayunando frente al mar. Sales nuevo: sin estrés y con toda la energía de la ciudad soltada en el camino.",tags:["Gratis","Familias","7 a 9 a.m."],q:"Parque Ecológico Aztlán, Ixtapa"},
+ {g:"natura",n:"Fauna libre en el Parque Aztlán",img:"tejones",t:"Aquí los animales mandan. Los tejones cruzan la ciclopista en familia con la cola levantada y no te tienen miedo: les encanta pasearse entre la gente. Entre los manglares verás garzas blancas, espátulas rosas, iguanas, loros y, con suerte, venados y armadillos. Míralos sin darles de comer: el letrero del parque pide ayudar a protegerlos.",tags:["Naturaleza","Gratis"],q:"Parque Ecológico Aztlán, Ixtapa"},
+ {g:"natura",n:"Liberación de tortugas",img:"tortugas",v:"tortugas",cap:"Crías corriendo al mar en una liberación a la que fuimos",t:"Ver a una tortuguita del tamaño de tu mano correr hacia el mar es algo que no se olvida. El campamento tortuguero Ayotlcalli, en Playa Blanca, protege a las tortugas laúd, golfina y prieta. De finales de octubre a mediados de diciembre nacen las crías y las liberaciones son al atardecer. Mira y no toques: ellas tienen que sentir la arena para volver algún día.",tags:["Familias","Oct a dic"],q:"Campamento Tortuguero Ayotlcalli Playa Blanca"},
+ {g:"natura",n:"Ballenas jorobadas",img:"ballena",t:"Cada invierno viajan miles de kilómetros para dar a luz y criar a sus ballenatos frente a nuestra costa. Temporada de diciembre a marzo; los delfines suelen acompañarlas. Sal por la mañana, cuando el mar está más tranquilo, con operadores bien calificados.",tags:["Dic a mar","Mañana"],q:"Muelle de Zihuatanejo",dir:true},
+ {g:"natura",n:"Snorkel y catamarán",img:"snorkel",t:"Las Gatas, Playa Coral en Isla Ixtapa y Manzanillo son las mejores zonas para ver peces de colores. Los catamaranes salen por la mañana y al atardecer.",tags:["Mañana o atardecer"],q:"Muelle de Zihuatanejo",dir:true},
+ {g:"natura",n:"Kayak en Barra de Potosí",img:"barra",t:"Remar al amanecer entre manglares y aves en la laguna. Ideal para una mañana tranquila y en familia.",tags:["Naturaleza"],q:"Barra de Potosí"},
+ {g:"natura",n:"Paddle board en la bahía",img:"paddle",t:"Remar de pie sobre el agua tranquila de la bahía de Zihuatanejo, con un instructor que te enseña en la arena antes de entrar: 30 minutos de práctica en la playa y 90 en el mar. Incluye tabla, chaleco salvavidas e instructor certificado por SECTUR. Grupos desde 3 personas, sábados con reservación.",tags:["Sábados","Desde 3 personas"],q:"Playa La Ropa, Zihuatanejo",u:"https://alber.tours/paddle-surf-ixtapa-zihuatanejo/",dir:true},
+ {g:"pueblo",n:"Paseo del Pescador de noche",img:"pescador_noche",t:"El malecón del muelle a La Madera se ilumina al caer la noche y la bahía se llena de reflejos. Artesanías, mariscos, música y el atardecer más bonito caminando. Sigue hasta el nuevo andador del Capricho del Rey, junto al mar.",tags:["A pie desde casa","Gratis"],q:"Paseo del Pescador, Zihuatanejo"},
+ {g:"pueblo",n:"Centro y zona peatonal",img:"peatonal2",t:"Calles adoquinadas para comer, bailar y tomar un helado. Galerías de artistas guerrerenses, mezcales artesanales para regalar y esculturas de bronce que cuentan la vida de los pescadores.",tags:["A pie desde casa"],q:"Centro, Zihuatanejo"},
+ {g:"pueblo",n:"Mercadito Zanka",img:"zanka_letrero",t:"La novedad de Zihua: un patio de food trucks al aire libre, con más de 20 puestos y música en vivo: tacos, hamburguesas, pizza, sushi, comida vegana y postres. Pet-friendly: lleva a tu peludo. De miércoles a domingo desde las 6 p.m.",tags:["Noches","Pet-friendly"],q:"Mercadito Zanka, Zihuatanejo"},
+ {g:"pueblo",n:"El Mirador de Ixtapa",img:"letras",t:"Sobre la carretera a Morelia, con vista panorámica de El Palmar. Al atardecer se juntan familias y parejas con una botana. Parada obligatoria.",tags:["Atardecer","Gratis"],q:"Mirador de Ixtapa"},
+ {g:"museos",n:"Museo Arqueológico de la Costa Grande",img:"museo",t:"Seis salas con piezas olmecas, teotihuacanas, tarascas y mexicas que cuentan quién vivió en esta costa antes que nosotros. Está al inicio del Paseo del Pescador, a pasos de la Playa Principal.",tags:["Mar a dom","Muy económico"],q:"Museo Arqueológico de la Costa Grande"},
+ {g:"museos",n:"Partenón de Zihuatanejo",img:"partenon",t:"Una réplica griega en lo alto del cerro, camino a La Ropa, que mandó construir un exjefe de la policía capitalina en los años 80. Hoy es centro cultural municipal, con murales, esculturas y una vista a la bahía que vale la subida.",tags:["General $100","Locales $50","Estudiantes $20"],q:"Partenón de Zihuatanejo",u:"https://partenon.zihuatanejodeazueta.gob.mx/"},
+ {g:"museos",n:"Museo del Coco",img:"museococo",t:"En Coacoyul, rumbo al aeropuerto, junto a un palmar de 70 hectáreas. Conoces la historia del coco en la Costa Grande y todo lo que sale de él: aceite, leche, dulces y bebidas. Tiene tienda, restaurante y bar de coco.",tags:["Familias","En taxi"],q:"Museo del Coco Coacoyul"},
+ {g:"museos",n:"Zona arqueológica Xihuacán",img:"xihuacan",t:"En Soledad de Maciel, Petatlán: la antigua ciudad cuitlateca, con juego de pelota y museo de sitio. Plan de medio día.",tags:["Historia"],q:"Zona Arqueológica Xihuacan Soledad de Maciel"}
+].map((p,i)=>E&&E.PLANES[i]?{...p,...E.PLANES[i]}:p);
+const XF=E?E.XF:[["todo","Todos"],["natura","Naturaleza"],["pueblo","Pueblo"],["museos","Museos y cultura"]];
+const xf=document.getElementById("xf"),xl=document.getElementById("xlist");
+const drawX=k=>{chips(xf,XF,k,drawX);xl.innerHTML=PLANES.filter(x=>k==="todo"||x.g===k).map(x=>`<article class="card">${media(x,x.n)}${x.cap?`<p class="cap">${esc(x.cap)}</p>`:""}<div class="in"><h3>${esc(x.n)}</h3><p>${esc(x.t)}</p><div class="tags">${x.tags.map(t=>tag(t)).join("")}</div><a class="go" href="${maps(x.q)}">${U.llegar}</a>${x.u?`<a class="go" href="${x.u}">${U.oficial}</a>`:""}${x.dir?`<a class="go" href="#directorio" data-cat="tours">${U.operadores}</a>`:""}</div></article>`).join("")};
+drawX("todo");
+const MP=E?E.MP:{
+ bici:["Bici y desayuno",{h:"Bici en el Parque Aztlán",w:"Para soltar el estrés con el que llegaste.",s:[["7:00","Sube las bicis de la casa al auto y maneja a Ixtapa (20 min)."],["7:30","Estaciónate en la entrada de Playa Linda, junto al Oxxo, y entra al parque."],["7:45","Pedalea la ciclopista hasta la otra entrada y de regreso, saludando a los tejones."],["9:00","Desayuno frente al mar en Playa Linda, con las olas y la música."],["10:30","Si te quedan ganas, lancha a Isla Ixtapa."]],n:"Lleva agua, gorra y repelente. No alimentes a los animales."}],
+ pozole:["Jueves pozolero",{h:"Jueves pozolero",w:"En Guerrero el jueves sabe a pozole verde.",s:[["14:00","Busca un buen pozole: pregunta por el verde, el de Guerrero."],["14:15","Sírvele lo suyo: orégano, cebolla, chile, limón, aguacate y chicharrón."],["14:30","Acompaña con tostadas, una tostada de pata o un taquito dorado y su mezcalito o refresco."],["16:00","Siesta en casa o alberca para bajar la comida."]],n:"En el directorio, La Casa Vieja ofrece pozole. Confirma el día antes de ir."},"t3"],
+ peludo:["Con tu peludo",{h:"Un día con tu peludo",w:"Él también vino de vacaciones.",s:[["7:30","Paseo por el Paseo del Pescador antes de que caliente."],["10:00","Playa Larga: kilómetros para correr y una enramada con sombra para ti."],["13:00","Regreso a casa, baño en la regadera exterior y siesta en su camita."],["17:30","Atardecer en Playa Principal o La Madera."],["19:00","Cena en el Mercadito Zanka, que es pet-friendly."]],n:"La Ropa, Las Gatas e Isla Ixtapa no reciben mascotas; casi todo lo demás, sí."},"t2"]
+};
+const mpf=document.getElementById("mpf"),mp=document.getElementById("mplan");
+const drawM=k=>{chips(mpf,Object.entries(MP).map(([a,b])=>[a,b[0]]),k,drawM);mp.innerHTML=planBox(MP[k][1],MP[k][2])};
+drawM("bici");
+
+/* ---------- Directorio ---------- */
+const D=(window.DIRECTORIO||[]).filter(p=>p&&p.mostrar!==false);
+const DF=(E?E.DF:[["todo","Todo"],["comer","Comer"],["domicilio","A domicilio"],["noche","De noche"],["tours","Tours"],["mercados","Mercados"],["servicios","Servicios"]]).filter(([k])=>k==="todo"||D.some(p=>p.cat===k));
+const df=document.getElementById("df"),dl=document.getElementById("dlist"),q=document.getElementById("q");
+let cat="todo";
+const num=t=>String(t||"").replace(/\D/g,"");
+const fmt=t=>num(t).replace(/(\d{3})(\d{3})(\d{4})/,"$1 $2 $3");
+const HR=E?E.HR:[["todo","Todo el día"],["desayuno","Desayuno"],["comida","Comida"],["cena","Cena"],["cafe","Café y snacks"],["tacos","Taquerías"],["bar","Bares"]];
+const HL=Object.fromEntries(HR);
+const dh=document.getElementById("dh");let hr="todo";
+const FOOD=["todo","comer","domicilio","noche","mercados"];
+const card=p=>`<article class="prov"><h3>${esc(p.nombre)}</h3><div class="meta">${p.google?`<span class="rate">${star}${esc(p.google)}</span><span>${esc(p.resenas)} ${U.resenas}</span>`:""}${p.h?`<span>${esc(p.h.map(x=>HL[x]).join(" · "))}</span>`:""}${p.zona?`<span>${esc(p.zona)}</span>`:""}</div><p style="margin:6px 0 0">${esc(tq(p))}</p>${p.erika||p.pet||p.llevar?`<div class="tags">${p.erika?tag(U.fav,"fav"):""}${p.llevar?tag(U.llevar):""}${p.pet?tag(U.pet,"pet"):""}</div>`:""}<div class="acts">${num(p.tel)?`<a class="go" href="tel:+52${num(p.tel)}">${U.llamar} ${esc(fmt(p.tel))}</a>`:""}${num(p.wa)?`<a class="go" href="https://wa.me/52${num(p.wa)}">WhatsApp</a>`:""}${/^https?:\/\//.test(p.url||"")?`<a class="go" href="${esc(p.url)}">${U.sitio}</a>`:""}${p.zona?`<a class="go" href="${maps(p.nombre+" "+p.zona+", Zihuatanejo")}">${U.mapa}</a>`:""}</div></article>`;
+const tq=p=>E&&p.que_en||p.que;
+const drawH=k=>{hr=k;drawD()};
+const drawD=k=>{cat=k||cat;chips(df,DF,cat,drawD);const s=q.value.trim().toLowerCase();
+ const useH=FOOD.includes(cat);dh.style.display=useH?"":"none";if(!useH)hr="todo";
+ const hs=HR.filter(([x])=>x==="todo"||D.some(p=>(cat==="todo"||p.cat===cat)&&p.h&&p.h.includes(x)));
+ if(!hs.some(([x])=>x===hr))hr="todo";chips(dh,hs,hr,drawH);
+ const rows=D.filter(p=>(cat==="todo"||p.cat===cat)&&(hr==="todo"||(p.h||[]).includes(hr))&&(!s||[p.nombre,tq(p),p.zona,(p.h||[]).map(x=>HL[x]).join(" ")].join(" ").toLowerCase().includes(s)));
+ if(!rows.length){dl.innerHTML=`<p class="empty">${U.vacio}</p>`;return}
+ if(useH&&hr==="todo"&&!s){const order=HR.slice(1).map(x=>x[0]);
+  const grp=order.map(g=>[g,rows.filter(p=>p.h&&p.h[0]===g)]).filter(x=>x[1].length);
+  const rest=rows.filter(p=>!p.h||!order.includes(p.h[0]));
+  dl.innerHTML=grp.map(([g,l])=>`<h3 class="dgrp">${esc(HL[g])}</h3>`+l.map(card).join("")).join("")+(rest.length?`<h3 class="dgrp">${esc(U.otros)}</h3>`+rest.map(card).join(""):"");return}
+ dl.innerHTML=rows.map(card).join("")};
+q.oninput=()=>drawD();
+drawD("todo");
+document.onclick=e=>{const a=e.target.closest("[data-cat]");if(a)drawD(a.dataset.cat)};
+
+/* ---------- Historias ---------- */
+const ST=[
+ {r:"El rey",img:"st_rey",v:"rey",h:"El capricho del rey",t:"Cuenta la leyenda que Calzontzin, rey purépecha, se enamoró de Las Gatas y mandó levantar, piedra por piedra, un rompeolas para que sus princesas se bañaran a salvo de las olas y de los tiburones gata.",d:"Hoy su escultura mira la bahía al final del nuevo andador del Capricho del Rey."},
+ {r:"Zihua",img:"st_mujer",h:"Lugar de mujeres",t:"Antes de los españoles, este lugar se llamaba Cihuatlán: en náhuatl, lugar de mujeres. Se cuenta que aquí vivía una comunidad guiada por mujeres. Los españoles, al verla tan pequeña, le añadieron un diminutivo y nació Zihuatanejo.",d:"Busca las esculturas de bronce del centro: muchas honran a la mujer de la costa."},
+ {r:"¡Zanka!",img:"st_zanka",h:"¿Qué hay, primo?",t:"Zanka es como se saluda en Zihua, algo así como decir ¿qué hay, primo? Y así, con cariño, se les dice a los de aquí. Vivir Zihua como local es caminar el centro, comer en el mercado y saludar a todos.",d:"Practícalo: di «¡Zanka!» al entrar a una fonda y mira la sonrisa que te regresan."},
+ {r:"La Ropa",img:"ropa2",h:"Vamos a la ropa",t:"Cuando la playa era virgen, naufragó frente a ella un barco que llevaba sedas y ropa. Las prendas quedaron esparcidas en la arena y la gente se decía: vamos a la ropa. Y literal, iban por la ropa.",d:"Hoy vas por el atardecer: es de los más bonitos de la bahía."},
+ {r:"La Madera",img:"madera",h:"El puerto de las maderas",t:"En los años 20, en Playa La Madera se preparaban y cargaban cedro, parota, granadillo y bocote para exportar y construir barcos. De ahí su nombre.",d:"Llegas caminando desde casa por el Paseo del Pescador."},
+ {r:"Tortugas",img:"tortugas",v:"tortugas",h:"Las tortugas de La Ropa",t:"Caminando de noche en La Ropa he visto más de diez tortugas desovar en una sola noche. Meses después, las crías corren solitas hacia el mar, como estas que vimos nacer y liberar. Un espectáculo sin nombre.",d:"Liberaciones al atardecer, de finales de octubre a diciembre."},
+ {r:"Aztlán",img:"tejones",h:"Los tejones de la ciclopista",t:"En el Parque Ecológico Aztlán los tejones cruzan en familia, con la cola levantada como antenas, y no le tienen miedo a nadie. Pedalear entre ellos, con la selva encima y el mar al final del camino, es de esas cosas que quieres repetir.",d:"Míralos sin darles de comer."},
+ {r:"Cine",img:"atardecer",h:"El sueño de Andy",t:"En Sueños de fuga, después de veinte años encerrado, Andy solo pensaba en un lugar: Zihuatanejo, un pueblo junto al Pacífico, cálido y sin memoria, donde empezar de nuevo. Muchos viajeros llegan buscando ese sueño… y lo encuentran en cada atardecer.",d:"«Dicen que el Pacífico no tiene memoria.» Andy Dufresne"},
+ {r:"Pozole",img:"pozole",h:"Jueves pozolero",t:"Guerrero es tierra de maíz: aquí, en la cuenca del Balsas, se domesticó hace unos 9,000 años. Por eso el pozole es casi sagrado, y el jueves es su día. El verde es el de aquí: caldo espeso de pepita de calabaza, tomate verde y hierbas, servido con chicharrón, aguacate, orégano y limón.",d:"Pide el verde. Y su mezcalito."},
+ {r:"Peludos",img:"schnauzer",top:true,h:"Aquí también vacacionan",t:"Casa Coral es pet-friendly: te prestamos su camita, sus platitos y una toallita. Hay playas donde puede correr kilómetros, atardeceres para verlos juntos y lugares que lo reciben con gusto. Él también se merece estas vacaciones.",d:"Casi todas las playas lo reciben, igual que el Mercadito Zanka. Solo La Ropa, Las Gatas e Isla Ixtapa no."}
+].map((p,i)=>E&&E.ST[i]?{...p,...E.ST[i]}:p);
+document.getElementById("rings").innerHTML=ST.map((s,i)=>`<button class="ring" data-i="${i}"><i><b style="${s.img?`background-image:url(img/${s.img}.jpg)`:"background:linear-gradient(160deg,#e0a91a,#e8506a)"}"></b></i>${esc(s.r)}</button>`).join("");
+const sv=document.getElementById("sv"),bars=document.getElementById("svbars"),bg=document.getElementById("svbg"),vv=document.getElementById("svv");
+bars.innerHTML=ST.map(()=>"<i><b></b></i>").join("");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur=0,timer=null,lastFocus=null;
+const close=()=>{clearTimeout(timer);vv.pause();sv.classList.remove("on");document.body.style.overflow="";if(lastFocus)lastFocus.focus()};
+const show=i=>{if(i<0)i=0;if(i>=ST.length){close();return}cur=i;const s=ST[i];
+ document.querySelectorAll(".ring")[i].classList.add("seen");
+ bg.style.backgroundImage=s.img?`url(img/${s.img}.jpg)`:"";bg.style.backgroundSize=s.top?"100% auto":"";bg.style.backgroundPosition=s.top?"center top":"";bg.style.backgroundColor=s.top?"#1c1c1e":"";bg.classList.toggle("nophoto",!s.img);
+ if(s.v){vv.src=`img/v_${s.v}.mp4`;vv.style.display="block";vv.play().catch(()=>{})}else{vv.pause();vv.removeAttribute("src");vv.style.display="none"}
+ document.getElementById("svk").textContent=`${i+1} ${U.de} ${ST.length} · ${s.r}`;document.getElementById("svh").textContent=s.h;document.getElementById("svt").textContent=s.t;
+ const d=document.getElementById("svd");d.textContent=s.d||"";d.style.display=s.d?"inline-block":"none";
+ [...bars.children].forEach((b,j)=>{const f=b.firstChild;f.style.transition="none";f.style.width=j<i?"100%":"0"});
+ clearTimeout(timer);const f=bars.children[i].firstChild;
+ if(reduce){f.style.width="100%";return}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transition="width 11s linear";f.style.width="100%"}));timer=setTimeout(()=>show(cur+1),11000)};
+const open=i=>{lastFocus=document.activeElement;sv.classList.add("on");document.body.style.overflow="hidden";show(i);document.getElementById("svx").focus()};
+document.getElementById("rings").onclick=e=>{const b=e.target.closest(".ring");if(b)open(+b.dataset.i)};
+document.getElementById("svn").onclick=()=>show(cur+1);document.getElementById("svp").onclick=()=>show(cur-1);document.getElementById("svx").onclick=close;
+onkeydown=(e=>{if(!sv.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
+
+};
+/* ---------- Idioma ---------- */
+const saved=(()=>{try{return localStorage.getItem("cc_lang")}catch(e){return null}})();
+const setLang=l=>{LANG=l;try{localStorage.setItem("cc_lang",l)}catch(e){}build(l)};
+addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;setLang(b.dataset.l);route();scrollTo(0,0)});
+/* ---------- Rutas ---------- */
+const VIEWS=["inicio","casa","playas","planes","directorio"];
+const route=()=>{let k=location.hash.slice(1)||"inicio",anchor=null;
+ if(k==="en"||k==="es"){if(k!==LANG)setLang(k);k="inicio"}
+ if(!VIEWS.includes(k)){anchor=document.getElementById(k);k=anchor&&anchor.closest(".view")?anchor.closest(".view").id.slice(2):"inicio"}
+ VIEWS.forEach(v=>document.getElementById("v-"+v).classList.toggle("on",v===k));
+ document.querySelectorAll("nav.bar a").forEach(a=>{if(a.getAttribute("href")==="#"+k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(anchor)anchor.scrollIntoView();else if(location.hash)document.querySelector("main").scrollIntoView()};
+addEventListener("hashchange",route);
+const h0=location.hash.slice(1);
+LANG=h0==="en"||h0==="es"?h0:saved||((navigator.language||"es").toLowerCase().startsWith("es")?"es":"en");
+if(h0==="en"||h0==="es")try{localStorage.setItem("cc_lang",LANG)}catch(e){}
+build(LANG);route();
+}
+</script>
+</body>
+</html>
