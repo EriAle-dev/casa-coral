@@ -3,34 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agenda Zihuatanejo</title>
+<title>Eventos Zihuatanejo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hammersmith+One&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE warm and minimal, a host's handwritten note to her guests
    IDEA a watercolour postcard of the bay clipped above a clean white wall calendar
    PICTURE brush-edged watercolour SVG of Zihuatanejo bay (sky wash, hills, turquoise sea, panga, sun) as a 30% band
    COLOUR white ground and black ink lead; turquoise #12a5a8, sun yellow #f5b700 and a soft rose #ff5a6e mark event types
-   TYPE Parisienne script for title and month + Nunito Sans for text
+   TYPE Hammersmith One for titles + Montserrat for text, same as the guide
    LAYOUT laptop: watercolour band, month bar, grid left and month list right; phone: band, bar, grid with dots, list */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#101414);--ink:light-dark(#151515,#f4f1ea);--soft:light-dark(#5e6566,#a9b3b3);--line:light-dark(#ececec,#2a3232);--card:light-dark(#ffffff,#171d1d);--tint:light-dark(#eef9f8,#16302f);--tq:#12a5a8;--sun:#f5b700;--rose:#ff5a6e;--blk:light-dark(#151515,#f4f1ea)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:400;line-height:1.05;margin:0}
-.script{font-family:"Parisienne","Brush Script MT",cursive}
+.script{font-family:"Hammersmith One",Montserrat,sans-serif;letter-spacing:-.01em}
 .band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .hero{position:relative;height:clamp(210px,32vh,300px);background:#fff;overflow:hidden}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
 .hero .t{position:relative;padding-top:clamp(18px,4vh,34px);color:#151515}
 .hero .t p{margin:0;font-weight:800;font-size:15px}
-.hero h1{font-size:clamp(40px,6vw,64px);max-width:13ch;text-wrap:balance;margin-top:2px}
+.hero h1{font-size:clamp(28px,4.4vw,40px);max-width:16ch;text-wrap:balance;margin-top:2px}
 .bar{padding-block:16px;border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.bar h2{font-size:clamp(38px,5vw,52px);flex:1;text-transform:capitalize;color:var(--ink)}
+.bar h2{font-size:clamp(24px,3vw,30px);flex:1;text-transform:capitalize;color:var(--ink)}
 .nav{display:flex;gap:8px}
 button{font:inherit;cursor:pointer}
 .nb{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--tq);background:transparent;color:var(--tq);font-size:22px;line-height:1}
@@ -56,7 +56,7 @@ main{padding-block:clamp(20px,3vw,40px)}
 .dots{display:none;gap:3px;margin-top:auto}
 @media(max-width:600px){.day .tag{display:none}.dots{display:flex}.day{padding:5px;border-radius:9px}.dow,.grid{gap:4px}}
 .hint{font-size:14px;color:var(--soft);margin:12px 0 0}
-.list h3{font-size:44px;margin-bottom:6px;text-transform:capitalize}
+.list h3{font-size:24px;margin-bottom:6px;text-transform:capitalize}
 .item{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;color:var(--ink)}
 .item:hover .it{color:var(--tq)}
 .item .d{font-size:30px;font-weight:800;line-height:1;white-space:nowrap}
@@ -70,7 +70,7 @@ dialog{border:0;padding:0;border-radius:20px;width:min(520px,calc(100vw - 24px))
 dialog::backdrop{background:#0b2b2b80}
 @media(max-width:600px){dialog{margin:auto auto 0;border-radius:20px 20px 0 0;width:100vw;max-width:100vw}}
 .dh{padding:18px 20px 12px;display:flex;align-items:start;gap:12px;border-bottom:1px solid var(--line)}
-.dh h3{font-size:44px;flex:1}
+.dh h3{font-size:28px;flex:1}
 .dh p{margin:2px 0 0;font-weight:800;text-transform:capitalize;color:var(--tq)}
 .x{width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);color:var(--ink);font-size:22px;flex:none}
 .db{padding:4px 20px 20px}
@@ -85,31 +85,6 @@ dialog::backdrop{background:#0b2b2b80}
 footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:var(--soft)}
 @media(prefers-reduced-motion:no-preference){.boat{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(3px)}}}
 </style>
-<style> va en <head>. 2) El <svg> de símbolos, el botón
-  .cc-back y el <nav> van justo antes de <svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="cc-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></symbol>
- <symbol id="cc-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12z"/><path d="M10 21v-6h4v6"/></symbol>
- <symbol id="cc-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><circle cx="16" cy="7" r="3"/></symbol>
- <symbol id="cc-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
- <symbol id="cc-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></symbol>
- <symbol id="cc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
-</svg>
-
-<a class="cc-back" href="../" onclick="if(history.length>1&&document.referrer){history.back();return false}"><svg><use href="#cc-arrow"/></svg>Regresar</a>
-
-<nav class="cc-bar" aria-label="Secciones de Casa Coral">
- <a href="../#inicio"><svg><use href="#cc-home"/></svg>Inicio</a>
- <a href="../#casa"><svg><use href="#cc-house"/></svg>Mi casa</a>
- <a href="../#playas"><svg><use href="#cc-wave"/></svg>Playas</a>
- <a href="../#planes"><svg><use href="#cc-compass"/></svg>Planes</a>
- <a href="../#directorio"><svg><use href="#cc-list"/></svg>Comer</a>
-</nav>
-</body>.
-  3) Agrega al <body> padding-bottom: calc(78px + env(safe-area-inset-bottom)).
-  4) Pon class="on" en el <a> de la sección actual si aplica (no aplica aquí).
-  Dentro de un artifact de Claude los enlaces ../ no funcionan; ahí
-  usa los enlaces absolutos a https://eriale-dev.github.io/casa-coral/
-============================================================ -->
 <style>
 .cc-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid #ece7df;display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);font-family:Montserrat,system-ui,sans-serif}
 .cc-bar a{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 10px;text-decoration:none;color:#6b6b70;font-size:12px;font-weight:600}
@@ -118,7 +93,14 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:
 .cc-back{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:50;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px 0 12px;border:0;border-radius:99px;background:rgba(255,255,255,.95);color:#1c1c1e;font:700 14px Montserrat,system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.14);cursor:pointer;text-decoration:none}
 .cc-back svg{width:18px;height:18px}
 </style>
-<style>body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}.hero .t{padding-top:calc(64px + env(safe-area-inset-top))}</style>
+<style>
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+.cc-back{top:calc(12px + env(safe-area-inset-top))}
+.hero .t{padding-top:calc(66px + env(safe-area-inset-top))}
+.cc-up{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px 0 12px;border:0;border-radius:99px;background:#1c1c1e;color:#fff;font:700 14px Montserrat,system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.cc-up.on{opacity:1;pointer-events:auto}
+.cc-up svg{width:18px;height:18px;transform:rotate(90deg)}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -144,7 +126,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:
     <g fill="#151515" filter="url(#wc)"><path d="M1090 300 q6 -78 22 -122 l6 2 q-14 44 -18 120z"/><path d="M1114 180 q-44 -12 -68 10 q34 -6 66 -4z M1114 180 q32 -28 72 -20 q-38 4 -68 24z M1114 180 q-8 -34 -44 -48 q34 22 40 50z M1114 180 q24 -6 50 20 q-30 -14 -52 -16z"/></g>
     <rect width="1200" height="300" filter="url(#grain)" opacity=".5"/>
   </svg>
-  <div class="t band"><div class="wrap"><p>Casa Coral te recomienda</p><h1 class="script">Qué hacer en Zihuatanejo</h1></div></div>
+  <div class="t band"><div class="wrap"><p>Casa Coral te recomienda</p><h1 class="script">Eventos en Zihuatanejo</h1></div></div>
 </header>
 
 <div class="bar band"><div class="wrap">
@@ -278,9 +260,31 @@ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 addEventListener("keydown",e=>{if(dlg.open)return;if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)});
 addEventListener("hashchange",()=>{fromHash();render()});
 fromHash();render();
+const up=document.getElementById("arriba");
+if(up){up.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});const vis=()=>up.classList.toggle("on",scrollY>300);addEventListener("scroll",vis,{passive:true});vis()}
+if(/claude|claudeusercontent|localhost/.test(location.hostname)){const B="https://eriale-dev.github.io/casa-coral/";document.querySelectorAll(".cc-bar a,.cc-back").forEach(a=>{a.href=B+a.getAttribute("href").replace(/^\.\.\//,"")})}
 /* Si junto a la página hay un events.json (generado desde Google Calendar y la revisión semanal), se usa ese */
 fetch("events.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){indexar(j);render()}}).catch(()=>{});
 }
 </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="cc-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></symbol>
+ <symbol id="cc-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12z"/><path d="M10 21v-6h4v6"/></symbol>
+ <symbol id="cc-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><circle cx="16" cy="7" r="3"/></symbol>
+ <symbol id="cc-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+ <symbol id="cc-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></symbol>
+ <symbol id="cc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+</svg>
+
+<a class="cc-back" aria-label="Regresar a la página anterior" href="../" onclick="if(history.length>1&&document.referrer){history.back();return false}"><svg><use href="#cc-arrow"/></svg>Regresar</a>
+
+<nav class="cc-bar" aria-label="Secciones de Casa Coral">
+ <a href="../#inicio"><svg><use href="#cc-home"/></svg>Inicio</a>
+ <a href="../#casa"><svg><use href="#cc-house"/></svg>Mi casa</a>
+ <a href="../#playas"><svg><use href="#cc-wave"/></svg>Playas</a>
+ <a href="../#planes"><svg><use href="#cc-compass"/></svg>Planes</a>
+ <a href="../#directorio"><svg><use href="#cc-list"/></svg>Comer</a>
+</nav>
+<button class="cc-up" id="arriba" type="button" aria-label="Volver arriba"><svg><use href="#cc-arrow"/></svg>Arriba</button>
 </body>
 </html>
