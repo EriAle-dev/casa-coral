@@ -68,6 +68,11 @@ td.n{text-align:right;white-space:nowrap}
 .cc-back svg{width:18px;height:18px}
 </style>
 <style>body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}</style>
+<style>#up{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:51;display:none;align-items:center;gap:6px;min-height:46px;padding:0 16px;border:0;border-radius:99px;background:#111;color:#fff;font:700 14px "Nunito Sans",sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer}
+#up.on{display:inline-flex}
+a.tel{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;margin:2px 6px 2px 0;border-radius:99px;background:var(--land);color:var(--ink);font-weight:800;text-decoration:none;white-space:nowrap}
+a.tel::before{content:"\260E";margin-right:6px;color:#e8506e}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -150,7 +155,8 @@ td.n{text-align:right;white-space:nowrap}
 <section class="band"><div class="wrap">
 <h2>Teléfonos de taxi</h2>
 <p>Pedirlo por teléfono cuesta $5 más. Si lo tomas en un hotel puede salir más caro.</p>
-<dl><dt>APAAZ</dt><dd>755 554 3680 · 755 554 8809 · 755 554 8772</dd><dt>UTAAZ</dt><dd>755 554 4583 · 755 554 3311</dd><dt>UTZI</dt><dd>755 554 4763</dd></dl>
+<dl style="align-items:center"><dt>APAAZ</dt><dd><a class="tel" href="tel:+527555543680">755 554 3680</a><a class="tel" href="tel:+527555548809">755 554 8809</a><a class="tel" href="tel:+527555548772">755 554 8772</a></dd><dt>UTAAZ</dt><dd><a class="tel" href="tel:+527555544583">755 554 4583</a><a class="tel" href="tel:+527555543311">755 554 3311</a></dd><dt>UTZI</dt><dd><a class="tel" href="tel:+527555544763">755 554 4763</a></dd></dl>
+<p class="note">Toca un número para llamar.</p>
 <p class="note">Los taxis del centro no pueden recogerte dentro del aeropuerto; ahí opera Transporte Terrestre.</p>
 </div></section>
 
@@ -291,6 +297,10 @@ const ro=new ResizeObserver(()=>{if(vb[2]===1)view('casa');else setVB(vb)});ro.o
 // En GitHub Pages los enlaces ../ funcionan; dentro de Claude se usan los del sitio.
 if(/claude|claudeusercontent|localhost/.test(location.hostname)){const B='https://eriale-dev.github.io/casa-coral/';document.querySelectorAll('.cc-bar a,.cc-back').forEach(a=>{a.href=B+a.getAttribute('href').replace(/^\.\.\//,'')})}
 }
+</script>
+<button id="up" type="button" aria-label="Subir al inicio de la página"><span aria-hidden="true">↑</span> Arriba</button>
+<script>
+{const u=document.getElementById('up');const f=()=>u.classList.toggle('on',scrollY>500);addEventListener('scroll',f,{passive:true});f();u.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 </script>
 </body>
 </html>
