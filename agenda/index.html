@@ -83,6 +83,15 @@ dialog::backdrop{background:#0b2b2b80}
 .acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;font-weight:800;text-decoration:none;background:var(--tq);color:#fff}
 .acts a.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:var(--soft)}
+.pie{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
+.pie .wrap{display:flex;gap:2px;justify-content:space-between;align-items:stretch}
+.pie a,.pie button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;min-width:0;border:0;background:none;color:var(--soft);font:700 12px/1.1 "Nunito Sans",sans-serif;text-decoration:none;border-radius:12px;padding:4px 2px;white-space:nowrap}
+.pie svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pie a:hover,.pie button:hover{color:var(--ink);background:var(--tint)}
+.pie a[aria-current]{color:var(--tq)}
+.pie .back{flex:.8}
+@media(max-width:400px){.pie a span,.pie button span{font-size:11px}}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:no-preference){.boat{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(3px)}}}
 </style>
 </head>
@@ -138,6 +147,17 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:
 </div></main>
 
 <footer class="band"><div class="wrap">Casa Coral · Zihuatanejo, Guerrero. Horarios sujetos a cambio, confirma con el organizador.</div></footer>
+
+<nav class="pie" aria-label="Navegación"><div class="wrap">
+  <button class="back" id="atras" type="button" aria-label="Regresar a la página anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Atrás</span></button>
+  <a href="../#inicio"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>Inicio</span></a>
+  <a href="../#casa"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8"/><path d="M9 21v-6h6v6"/><path d="M5 10v11h14V10"/></svg><span>Mi casa</span></a>
+  <a href="../#playas"><svg viewBox="0 0 24 24"><path d="M2 15c3 0 3-2 5-2s2 2 5 2 3-2 5-2 2 2 5 2"/><path d="M2 19c3 0 3-2 5-2s2 2 5 2 3-2 5-2 2 2 5 2"/><circle cx="16" cy="7" r="3"/></svg><span>Playas</span></a>
+  <a href="../#planes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Planes</span></a>
+  <a href="../#directorio"><svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10"/><path d="M17 3c-2 1-3 4-3 7h3v11"/></svg><span>Comer</span></a>
+  <a href="./" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Agenda</span></a>
+  <a href="../transporte/"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 20l-1 1M16 20l1 1"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg><span>Moverte</span></a>
+</div></nav>
 
 <dialog id="dlg" aria-labelledby="dt">
   <div class="dh"><div style="flex:1"><h3 class="script" id="dt"></h3><p id="dd"></p></div><button class="x" id="cx" aria-label="Cerrar">×</button></div>
@@ -244,6 +264,7 @@ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 addEventListener("keydown",e=>{if(dlg.open)return;if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)});
 addEventListener("hashchange",()=>{fromHash();render()});
 fromHash();render();
+document.getElementById("atras").onclick=()=>{let mismo=false;try{mismo=document.referrer&&new URL(document.referrer).origin===location.origin}catch(_){}if(mismo&&history.length>1)history.back();else location.href="../#inicio"};
 /* Si junto a la página hay un events.json (generado desde Google Calendar y la revisión semanal), se usa ese */
 fetch("events.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){indexar(j);render()}}).catch(()=>{});
 }
