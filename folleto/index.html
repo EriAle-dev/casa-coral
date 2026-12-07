@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Folleto de bienvenida · Casa Coral</title>
+<meta name="description" content="Folleto de bienvenida de Casa Coral, Zihuatanejo. Welcome brochure.">
+<meta name="theme-color" content="#a5d2d7">
+<style>
+:root{--aqua:#a5d2d7;--beige:#ebe8e3;--ink:#3d3b3b;--gold:#c99a2e}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+  background:radial-gradient(ellipse at 50% 30%,#f7f5f1 0%,#e6e2db 60%,#d9d4cb 100%);
+  display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;}
+.brand{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.brand small{display:block;font-size:10px;letter-spacing:.16em;font-weight:400;opacity:.7}
+.tools{display:flex;gap:8px;align-items:center}
+.lang{display:flex;background:#fff;border-radius:99px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.lang button{border:0;background:transparent;font:600 12px/1 inherit;letter-spacing:.12em;padding:8px 12px;border-radius:99px;color:var(--ink);cursor:pointer}
+.lang button.on{background:var(--aqua);color:#fff}
+.icon{width:38px;height:38px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);
+  display:grid;place-items:center;cursor:pointer;color:var(--ink);text-decoration:none}
+.icon svg{width:18px;height:18px}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 10px;position:relative}
+#stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+#book{margin:0 auto}
+.page{background:#fff}
+.page img{width:100%;height:100%;display:block;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.stf__parent{filter:drop-shadow(0 18px 30px rgba(60,50,40,.28))}
+nav{display:flex;align-items:center;justify-content:center;gap:18px;
+  padding:8px 16px calc(12px + env(safe-area-inset-bottom))}
+nav button{width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center}
+nav button:disabled{opacity:.25}
+nav svg{width:20px;height:20px}
+#count{min-width:90px;text-align:center;font-size:13px;letter-spacing:.14em}
+#hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(61,59,59,.85);color:#fff;
+  font-size:12px;letter-spacing:.08em;padding:9px 16px;border-radius:99px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+#loading{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;letter-spacing:.2em}
+/* lector ampliado */
+#zoom{position:fixed;inset:0;background:#fff;z-index:50;display:none;flex-direction:column}
+#zoom.open{display:flex}
+#zoom .bar{display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:var(--beige)}
+#zoom .bar span{font-size:12px;letter-spacing:.14em}
+#zoom .scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+#zoom img{display:block;width:100%;max-width:900px;margin:0 auto}
+#zoom .scroll.big img{width:170%;max-width:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Casa Coral<small id="sub">Folleto de bienvenida</small></div>
+  <div class="tools">
+    <div class="lang"><button data-l="es">ES</button><button data-l="en">EN</button></div>
+    <button class="icon" id="zbtn" title="Leer en grande"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></button>
+    <a class="icon" id="pdf" title="PDF" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a>
+  </div>
+</header>
+<main>
+  <div id="stage"><div id="book"></div></div>
+  <div id="loading">· · ·</div>
+  <div id="hint"></div>
+</main>
+<nav>
+  <button id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div id="count">1 / 29</div>
+  <button id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+<div id="zoom">
+  <div class="bar"><button class="icon" id="zprev">‹</button><span id="zlabel"></span><div style="display:flex;gap:8px"><button class="icon" id="znext">›</button><button class="icon" id="zclose">✕</button></div></div>
+  <div class="scroll" id="zscroll"><img id="zimg" alt=""></div>
+</div>
+<script src="page-flip.browser.js"></script>
+<script>
+const N = 29;
+const TXT = {
+  es:{sub:"Folleto de bienvenida", hint:"Desliza o toca la esquina para pasar la página", read:"Toca dos veces para ampliar", pdf:"Folleto-Casa-Coral.pdf", page:"Página"},
+  en:{sub:"Welcome brochure", hint:"Swipe or tap the corner to turn the page", read:"Double-tap to enlarge", pdf:"Casa-Coral-Welcome-Brochure.pdf", page:"Page"}
+};
+let lang = (location.hash.replace('#','') === 'en' || /lang=en/.test(location.search)) ? 'en' : 'es';
+let flip = null, cur = 0;
+const $ = id => document.getElementById(id);
+const src = (l, i) => `${l}/${String(i + 1).padStart(2, '0')}.jpg`;
+
+function size() {
+  const st = $('stage'), W = st.clientWidth, H = st.clientHeight;
+  const two = W > H * 1.05 && W >= 700;          // dos páginas en horizontal
+  const ratio = 792 / 612;
+  let h = H, w = h / ratio;
+  if ((two ? w * 2 : w) > W) { w = (two ? W / 2 : W); h = w * ratio; }
+  return { w: Math.floor(w), h: Math.floor(h), two };
+}
+function build(startAt = 0) {
+  const t = TXT[lang];
+  document.documentElement.lang = lang;
+  $('sub').textContent = t.sub;
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+  $('pdf').href = t.pdf; $('pdf').setAttribute('download', t.pdf);
+  if (flip) { flip.destroy(); flip = null; $('stage').innerHTML = '<div id="book"></div>'; }
+  const book = $('book');
+  for (let i = 0; i < N; i++) {
+    const d = document.createElement('div'); d.className = 'page';
+    if (i === 0 || i === N - 1) d.dataset.density = 'hard';
+    const im = new Image(); im.src = src(lang, i); im.alt = `${t.page} ${i + 1}`; im.draggable = false;
+    if (i > 3) im.loading = 'lazy';
+    d.appendChild(im); book.appendChild(d);
+  }
+  const s = size();
+  flip = new St.PageFlip(book, {
+    width: s.w, height: s.h, size: 'fixed', showCover: true, usePortrait: !s.two,
+    maxShadowOpacity: 0.45, mobileScrollSupport: false, flippingTime: 750, startPage: startAt,
+    drawShadow: true, autoSize: true
+  });
+  flip.loadFromHTML(book.querySelectorAll('.page'));
+  flip.on('flip', e => { cur = e.data; upd(); });
+  flip.on('changeOrientation', upd);
+  cur = startAt; upd();
+  $('loading').style.display = 'none';
+  // doble toque = leer en grande
+  let last = 0;
+  book.addEventListener('pointerup', () => { const n = Date.now(); if (n - last < 320) openZoom(); last = n; });
+  const h = $('hint'); h.textContent = t.hint; h.style.opacity = 1;
+  clearTimeout(window._ht); window._ht = setTimeout(() => h.style.opacity = 0, 4200);
+}
+function upd() {
+  if (!flip) return;
+  cur = flip.getCurrentPageIndex();
+  $('count').textContent = `${cur + 1} / ${N}`;
+  $('prev').disabled = cur <= 0; $('next').disabled = cur >= N - 1;
+}
+$('prev').onclick = () => flip.flipPrev();
+$('next').onclick = () => flip.flipNext();
+document.addEventListener('keydown', e => {
+  if ($('zoom').classList.contains('open')) { if (e.key === 'Escape') closeZoom(); return; }
+  if (e.key === 'ArrowRight') flip.flipNext(); if (e.key === 'ArrowLeft') flip.flipPrev();
+});
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => {
+  if (b.dataset.l === lang) return;
+  lang = b.dataset.l; history.replaceState(null, '', lang === 'en' ? '#en' : location.pathname);
+  build(cur);
+});
+// lector ampliado
+let zi = 0;
+function showZ() { $('zimg').src = src(lang, zi); $('zlabel').textContent = `${TXT[lang].page} ${zi + 1} / ${N}`; $('zscroll').scrollTo(0, 0); }
+function openZoom() { zi = cur; showZ(); $('zoom').classList.add('open'); }
+function closeZoom() { $('zoom').classList.remove('open'); if (zi !== cur) flip.turnToPage(zi); upd(); }
+$('zbtn').onclick = openZoom; $('zclose').onclick = closeZoom;
+$('zprev').onclick = () => { if (zi > 0) { zi--; showZ(); } };
+$('znext').onclick = () => { if (zi < N - 1) { zi++; showZ(); } };
+let lz = 0; $('zimg').addEventListener('click', () => { const n = Date.now(); if (n - lz < 320) $('zscroll').classList.toggle('big'); lz = n; });
+let rt, lastW = 0, lastTwo = null;
+addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const s = size(); const W = $('stage').clientWidth; if (Math.abs(W - lastW) > 40 || s.two !== lastTwo) { lastW = W; lastTwo = s.two; build(cur); } }, 300); });
+lastW = $('stage').clientWidth; lastTwo = size().two;
+build(0);
+</script>
+</body>
+</html>
