@@ -191,6 +191,26 @@ footer .script{font-size:34px;color:var(--ink)}
 .sos .row.host{background:var(--amar2);border-radius:16px;padding:12px;border:0;margin-bottom:6px}
 #sv.tt .txt{top:calc(30px + env(safe-area-inset-top));bottom:auto;padding-top:18px}
 #sv.tt .bg::after{background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 65%)}
+/* v8 */
+.club .vp{font-family:Allison,cursive;font-size:44px;color:var(--rosa);margin:6px 0 0;line-height:1}
+.gal{scrollbar-width:none;padding:4px 11% 10px;scroll-snap-type:x mandatory;gap:0}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 78%;max-width:360px;scroll-snap-align:center;transform:scale(.86);opacity:.55;transition:transform .35s ease,opacity .35s ease}
+.gal figure.act{transform:none;opacity:1}
+.gal figure.act img,.gal figure.act video{box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.gal video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block;background:#111}
+.gal figcaption{text-align:center}
+.prov{padding:0;overflow:hidden;cursor:default}
+.prov .hd{padding:12px 16px 10px;background:var(--rosa2)}
+.prov.k-domicilio .hd{background:var(--turq2)}.prov.k-noche .hd{background:var(--ink);color:#fff}.prov.k-noche .hd .meta,.prov.k-noche .hd .rate{color:#e7e7ea}
+.prov.k-tours .hd,.prov.k-mercados .hd{background:var(--amar2)}.prov.k-servicios .hd{background:var(--sand)}
+.prov .bd{padding:10px 16px 12px}
+.prov .bd p{margin:0}
+.prov .acts{gap:8px;margin-top:10px}
+.prov .acts a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:99px;background:var(--rosa);color:#fff;font-weight:700;text-decoration:none;font-size:14px}
+.prov .acts a.alt{background:var(--sand);color:var(--ink)}
+.law mark{background:var(--amar2);padding:1px 2px;border-radius:4px}
+.srcb{border:0;background:none;padding:0;color:var(--rosa);font:700 14px Montserrat,sans-serif;cursor:pointer;min-height:32px;text-decoration:underline}
 /* Barra inferior */
 nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
 nav.bar a{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 10px;text-decoration:none;color:var(--soft);font-size:12px;font-weight:600}
@@ -265,16 +285,16 @@ nav.bar a[aria-current=page]{color:var(--rosa)}
   <a class="tile" href="#playas"><span class="ico c-rosa"><svg><use href="#i-wave"/></svg></span><b>Playas</b><span>Cuál elegir y tu plan perfecto</span></a>
   <a class="tile" href="#planes"><span class="ico c-amar"><svg><use href="#i-compass"/></svg></span><b>Planes</b><span>Bici, tortugas, ballenas, museos</span></a>
   <a class="tile" href="#directorio"><span class="ico c-turq"><svg><use href="#i-list"/></svg></span><b>Comer y pedir</b><span>Lugares verificados y a domicilio</span></a>
-  <a class="tile" href="agenda/"><span class="ico c-rosa"><svg><use href="#i-cal"/></svg></span><b>Agenda</b><span>Eventos de este mes</span></a>
+  <a class="tile" href="agenda/"><span class="ico c-rosa"><svg><use href="#i-cal"/></svg></span><b>Eventos</b><span>Lo que pasa este mes en Zihua</span></a>
   <a class="tile" href="transporte/"><span class="ico c-turq"><svg><use href="#i-bus"/></svg></span><b>Cómo moverte</b><span>Combis, taxis y rutas</span></a>
-  <a class="tile" href="#reglas"><span class="ico c-rosa"><svg><use href="#i-list"/></svg></span><b>Reglas de la casa</b><span>Lo importante, claro y en un minuto</span></a>
-  <a class="tile" href="#beneficios"><span class="ico c-amar"><svg><use href="#i-gift"/></svg></span><b>Beneficios Coral</b><span>Regalos y descuentos al volver o recomendarnos</span></a>
+  <a class="tile" href="#beneficios"><span class="ico c-amar"><svg><use href="#i-gift"/></svg></span><b>Los consentidos de la casa</b><span>Regalos y descuentos para cuando vuelvas</span></a>
  </div>
 
  <section class="club" id="beneficios">
   <div class="top">
-   <span class="script">Beneficios Coral</span>
-   <p>Si ya eres parte de esta casa, queremos consentirte la próxima vez. Regístrate una sola vez y te avisamos por WhatsApp de tus beneficios.</p>
+   <span class="script">Los consentidos de la casa</span>
+   <p>Quien se hospeda en Casa Coral ya es parte de la familia, y a la familia se le consiente. Regístrate una sola vez y te avisamos por WhatsApp de tus regalos y descuentos.</p>
+   <p class="vp">¡Vuelve pronto!</p>
   </div>
   <div class="steps">
    <div class="step"><span class="n c-rosa">1</span><div><b>Bienvenida de socio</b><span>Al registrarte recibes un regalo de bienvenida para tu próxima estancia.</span></div></div>
@@ -282,7 +302,7 @@ nav.bar a[aria-current=page]{color:var(--rosa)}
    <div class="step"><span class="n c-turq">3</span><div><b>Recomienda y gana</b><span>Cuando alguien que nos recomendaste se hospeda, ustedes dos reciben un detalle.</span></div></div>
    <div class="step"><span class="n c-ink">4</span><div><b>Entérate primero</b><span>Fechas especiales, temporada de ballenas y promociones antes que nadie. Síguenos en Facebook: Casa Coral Zihua.</span></div></div>
   </div>
-  <a class="cta" href="https://forms.gle/Bwadu4sKejag4jH99">Quiero ser parte del club</a>
+  <a class="cta" href="https://forms.gle/Bwadu4sKejag4jH99">¡Quiero ser consentido de la casa!</a>
   <p class="note">Las reservaciones y descuentos siempre se hacen dentro de Airbnb. Solo usamos tus datos para enviarte beneficios de Casa Coral y puedes darte de baja cuando quieras.</p>
  </section>
 
@@ -310,7 +330,7 @@ nav.bar a[aria-current=page]{color:var(--rosa)}
  <div class="sec" id="guiaq"><span class="script">Guía rápida</span><p>Lo práctico para que todo funcione perfecto.</p></div>
  <div id="guia"></div>
 
- <div class="sec" id="reglas"><span class="script">Reglas, explicadas</span><p>Existen por la sana convivencia con los vecinos y para que la casa esté perfecta para ti y para quien llegue después. Donde lo pide Airbnb o la ley, te dejamos la fuente.</p></div>
+ <div class="sec" id="reglas"><span class="script">Reglas, explicadas</span><p>Cada regla cuida tu descanso, la convivencia con los vecinos y el estado de la casa. Cuando una regla viene de la ley o de las políticas de Airbnb, incluimos su fuente oficial.</p></div>
  <div id="rules"></div>
 </section>
 
@@ -380,10 +400,10 @@ if(window.EN){
  for(const k in EN.html)document.querySelector(k).innerHTML=E?EN.html[k]:ORIG.h[k];
  EN.attrs.forEach(([sel,at,v],i)=>document.querySelector(sel).setAttribute(at,E?v:ORIG.a[i]));
 }
-const U=E?E.ui:{llegar:"Cómo llegar →",oficial:"Sitio oficial →",operadores:"Ver operadores →",resenas:"reseñas en Google",fav:"Favorito de Erika",llamar:"Llamar",sitio:"Sitio →",mapa:"Mapa →",vacio:"No encontramos nada con esa búsqueda.",llevar:"Para llevar",otros:"Más opciones",mas:"Ver detalles ›",cerrar:"Cerrar",subir:"Menú",wa:"WhatsApp",
+const U=E?E.ui:{llegar:"Cómo llegar →",oficial:"Sitio oficial →",operadores:"Ver operadores →",resenas:"reseñas en Google",fav:"Favorito de Erika",llamar:"Llamar",sitio:"Sitio →",mapa:"Mapa →",vacio:"No encontramos nada con esa búsqueda.",llevar:"Para llevar",otros:"Más opciones",mas:"Ver detalles ›",cerrar:"Cerrar",subir:"Arriba",wa:"WhatsApp",
  casanav:[["fotos","Fotos"],["reglas","Reglas de la casa"],["horarios","Cuándo te atiendo"],["guiaq","Guía rápida"]],
  sug:["Mariscos","Tacos","Desayuno","Café","Pizza","Sushi","Pozole","Música en vivo","Pet-friendly","A domicilio"],
- sos:{t:"Contactos de emergencia",p:"Guárdalos en tu teléfono. Para todo lo demás de la casa, escríbenos por la app de Airbnb.",host:"Erika, tu anfitriona",hostd:"Solo emergencias de la casa, cualquier hora",llamar:"Llamar",
+ sos:{t:"Contactos de emergencia",p:"Guárdalos en tu teléfono. Para todo lo demás de la casa, escríbenos por la app de Airbnb.",host:"Erika, tu anfitriona",hostd:"Solo emergencias de la casa, a cualquier hora. El resto del tiempo, estamos a un mensaje en la app de Airbnb.",llamar:"Llamar",
   list:[["911","Emergencias","Policía, ambulancia y bomberos. Pide la Policía Turística aquí"],["7555542009","Cruz Roja","Ambulancia"],["7555543650","Hospital General de Zihuatanejo","Urgencias 24 h"],["7555547551","Protección Civil y Bomberos",""],["7555542190","Capitanía de Puerto","Emergencias en el mar"]]},
  rules:{t:"Antes de empezar",p:"Lo más importante para que tu estancia sea perfecta:",items:["Máximo 6 personas registradas en la reservación.","Sin fiestas ni reuniones; silencio de 10 p.m. a 8 a.m.","Alberca de 8 a.m. a 10 p.m., niños siempre con un adulto.","Fumar solo en el jardín, junto al asador y la mesa exterior.","Salida a las 11 a.m.; avísanos tu hora la noche anterior."],ver:"Ver todas las reglas",ok:"Entendido"},de:"de",nopet:"No pet-friendly",pet:"Pet-friendly"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -396,13 +416,19 @@ const planBox=(p,cls)=>`<div class="tip ${cls||""}"><span class="script">${esc(p
 const AB=E?"https://www.airbnb.com/help/article/":"https://www.airbnb.mx/help/article/";
 
 /* ---------- Casa ---------- */
-const FOTOS=[["sala","Sala con aire acondicionado"],["alberca3","Tu alberca privada"],["frente","Frente de la casa: alberca y sillas para descansar"],["recamara","Recámara principal con balcón"],["cocina2","Cocina con licuadora, cafetera y microondas"],["cocina","Cocina y comedor"],["asador2","Asador para tu parrillada"],["recamara2","Segunda recámara"],["regadera","Baño completo"],["balcon","Vista desde el balcón"],["bici","Bicicletas con canastita para pasear"]].map((x,i)=>E?[x[0],E.FOTOS[i]||x[1]]:x);
-document.getElementById("gal").innerHTML=FOTOS.map(([f,c],i)=>`<figure><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy" data-g="${i}"><figcaption>${esc(c)}</figcaption></figure>`).join("");
-const galEl=document.getElementById("gal"),gstep=d=>{const f=galEl.querySelector("figure");galEl.scrollBy({left:d*((f?f.offsetWidth:300)+10),behavior:"smooth"})};
-document.getElementById("gp").onclick=()=>gstep(-1);document.getElementById("gn").onclick=()=>gstep(1);
+const FOTOS=[["v_reel","Recorrido de la alberca al patio trasero (dale play, tiene música)"],["sala","Sala con aire acondicionado"],["alberca3","Tu alberca privada"],["frente","Tu cajón de estacionamiento: si no lo usas para el auto, es un segundo patio para descansar de día"],["recamara","Recámara principal con balcón"],["cocina3","Cocina con licuadora, cafetera y microondas"],["cocina","Cocina y comedor"],["asador2","Asador para tu parrillada"],["recamara2","Segunda recámara"],["regadera","Baño completo"],["balcon","Vista desde el balcón"],["bici","Bicicletas con canastita para pasear"],["paneles","Paneles solares: energía limpia para tu estancia"]].map((x,i)=>E?[x[0],E.FOTOS[i]||x[1]]:x);
+const PH=FOTOS.filter(x=>!x[0].startsWith("v_"));
+document.getElementById("gal").innerHTML=FOTOS.map(([f,c])=>f.startsWith("v_")?`<figure><video src="img/${f}.mp4" poster="img/reel.jpg" controls playsinline preload="none" aria-label="${esc(c)}"></video><figcaption>${esc(c)}</figcaption></figure>`:`<figure><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy" data-g="${PH.findIndex(x=>x[0]===f)}"><figcaption>${esc(c)}</figcaption></figure>`).join("");
+const galEl=document.getElementById("gal");let gcur=0;
+const gfig=()=>[...galEl.children];
+const gmark=()=>{const r=galEl.getBoundingClientRect(),cx=r.left+r.width/2;let best=0,bd=1e9;gfig().forEach((f,i)=>{const fr=f.getBoundingClientRect(),d=Math.abs(fr.left+fr.width/2-cx);if(d<bd){bd=d;best=i}});gcur=best;gfig().forEach((f,i)=>{f.classList.toggle("act",i===best);const v=f.querySelector("video");if(v&&i!==best&&!v.paused)v.pause()})};
+let gt=null;galEl.onscroll=()=>{cancelAnimationFrame(gt);gt=requestAnimationFrame(gmark)};
+const gto=i=>{const f=gfig()[Math.max(0,Math.min(gfig().length-1,i))];if(f)galEl.scrollTo({left:f.offsetLeft-(galEl.clientWidth-f.offsetWidth)/2,behavior:"smooth"})};
+document.getElementById("gp").onclick=()=>gto(gcur-1);document.getElementById("gn").onclick=()=>gto(gcur+1);
+setTimeout(gmark,50);
 const lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg");let lbi=0;
-const lbShow=i=>{lbi=(i+FOTOS.length)%FOTOS.length;lb.classList.remove("z");lbimg.src=`img/${FOTOS[lbi][0]}.jpg`;lbimg.alt=FOTOS[lbi][1];document.getElementById("lbcap").textContent=FOTOS[lbi][1]};
-galEl.onclick=e=>{const im=e.target.closest("img[data-g]");if(!im)return;lbShow(+im.dataset.g);lb.classList.add("on");document.body.style.overflow="hidden"};
+const lbShow=i=>{lbi=(i+PH.length)%PH.length;lb.classList.remove("z");lbimg.src=`img/${PH[lbi][0]}.jpg`;lbimg.alt=PH[lbi][1];document.getElementById("lbcap").textContent=PH[lbi][1]};
+galEl.onclick=e=>{const im=e.target.closest("img[data-g]");if(!im)return;const fi=gfig().indexOf(im.closest("figure"));if(fi!==gcur){gto(fi);return}lbShow(+im.dataset.g);lb.classList.add("on");document.body.style.overflow="hidden"};
 lbimg.onclick=e=>{const r=lbimg.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;lb.classList.toggle("z");if(lb.classList.contains("z")){const sc=document.getElementById("lbsc");requestAnimationFrame(()=>{sc.scrollLeft=fx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=fy*sc.scrollHeight-sc.clientHeight/2})}};
 document.getElementById("lbp").onclick=()=>lbShow(lbi-1);document.getElementById("lbn").onclick=()=>lbShow(lbi+1);
 document.getElementById("lbx").onclick=()=>{lb.classList.remove("on","z");document.body.style.overflow=""};
@@ -416,12 +442,12 @@ document.getElementById("amen").innerHTML=AMEN.map((a,i)=>`<span><i class="ai ${
 const GUIA=E?E.GUIA:[
  ["Llegada y portón",["Llegada desde las 3:00 p.m. Un coanfitrión te recibe y te entrega las llaves de la casa y del portón peatonal.","El portón eléctrico es solo para autos: ábrelo y ciérralo por completo, su mecanismo es delicado. Usa el estacionamiento señalizado."]],
  ["Aire acondicionado",["Hay 3 equipos: sala y uno por recámara. Enfría poco a poco, bajando de 2 en 2 grados, con puertas y ventanas cerradas.","Si sales varias horas, apágalos. Deja los controles donde los encontraste."]],
- ["Cocinar sin que suene la alarma",["Prende la campana (a la derecha es más fuerte, al centro se apaga), apaga el aire y abre al menos 2 puertas. Usa el ventilador para refrescar. Así no se activa el detector de humo."]],
- ["Café y agua",["La cafetera y el despachador del refri van solo con agua de garrafón. Una cucharadita al ras por taza; la cafetera se prende del costado."]],
+ ["Cocinar sin que suene la alarma",["Mientras cocinas con fuego alto, en la estufa o en el asador: enciende la campana (a la derecha es más fuerte; al centro se apaga), apaga el aire acondicionado y abre al menos 2 puertas. Así el humo sale y no se activa el detector."]],
+ ["Café y agua",["La cafetera y el despachador del refrigerador funcionan solo con agua de garrafón.","Para la cafetera: pon 1 cucharadita al ras de café molido por cada taza de agua que vayas a preparar. El botón de encendido está en el costado de la cafetera."]],
  ["Wi-Fi y TV",["Wi-Fi de 100 megas. Los datos de conexión están en la tarjeta de bienvenida de la casa.","En la Smart TV usa el botón Smart Hub y cierra tu sesión de Netflix u otras apps al salir."]],
  ["Alberca",["Abierta de 8:00 a 22:00. Mide 4 × 2 m y 1 m de profundidad, así que no se permiten clavados, ni subirse al macetero o a las piedras.",["Antes de entrar, enjuágate en la regadera exterior para quitar arena, sudor y bloqueador; usa solo bloqueador natural.","Niñas y niños siempre con un adulto y con salvavidas o flotador; los bebés, con pañal de alberca.","Dentro de la alberca, nada de comida, bebidas, vidrio ni objetos punzocortantes.","No entres después de comer ni si tomaste alcohol."]]],
  ["Arena y trajes de baño",["Quítate la arena en la regadera exterior antes de entrar a la casa o a la alberca, sin dejar correr el agua de más.","Pon a secar tus trajes de baño y toallas al sol: ya secos, la arena se sacude sola y luego puedes lavarlos.","Si queda arena en el baño, deja que seque y recógela con escoba."]],
- ["Tu peludo en casa",["Te prestamos camita y platitos para él.","Báñalo en la regadera exterior al volver de la playa. Si quiere chapotear, pide con anticipación su alberca de mascotas."]],
+ ["Tu peludo en casa",["Te prestamos camita y platitos para él. Te pedimos con cariño que no suba a sillones ni camas.","Báñalo en la regadera exterior al volver de la playa. Si quiere chapotear, pide con anticipación su alberca de mascotas."]],
  ["El día de tu salida",["Salida a las 11:00 a.m. Avísanos la noche anterior a qué hora te vas.","Quita los restos de comida de los trastes y enjuágalos, vacía el refrigerador, saca la basura desde la noche anterior, apaga aires y luces y revisa que no olvides nada. Un anfitrión siempre te despide."]]
 ];
 const para=x=>Array.isArray(x)?`<ul>${x.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:`<p>${esc(x)}</p>`;
@@ -431,30 +457,32 @@ const LGT="https://www.diputados.gob.mx/LeyesBiblio/pdf/LGT.pdf",DP="https://www
 const RULES=E?E.RULES(AB,LGT,DP):[
  ["Llegada",[
   ["Máximo 6 personas registradas","Solo pueden hospedarse las personas incluidas en la reservación."],
-  ["Identificación oficial","Cada adulto muestra su INE o pasaporte vigente al llegar. Si prefieres, envíala antes por el chat de Airbnb para agilizar tu entrada.",LGT,"Ley General de Turismo, artículo 58, fracción X Ter",'La ley pide que, cuando viajan menores, los adultos acrediten <em>“su mayoría de edad a través de documentos oficiales”</em>.'],
-  ["Si viajas con niñas, niños o adolescentes","Muestra el acta de nacimiento u otro documento que acredite el parentesco, la tutela o la custodia. Es una reforma del 13 de noviembre de 2026 para proteger a los menores.",LGT,"Ley General de Turismo, artículo 58, fracción X Ter",'<em>“…deberán requerir a los turistas que sean acompañados por menores de edad, acreditar el parentesco, la patria potestad, tutela o guarda y custodia que tengan con los menores […] de lo contrario, se les deberá negar el servicio y se dará aviso a las autoridades investigadoras correspondientes…”</em>'],
+  ["Entrada a las 3:00 p.m.","La entrega oficial de la casa es a las 3:00 p.m. Si nos avisas con tiempo y la agenda lo permite, puedes llegar desde las 2:00 p.m. sin costo: podrás dejar tu equipaje e incluso usar las instalaciones mientras terminamos los quehaceres. Si el personal de limpieza o mantenimiento sigue trabajando, se retira a más tardar a las 3:00 p.m. Para entrar antes de las 2:00 p.m., sujeto a disponibilidad, se cobra el 50% de la tarifa de ese día a través de Airbnb."],
+  ["Identificación oficial","Cada adulto muestra su INE o pasaporte vigente al llegar. Si prefieres, envíala antes por el chat de Airbnb para agilizar tu entrada.",LGT,"Ley General de Turismo, artículo 58, fracción X Ter",'La ley pide que, cuando viajan menores, los adultos acrediten <mark><em>“su mayoría de edad a través de documentos oficiales”</em></mark>.',"lgt"],
+  ["Si viajas con niñas, niños o adolescentes","Muestra el acta de nacimiento u otro documento que acredite el parentesco, la tutela o la custodia. Es una reforma del 13 de noviembre de 2026 para proteger a los menores.",LGT,"Ley General de Turismo, artículo 58, fracción X Ter",'<mark><em>“…deberán requerir a los turistas que sean acompañados por menores de edad, acreditar el parentesco, la patria potestad, tutela o guarda y custodia que tengan con los menores […] de lo contrario, se les deberá negar el servicio y se dará aviso a las autoridades investigadoras correspondientes…”</em></mark>',"lgt"],
   ["Tus datos están protegidos","Solo los usamos para el control de acceso y se tratan de forma confidencial.",DP,"Ley Federal de Protección de Datos Personales"]]],
  ["Convivencia",[
   ["Cuida la casa como tu hogar","Casa Coral no es un hotel: es una casa que compartimos contigo.",AB+"2894","Lo dice Airbnb: reglas fundamentales para huéspedes"],
   ["Sin fiestas ni reuniones","Horario de silencio de 22:00 a 08:00.",AB+"3345","Lo dice Airbnb: política sobre conductas molestas"],
   ["Cero tolerancia a drogas y estupefacientes","No se permite consumir, guardar ni vender drogas o estupefacientes, ni realizar actividades ilícitas en la propiedad. Si ocurre, daremos aviso a las autoridades y solicitaremos por medio de Airbnb la cancelación de la reservación y el desalojo inmediato de la propiedad."],
   ["Zona para fumar","Para que todos disfruten aire limpio, se fuma únicamente en el jardín, junto al asador y la mesa exterior. Dentro de la casa, en el balcón y en el área de lavado, por favor no fumes."]]],
- ["Clima tropical e insectos",[
-  ["Trastes y comida","Lava tus trastes después de usarlos y no dejes comida fuera del refri ni croquetas servidas."],
-  ["Basura","Sácala en bolsa cerrada al contenedor que está afuera del condominio en cuanto se llene, y siempre la noche anterior a tu salida. El camión pasa diario a las 6:00 a.m."]]],
+ ["Clima tropical e higiene",[
+  ["Trastes y comida","Con el calor, la comida atrae insectos muy rápido: lava tus trastes después de usarlos y no dejes comida fuera del refrigerador ni croquetas servidas."],
+  ["Basura","Por higiene y por el clima, la basura no puede guardarse mucho tiempo. En estancias de hasta 3 días, deja tus bolsas bien cerradas en el patio de la lavandería. Si tu estancia es mayor a 3 días, y sobre todo en estancias largas, sácalas cada tercer día al lugar que te indicaremos al hacer el check-in, y siempre la noche anterior a tu salida."]]],
  ["Agua, alberca y mascotas",[
-  ["Agua y lavadora","La casa se abastece con un tinaco y una cisterna. En estancias cortas usa máximo 2 cargas de lavadora; en estancias largas, lava cuando llegue el agua del servicio público. Detergentes, suavizantes y cualquier otro producto para lavar corren por tu cuenta."],
+  ["Agua y lavadora","La casa se abastece con tinaco y cisterna. El agua potable del servicio público llega por tandeo, en días variables: hasta 2 veces por semana en temporada normal y cada 8 días en temporada de sequía. En estancias cortas usa máximo 2 cargas de lavadora; en estancias largas, el día que llegue el agua del servicio público podrás lavar todo lo que necesites. Detergente, suavizante y demás productos de lavado corren por tu cuenta."],
   ["Alberca de 8:00 a 22:00","Sin clavados y niños siempre con un adulto. Todos los detalles están en la guía rápida."],
-  ["Mascotas bienvenidas","Con correa siempre que salgan de la casa, nada de subirse a los muebles y sus necesidades en el patio; hay que recogerlas. La alberca principal no es para ellos: pregunta por su alberca de mascotas."]]],
- ["Estancias largas",[
-  ["Como en casa","Al llegar tendrás lo necesario para empezar; después, surte tus insumos como lo harías en tu hogar. Cada 15 días nuestro personal hace aseo en un horario que acordemos contigo, y la lavadora se usa conforme llegue el agua del servicio público. Si necesitas algo más, pídelo con tiempo por Airbnb y lo coordinamos."]]],
- ["Limpieza, daños y comunicación",[
-  ["Daños o limpieza profunda","Lo que vaya más allá del uso normal se gestiona a través de Airbnb.",AB+"1415","Lo dice Airbnb: cómo funcionan los cobros por daños"],
-  ["Avísanos al momento","Hacemos todo para que la casa esté al 100%, pero la vida sucede. Si algo falla, escríbenos en cuanto pase. Gas, agua y otros proveedores solo trabajan en horario laboral, así que pide lo que necesites con anticipación."]]],
+  ["Mascotas bienvenidas","Tu peludo es parte del viaje. Para cuidar el mobiliario, te pedimos que permanezca fuera de sillones y camas, que use correa siempre que salga de la casa y que haga sus necesidades fisiológicas en el patio; por favor, recógelas al momento. La alberca principal es solo para personas: pregunta por su alberca de mascotas."]]],
+ ["Estancias de 28 noches o más",[
+  ["Como en casa","Al llegar tendrás lo necesario para empezar; después, surte tus insumos como lo harías en tu hogar."],
+  ["Limpieza cada 15 días, por nuestra cuenta","Nuestro personal hará el aseo de la casa cada 15 días sin costo para ti, en un día y horario que acordaremos contigo con anticipación; te agradecemos de antemano las facilidades para coordinarlo. El servicio cubre la limpieza y el orden de la casa; no incluye lavado de ropa personal ni otras tareas de uso personal. Si necesitas algo más, pídelo con tiempo por Airbnb y lo coordinamos."]]],
+ ["Daños y comunicación",[
+  ["Si algo se daña","Entendemos que los accidentes pasan. Si algo se rompe o la casa necesita una limpieza profunda más allá del uso normal, avísanos. Como indican las políticas de Airbnb, cualquier cargo se gestiona únicamente dentro de su plataforma: presentamos la solicitud con fotos y comprobantes, tú puedes revisarla y responder, y si no llegamos a un acuerdo, Airbnb interviene para resolverlo. Nunca te pediremos pagos fuera de Airbnb.",AB+"1415","Lo dice Airbnb: cómo funcionan las solicitudes por daños"],
+  ["Cuéntanos si algo falla","Hacemos todo lo posible para que la casa esté al 100%, pero a veces surgen imprevistos. Si algo falla, escríbenos en cuanto lo notes y lo atendemos lo antes posible. Te pedimos amablemente considerar que el gas, el agua y otros proveedores trabajan solo en horario laboral, hasta las 6:00 p.m., así que pide con anticipación lo que vayas a necesitar."]]],
  ["Salida",[
-  ["Avisa tu hora de salida","La noche anterior. Salida tardía de hasta 1 hora sin costo, según disponibilidad; si llega otro huésped ese día, solo 20 minutos. Más tiempo cuesta 50% de la noche vigente y se cobra por Airbnb."]]]
+  ["Salida a las 11:00 a.m.","Avísanos la noche anterior a qué hora te vas. Si ese día no hay otra reservación, podemos darte hasta 1 hora extra sin costo. Si llega otro huésped ese mismo día, solo podremos autorizarte 20 minutos. ¿Necesitas más tiempo? Si hay disponibilidad, se cobra el 50% de la tarifa vigente de ese día, siempre a través de Airbnb."]]]
 ];
-document.getElementById("rules").innerHTML=RULES.map(([g,items])=>`<h4 class="grp">${esc(g)}</h4>`+items.map(([t,d,u,ul,quote])=>`<details><summary>${esc(t)}</summary><div class="body"><p>${esc(d)}</p>${quote?`<blockquote>${quote}</blockquote>`:""}${u?`<a class="src" href="${u}">${esc(ul)} →</a>`:""}</div></details>`).join("")).join("")+(E?E.ui.rulesnote(AB):`<p class="note">Todas estas reglas están en el anuncio de Airbnb. <a href="${AB}472">Así funcionan las reglas de la casa en Airbnb</a>.</p>`);
+document.getElementById("rules").innerHTML=RULES.map(([g,items])=>`<h4 class="grp">${esc(g)}</h4>`+items.map(([t,d,u,ul,quote,k])=>`<details><summary>${esc(t)}</summary><div class="body"><p>${esc(d)}</p>${quote?`<blockquote class="law">${quote}</blockquote>`:""}${k==="lgt"?`<button class="srcb" data-law="1">${esc(ul)} →</button>`:u?`<a class="src" href="${u}" target="_blank" rel="noopener">${esc(ul)} ↗</a>`:""}</div></details>`).join("")).join("")+(E?E.ui.rulesnote(AB):`<p class="note">Todas estas reglas están en el anuncio de Airbnb. <a href="${AB}472">Así funcionan las reglas de la casa en Airbnb</a>.</p>`);
 
 /* ---------- Playas ---------- */
 const NOPET=U.nopet,PET=U.pet;
@@ -530,16 +558,16 @@ const HR=E?E.HR:[["todo","Todo el día"],["desayuno","Desayuno"],["comida","Comi
 const HL=Object.fromEntries(HR);
 const dh=document.getElementById("dh");let hr="todo";
 const FOOD=["todo","fav","comer","domicilio","noche","mercados"];
-const acts=p=>`${num(p.tel)?`<a href="tel:+52${num(p.tel)}">${U.llamar} ${esc(fmt(p.tel))}</a>`:""}${num(p.wa)?`<a class="alt" href="https://wa.me/52${num(p.wa)}">WhatsApp</a>`:""}${/^https?:\/\//.test(p.url||"")?`<a class="alt" href="${esc(p.url)}">${U.sitio}</a>`:""}${p.zona?`<a class="alt" href="${maps(p.nombre+" "+p.zona+", Zihuatanejo")}">${U.mapa}</a>`:""}`;
+const acts=p=>`${num(p.tel)?`<a href="tel:+52${num(p.tel)}">${U.llamar} ${esc(fmt(p.tel))}</a>`:""}${num(p.wa)?`<a class="alt" href="https://wa.me/52${num(p.wa)}" target="_blank" rel="noopener">WhatsApp</a>`:""}${/^https?:\/\//.test(p.url||"")?`<a class="alt" href="${esc(p.url)}" target="_blank" rel="noopener">${U.sitio}</a>`:""}${p.zona?`<a class="alt" href="${maps(p.nombre+" "+p.zona+", Zihuatanejo")}" target="_blank" rel="noopener">${U.mapa}</a>`:""}`;
 const meta=p=>`<div class="meta">${p.google?`<span class="rate">${star}${esc(p.google)}</span><span>${esc(p.resenas)} ${U.resenas}</span>`:""}${p.h?`<span>${esc(p.h.map(x=>HL[x]).join(" · "))}</span>`:""}${p.zona?`<span>${esc(p.zona)}</span>`:""}</div>`;
 const ptags=p=>p.erika||p.pet||p.llevar?`<div class="tags">${p.erika?tag(U.fav,"fav"):""}${p.llevar?tag(U.llevar):""}${p.pet?tag(U.pet,"pet"):""}</div>`:"";
-const card=p=>`<article class="prov" data-i="${D.indexOf(p)}" tabindex="0"><h3>${esc(p.nombre)}</h3>${meta(p)}<p class="q1">${esc(tq(p))}</p>${ptags(p)}<span class="more">${U.mas}</span></article>`;
+const card=p=>`<article class="prov k-${esc(p.cat)}"><div class="hd"><h3>${esc(p.nombre)}</h3>${meta(p)}</div><div class="bd"><p>${esc(tq(p))}</p>${ptags(p)}<div class="acts">${acts(p)}</div></div></article>`;
 const sh=document.getElementById("sh"),shin=document.getElementById("shin");
 const openSheet=p=>{shin.innerHTML=`<button class="xbtn" id="shx" aria-label="${U.cerrar}">×</button><h3>${esc(p.nombre)}</h3>${meta(p)}<p>${esc(tq(p))}</p>${ptags(p)}<div class="big">${acts(p)}</div>`;sh.classList.add("on");document.body.style.overflow="hidden";document.getElementById("shx").focus()};
 const closeSheet=()=>{sh.classList.remove("on");document.body.style.overflow=""};
 sh.onclick=e=>{if(e.target===sh||e.target.id==="shx")closeSheet()};
-dl.onclick=e=>{if(e.target.closest("a"))return;const a=e.target.closest(".prov");if(a)openSheet(D[+a.dataset.i])};
-dl.onkeydown=e=>{if(e.key==="Enter"){const a=e.target.closest(".prov");if(a)openSheet(D[+a.dataset.i])}};
+const LAW=E?E.LAW:{t:"Ley General de Turismo",s:"Artículo 58 · Obligaciones de los prestadores de servicios turísticos",p:"La reforma publicada en el Diario Oficial de la Federación el 13 de noviembre de 2026 agregó las fracciones X Bis y X Ter. En resumen: quien ofrece hospedaje debe aplicar medidas para proteger a niñas, niños y adolescentes, y los adultos que viajan con ellos deben acreditar el parentesco, la tutela o la custodia, o al menos su mayoría de edad con documentos oficiales. Si no es posible, la ley indica negar el servicio y avisar a las autoridades.",f:"Fragmentos textuales de la fracción X Ter:",go:"Leer el texto oficial (se abre en otra pestaña, página 20)"};
+document.getElementById("rules").onclick=e=>{if(!e.target.closest("[data-law]"))return;shin.innerHTML=`<button class="xbtn" id="shx" aria-label="${U.cerrar}">×</button><h3>${esc(LAW.t)}</h3><p class="note" style="margin:4px 0 10px">${esc(LAW.s)}</p><p>${esc(LAW.p)}</p><p style="margin:12px 0 4px;font-weight:700">${esc(LAW.f)}</p><blockquote class="law"><mark><em>“…deberán requerir a los turistas que sean acompañados por menores de edad, acreditar el parentesco, la patria potestad, tutela o guarda y custodia que tengan con los menores […] de lo contrario, se les deberá negar el servicio y se dará aviso a las autoridades investigadoras correspondientes…”</em></mark></blockquote><blockquote class="law"><mark><em>“…su mayoría de edad a través de documentos oficiales…”</em></mark></blockquote><div class="big"><a class="alt" href="${LGT}#page=20" target="_blank" rel="noopener">${esc(LAW.go)} ↗</a></div>`;sh.classList.add("on");document.body.style.overflow="hidden";document.getElementById("shx").focus()};
 document.getElementById("sug").innerHTML=U.sug.map(x=>`<button class="chip" data-s="${esc(x)}">${esc(x)}</button>`).join("");
 document.getElementById("sug").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;q.value=b.dataset.s;drawD("todo")};
 const tq=p=>E&&p.que_en||p.que;
@@ -619,6 +647,7 @@ const route=()=>{let k=location.hash.slice(1)||"inicio",anchor=null;
  document.querySelectorAll("nav.bar a").forEach(a=>{if(a.getAttribute("href")==="#"+k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(anchor)anchor.scrollIntoView();else if(location.hash)document.querySelector("main").scrollIntoView()};
 addEventListener("hashchange",route);
+document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href");if(/^https?:/i.test(h)&&!h.startsWith(location.origin)){a.target="_blank";a.rel="noopener"}},true);
 const upb=document.getElementById("up");
 const upTarget=()=>{const v=document.querySelector(".view.on");return v&&(v.querySelector(".chips")||v)};
 addEventListener("scroll",()=>{const t=upTarget();upb.classList.toggle("on",!!t&&t.getBoundingClientRect().bottom<-200)},{passive:true});

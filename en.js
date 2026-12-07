@@ -24,11 +24,11 @@ html:{
   <a class="tile" href="#directorio"><span class="ico c-turq"><svg><use href="#i-list"/></svg></span><b>Eat & order in</b><span>Verified places and delivery</span></a>
   <a class="tile" href="agenda/"><span class="ico c-rosa"><svg><use href="#i-cal"/></svg></span><b>Events</b><span>What's on this month (in Spanish)</span></a>
   <a class="tile" href="transporte/"><span class="ico c-turq"><svg><use href="#i-bus"/></svg></span><b>Getting around</b><span>Combis, taxis and routes (in Spanish)</span></a>
-  <a class="tile" href="#reglas"><span class="ico c-rosa"><svg><use href="#i-list"/></svg></span><b>House rules</b><span>What matters, clear and in a minute</span></a>
-  <a class="tile" href="#beneficios"><span class="ico c-amar"><svg><use href="#i-gift"/></svg></span><b>Coral Rewards</b><span>Gifts and discounts when you return or refer us</span></a>`,
+  <a class="tile" href="#beneficios"><span class="ico c-amar"><svg><use href="#i-gift"/></svg></span><b>Los consentidos de la casa</b><span>Our returning guests: gifts and discounts for when you come back</span></a>`,
 "#beneficios":`<div class="top">
-   <span class="script">Coral Rewards</span>
-   <p>If you're already part of this home, we want to spoil you next time. Sign up once and we'll let you know about your perks on WhatsApp.</p>
+   <span class="script">Los consentidos de la casa</span>
+   <p>That's what we call our returning guests: anyone who stays at Casa Coral becomes family, and family gets spoiled. Sign up once and we'll let you know about your gifts and discounts on WhatsApp.</p>
+   <p class="vp">¡Vuelve pronto! · Come back soon!</p>
   </div>
   <div class="steps">
    <div class="step"><span class="n c-rosa">1</span><div><b>Welcome gift</b><span>When you sign up, you get a welcome gift for your next stay.</span></div></div>
@@ -36,7 +36,7 @@ html:{
    <div class="step"><span class="n c-turq">3</span><div><b>Refer and earn</b><span>When someone you referred stays with us, you both get a treat.</span></div></div>
    <div class="step"><span class="n c-ink">4</span><div><b>Be the first to know</b><span>Special dates, whale season and promotions before anyone else. Follow us on Facebook: Casa Coral Zihua.</span></div></div>
   </div>
-  <a class="cta" href="https://forms.gle/Bwadu4sKejag4jH99">I want to join the club</a>
+  <a class="cta" href="https://forms.gle/Bwadu4sKejag4jH99">Make me a consentido of the house!</a>
   <p class="note">Bookings and discounts always happen inside Airbnb. We only use your details to send you Casa Coral perks, and you can unsubscribe anytime.</p>`,
 "#v-casa .vt":`<span class="script">Mi casa, tu casa</span><p>A private house for up to 6 guests, in a quiet, flat and walkable neighborhood.</p>`,
 "#horarios":`<h3>When and how I'm available</h3>
@@ -48,7 +48,7 @@ html:{
   </ul>
   <p style="margin:8px 0 0">Need something special? Let me know in advance and during the day, so our providers can help you.</p>`,
 "#v-casa .sec":`<span class="script">Quick guide</span><p>The practical stuff, so everything works perfectly.</p>`,
-"#reglas":`<span class="script">House rules, explained</span><p>They exist for a good relationship with our neighbors and so the house is perfect for you and for whoever comes next. Where Airbnb or the law asks for it, we link the source.</p>`,
+"#reglas":`<span class="script">House rules, explained</span><p>Each rule protects your rest, our neighbors' peace and the condition of the house. When a rule comes from the law or from Airbnb's policies, we include its official source.</p>`,
 "#v-playas .vt":`<span class="script">Beaches</span><p>A bay with calm water, open sea for walks and great food, Ixtapa 20 minutes away and day trips worth the ride.</p>`,
 "#v-planes .vt":`<span class="script">Things to do</span><p>Nature, culture and flavor for when you've had your first swim.</p>`,
 "#v-planes .sec":`<span class="script">My perfect plans</span><p>Pick one and live it the way I do.</p>`,
@@ -63,51 +63,54 @@ html:{
  <a href="#directorio"><svg><use href="#i-list"/></svg>Eat</a>`
 },
 attrs:[["#q","placeholder","Craving something? Tacos, seafood, coffee…"],["#q","aria-label","Search the directory"],["#rings","aria-label","Town stories"],["#pf","aria-label","Filter beaches"],["#xf","aria-label","Filter things to do"],["#mpf","aria-label","Pick a perfect plan"],["#df","aria-label","Category"],["#dh","aria-label","Time of day"],["#sug","aria-label","Suggestions"],["#casanav","aria-label","My house"],["#gp","aria-label","Previous photo"],["#gn","aria-label","Next photo"],["#lb","aria-label","Photo"],["#lbp","aria-label","Previous"],["#lbn","aria-label","Next"],["#lbx","aria-label","Close"],["#sh","aria-label","Details"],["#rs","aria-label","House rules"],["nav.bar","aria-label","Sections"],["#sv","aria-label","Story"],["#svp","aria-label","Previous"],["#svn","aria-label","Next"],["#svx","aria-label","Close"]],
-ui:{llegar:"Directions →",oficial:"Official site →",operadores:"See operators →",resenas:"Google reviews",fav:"Erika's favorite",llamar:"Call",sitio:"Website →",mapa:"Map →",vacio:"Nothing matches that search.",de:"of",nopet:"No pets",pet:"Pet-friendly",llevar:"To go",otros:"More options",mas:"See details ›",cerrar:"Close",subir:"Menu",wa:"WhatsApp",
+ui:{llegar:"Directions →",oficial:"Official site →",operadores:"See operators →",resenas:"Google reviews",fav:"Erika's favorite",llamar:"Call",sitio:"Website →",mapa:"Map →",vacio:"Nothing matches that search.",de:"of",nopet:"No pets",pet:"Pet-friendly",llevar:"To go",otros:"More options",mas:"See details ›",cerrar:"Close",subir:"Top",wa:"WhatsApp",
  casanav:[["fotos","Photos"],["reglas","House rules"],["horarios","When I'm available"],["guiaq","Quick guide"]],
  sug:["Seafood","Tacos","Breakfast","Coffee","Pizza","Sushi","Pozole","Live music","Pet-friendly","Delivery"],
- sos:{t:"Emergency contacts",p:"Save them on your phone. For anything else about the house, message us in the Airbnb app.",host:"Erika, your host",hostd:"House emergencies only, any time",llamar:"Call",
+ sos:{t:"Emergency contacts",p:"Save them on your phone. For anything else about the house, message us in the Airbnb app.",host:"Erika, your host",hostd:"House emergencies only, any time. The rest of the time, we're one message away in the Airbnb app.",llamar:"Call",
   list:[["911","Emergencies","Police, ambulance and fire. Ask for the Tourist Police here"],["7555542009","Red Cross (Cruz Roja)","Ambulance"],["7555543650","Zihuatanejo General Hospital","24-hour ER"],["7555547551","Civil Protection and Fire Department",""],["7555542190","Port Authority (Capitanía de Puerto)","Emergencies at sea"]]},
  rules:{t:"Before you start",p:"The most important things for a perfect stay:",items:["Maximum 6 guests registered in the booking.","No parties or gatherings; quiet hours 10 p.m. to 8 a.m.","Pool from 8 a.m. to 10 p.m., children always with an adult.","Smoking only in the garden, by the grill and the outdoor table.","Checkout at 11 a.m.; tell us your time the night before."],ver:"See all the rules",ok:"Got it"},
  rulesnote:AB=>`<p class="note">All these rules are in the Airbnb listing. <a href="${AB}472">How house rules work on Airbnb</a>.</p>`},
-FOTOS:["Air-conditioned living room","Your private pool","Front of the house: pool and lounge chairs","Main bedroom with balcony","Kitchen with blender, coffee maker and microwave","Kitchen and dining area","Grill for your cookout","Second bedroom","Full bathroom","View from the balcony","Bikes with a basket for riding around"],
+LAW:{t:"Mexican General Tourism Law",s:"Article 58 · Obligations of tourism service providers",p:"The reform published in Mexico's Official Gazette (DOF) on November 13, 2026 added sections X Bis and X Ter. In short: anyone offering lodging must take measures to protect children and teens, and adults traveling with them must prove kinship, guardianship or custody, or at least that they are of legal age, with official documents. If that isn't possible, the law says the service must be refused and the authorities notified.",f:"Verbatim excerpts from section X Ter (in Spanish):",go:"Read the official text (opens in a new tab, page 20)"},
+FOTOS:["Walkthrough from the pool to the back patio (press play, it has music)","Air-conditioned living room","Your private pool","Your parking spot: if you don't need it for a car, it's a second patio to relax in during the day","Main bedroom with balcony","Kitchen with blender, coffee maker and microwave","Kitchen and dining area","Grill for your cookout","Second bedroom","Full bathroom","View from the balcony","Bikes with a basket for riding around","Solar panels: clean energy for your stay"],
 AMEN:["Up to 6 guests","Private pool","3 air conditioners","100 Mbps Wi-Fi","Home office","Grill","Bicycles","Board games","Washing machine","Smart TV","Pet-friendly","Solar panels"],
 GUIA:[
  ["Arrival and gate",["Check-in from 3:00 p.m. A co-host welcomes you and hands you the keys to the house and the pedestrian gate.","The electric gate is for cars only: open and close it all the way, its mechanism is delicate. Use the marked parking spot."]],
  ["Air conditioning",["There are 3 units: living room and one per bedroom. Cool down gradually, 2 degrees at a time, with doors and windows closed.","If you go out for several hours, turn them off. Leave the remotes where you found them."]],
- ["Cooking without setting off the alarm",["Turn on the hood (to the right is stronger, center turns it off), switch off the A/C and open at least 2 doors. Use the fan to cool down. That way the smoke detector won't go off."]],
- ["Coffee and water",["The coffee maker and the fridge dispenser use bottled water only. One level teaspoon per cup; the coffee maker switches on at the side."]],
+ ["Cooking without setting off the alarm",["While you cook on high heat, on the stove or the grill: turn on the hood (to the right is stronger; center turns it off), turn off the air conditioning and open at least 2 doors. The smoke gets out and the detector won't go off."]],
+ ["Coffee and water",["The coffee maker and the refrigerator dispenser use bottled water only.","For the coffee maker: use 1 level teaspoon of ground coffee for each cup of water you brew. The power button is on the side of the coffee maker."]],
  ["Wi-Fi and TV",["100 Mbps Wi-Fi. The login details are on the welcome card in the house.","On the Smart TV, use the Smart Hub button and sign out of Netflix or other apps when you leave."]],
  ["Pool",["Open from 8:00 a.m. to 10:00 p.m. It's 4 × 2 m and 1 m deep, so no diving and no climbing on the planter or the rocks.",["Before getting in, rinse off in the outdoor shower to remove sand, sweat and sunscreen; please use reef-safe sunscreen only.","Children always with an adult and with a life vest or float; babies in swim diapers.","No food, drinks, glass or sharp objects in the pool.","Don't swim right after eating or after drinking alcohol."]]],
  ["Sand and swimsuits",["Rinse off the sand in the outdoor shower before going into the house or the pool, without leaving the water running.","Hang your swimsuits and towels in the sun: once dry, the sand shakes right off and then you can wash them.","If sand ends up in the bathroom, let it dry and sweep it up."]],
- ["Your furry friend",["We lend you a bed and bowls for them.","Rinse them in the outdoor shower after the beach. If they'd like to splash, ask ahead for their pet pool."]],
+ ["Your furry friend",["We lend you a bed and bowls for them. We kindly ask that they stay off the sofas and beds.","Rinse them in the outdoor shower after the beach. If they'd like to splash, ask ahead for their pet pool."]],
  ["Checkout day",["Checkout at 11:00 a.m. Let us know the night before what time you're leaving.","Scrape leftovers off the dishes and rinse them, empty the refrigerator, take the trash out the night before, turn off A/C and lights and check you haven't forgotten anything. A host always sees you off."]]
 ],
 RULES:(AB,LGT,DP)=>[
  ["Arrival",[
   ["Maximum 6 registered guests","Only the people included in the booking may stay."],
-  ["Official ID","Every adult shows a valid ID or passport on arrival. If you prefer, send it beforehand through the Airbnb chat to speed up check-in.",LGT,"Mexican General Tourism Law, article 58, section X Ter (in Spanish)",'When minors travel, the law asks adults to prove <em>“they are of legal age through official documents”</em>.'],
-  ["Traveling with children or teens","Show a birth certificate or another document proving kinship, guardianship or custody. This is a reform of November 13, 2026, to protect minors.",LGT,"Mexican General Tourism Law, article 58, section X Ter (in Spanish)",'<em>“…shall require tourists accompanied by minors to prove the kinship, parental authority, guardianship or custody they have over the minors […] otherwise, the service shall be refused and the relevant investigating authorities shall be notified…”</em> (unofficial translation)'],
+  ["Check-in at 3:00 p.m.","The official handover of the house is at 3:00 p.m. If you let us know in advance and the schedule allows, you can arrive from 2:00 p.m. at no cost: you can drop off your luggage and even use the facilities while we finish the chores. If cleaning or maintenance staff are still working, they leave by 3:00 p.m. at the latest. Entering before 2:00 p.m., subject to availability, costs 50% of that day's rate, charged through Airbnb."],
+  ["Official ID","Every adult shows a valid ID or passport on arrival. If you prefer, send it beforehand through the Airbnb chat to speed up check-in.",LGT,"Mexican General Tourism Law, article 58, section X Ter",'When minors travel, the law asks adults to prove <mark><em>“they are of legal age through official documents”</em></mark>.',"lgt"],
+  ["Traveling with children or teens","Show a birth certificate or another document proving kinship, guardianship or custody. This is a reform of November 13, 2026, to protect minors.",LGT,"Mexican General Tourism Law, article 58, section X Ter",'<mark><em>“…shall require tourists accompanied by minors to prove the kinship, parental authority, guardianship or custody they have over the minors […] otherwise, the service shall be refused and the relevant investigating authorities shall be notified…”</em></mark> (unofficial translation)',"lgt"],
   ["Your data is protected","We only use it for access control and it is treated confidentially.",DP,"Mexican Federal Personal Data Protection Law (in Spanish)"]]],
  ["Living together",[
   ["Treat the house like your home","Casa Coral isn't a hotel: it's a home we share with you.",AB+"2894","Airbnb says so: ground rules for guests"],
   ["No parties or gatherings","Quiet hours from 10:00 p.m. to 8:00 a.m.",AB+"3345","Airbnb says so: disruptive behavior policy"],
   ["Zero tolerance for drugs and narcotics","Using, keeping or selling drugs or narcotics, or any illegal activity, is not allowed on the property. If it happens, we will notify the authorities and ask Airbnb to cancel the booking, with immediate removal from the property."],
   ["Smoking area","So everyone can enjoy clean air, smoking is allowed only in the garden, by the grill and the outdoor table. Please don't smoke inside the house, on the balcony or in the laundry area."]]],
- ["Tropical climate and insects",[
-  ["Dishes and food","Wash your dishes after using them and don't leave food out of the fridge or pet food sitting in bowls."],
-  ["Trash","Take it in a closed bag to the container outside the condo as soon as it's full, and always the night before you leave. The truck comes daily at 6:00 a.m."]]],
+ ["Tropical climate and hygiene",[
+  ["Dishes and food","In the heat, food attracts insects very quickly: wash your dishes after using them and don't leave food out of the refrigerator or pet food sitting in bowls."],
+  ["Trash","For hygiene and because of the climate, trash can't be kept for long. On stays of up to 3 days, leave your bags tightly closed in the laundry patio. On stays longer than 3 days, and especially on long stays, take them out every third day to the spot we'll show you at check-in, and always the night before you leave."]]],
  ["Water, pool and pets",[
-  ["Water and washing machine","The house is supplied by a rooftop tank and a cistern. On short stays, use up to 2 washer loads; on long stays, do laundry when the public water supply arrives. Detergent, softener and any other laundry products are on you."],
+  ["Water and washing machine","The house is supplied by a rooftop tank and a cistern. Public drinking water arrives on a rotating schedule, on varying days: up to twice a week in normal seasons and every 8 days during droughts. On short stays, use up to 2 washer loads; on long stays, on the day the public water arrives you can wash everything you need. Detergent, softener and other laundry products are on you."],
   ["Pool from 8:00 a.m. to 10:00 p.m.","No diving and children always with an adult. All the details are in the quick guide."],
-  ["Pets welcome","On a leash whenever they leave the house, no climbing on the furniture, and potty in the patio; please pick it up. The main pool isn't for them: ask about their pet pool."]]],
- ["Long stays",[
-  ["Just like home","When you arrive you'll have what you need to get started; after that, stock up as you would at home. Every 15 days our staff cleans at a time we agree on with you, and the washer is used as the public water supply arrives. If you need anything else, ask ahead through Airbnb and we'll arrange it."]]],
- ["Cleaning, damage and communication",[
-  ["Damage or deep cleaning","Anything beyond normal use is handled through Airbnb.",AB+"1415","Airbnb says so: how damage claims work"],
-  ["Tell us right away","We do everything to keep the house at 100%, but life happens. If something breaks, message us as soon as it happens. Gas, water and other providers only work business hours, so ask for what you need in advance."]]],
+  ["Pets welcome","Your furry friend is part of the trip. To look after the furniture, we ask that they stay off sofas and beds, wear a leash whenever they leave the house and relieve themselves in the patio; please pick it up right away. The main pool is for people only: ask about their pet pool."]]],
+ ["Stays of 28 nights or more",[
+  ["Just like home","When you arrive you'll have what you need to get started; after that, stock up as you would at home."],
+  ["Cleaning every 15 days, on us","Our staff will clean the house every 15 days at no cost to you, on a day and time we'll agree with you in advance; thank you for helping us coordinate it. The service covers cleaning and tidying the house; it doesn't include personal laundry or other personal tasks. If you need anything else, ask ahead through Airbnb and we'll arrange it."]]],
+ ["Damage and communication",[
+  ["If something gets damaged","We understand accidents happen. If something breaks or the house needs deep cleaning beyond normal use, let us know. As Airbnb's policies set out, any charge is handled only inside its platform: we submit the request with photos and receipts, you can review it and respond, and if we can't agree, Airbnb steps in to resolve it. We will never ask you to pay outside Airbnb.",AB+"1415","Airbnb says so: how damage requests work"],
+  ["Tell us if something fails","We do everything we can to keep the house at 100%, but surprises happen. If something fails, message us as soon as you notice and we'll take care of it as quickly as possible. We kindly ask you to keep in mind that gas, water and other providers only work business hours, until 6:00 p.m., so please ask in advance for anything you'll need."]]],
  ["Checkout",[
-  ["Tell us your checkout time","The night before. Late checkout of up to 1 hour free, depending on availability; if another guest arrives that day, only 20 minutes. Longer costs 50% of the current nightly rate and is charged through Airbnb."]]]
+  ["Checkout at 11:00 a.m.","Let us know the night before what time you're leaving. If there's no other booking that day, we can give you up to 1 extra hour free. If another guest arrives that same day, we can only allow 20 minutes. Need more time? If available, it costs 50% of that day's current rate, always through Airbnb."]]]
 ],
 PLAYAS:[
  {n:"Las Gatas Beach",t:"Like a giant swimming pool: a stone breakwater keeps the water almost wave-free and crystal clear. Ideal for kids, for swimming without fear and for seeing colorful fish with a mask. Get there by boat from the pier in 10 minutes or, if you're adventurous, along the rocky trail from La Ropa.",ok:["Swimming","Kids","Snorkeling"],no:["Bring water shoes"]},
