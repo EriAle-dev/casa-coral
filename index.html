@@ -197,7 +197,12 @@ footer .script{font-size:34px;color:var(--ink)}
 .gal::-webkit-scrollbar{display:none}
 .gal figure{flex:0 0 78%;max-width:360px;scroll-snap-align:center;transform:scale(.86);opacity:.55;transition:transform .35s ease,opacity .35s ease}
 .gal figure.act{transform:none;opacity:1}
-.gal figure.act img,.gal figure.act video{box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.gal{padding-top:10px;padding-bottom:26px}
+.gal img,.gal video{box-shadow:0 8px 22px rgba(28,28,30,.14)}
+.gal figure.act{transform:translateY(-4px)}
+.gal figure.act img,.gal figure.act video{box-shadow:0 18px 38px rgba(28,28,30,.24)}
+.vw{position:relative}
+.snd{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 14px;border:0;border-radius:99px;background:rgba(255,255,255,.94);color:var(--ink);font:700 13px Montserrat,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.2);cursor:pointer}
 .gal video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block;background:#111}
 .gal figcaption{text-align:center}
 .prov{padding:0;overflow:hidden;cursor:default}
@@ -400,7 +405,7 @@ if(window.EN){
  for(const k in EN.html)document.querySelector(k).innerHTML=E?EN.html[k]:ORIG.h[k];
  EN.attrs.forEach(([sel,at,v],i)=>document.querySelector(sel).setAttribute(at,E?v:ORIG.a[i]));
 }
-const U=E?E.ui:{llegar:"Cómo llegar →",oficial:"Sitio oficial →",operadores:"Ver operadores →",resenas:"reseñas en Google",fav:"Favorito de Erika",llamar:"Llamar",sitio:"Sitio →",mapa:"Mapa →",vacio:"No encontramos nada con esa búsqueda.",llevar:"Para llevar",otros:"Más opciones",mas:"Ver detalles ›",cerrar:"Cerrar",subir:"Arriba",wa:"WhatsApp",
+const U=E?E.ui:{llegar:"Cómo llegar →",oficial:"Sitio oficial →",operadores:"Ver operadores →",resenas:"reseñas en Google",fav:"Favorito de Erika",llamar:"Llamar",sitio:"Sitio →",mapa:"Mapa →",vacio:"No encontramos nada con esa búsqueda.",llevar:"Para llevar",otros:"Más opciones",mas:"Ver detalles ›",cerrar:"Cerrar",subir:"Arriba",sonido:"🔈 Activar sonido (bajito)",sonidoOff:"🔇 Silenciar",wa:"WhatsApp",
  casanav:[["fotos","Fotos"],["reglas","Reglas de la casa"],["horarios","Cuándo te atiendo"],["guiaq","Guía rápida"]],
  sug:["Mariscos","Tacos","Desayuno","Café","Pizza","Sushi","Pozole","Música en vivo","Pet-friendly","A domicilio"],
  sos:{t:"Contactos de emergencia",p:"Guárdalos en tu teléfono. Para todo lo demás de la casa, escríbenos por la app de Airbnb.",host:"Erika, tu anfitriona",hostd:"Solo emergencias de la casa, a cualquier hora. El resto del tiempo, estamos a un mensaje en la app de Airbnb.",llamar:"Llamar",
@@ -416,16 +421,17 @@ const planBox=(p,cls)=>`<div class="tip ${cls||""}"><span class="script">${esc(p
 const AB=E?"https://www.airbnb.com/help/article/":"https://www.airbnb.mx/help/article/";
 
 /* ---------- Casa ---------- */
-const FOTOS=[["v_reel","Recorrido de la alberca al patio trasero (dale play, tiene música)"],["sala","Sala con aire acondicionado"],["alberca3","Tu alberca privada"],["frente","Tu cajón de estacionamiento: si no lo usas para el auto, es un segundo patio para descansar de día"],["recamara","Recámara principal con balcón"],["cocina3","Cocina con licuadora, cafetera y microondas"],["cocina","Cocina y comedor"],["asador2","Asador para tu parrillada"],["recamara2","Segunda recámara"],["regadera","Baño completo"],["balcon","Vista desde el balcón"],["bici","Bicicletas con canastita para pasear"],["paneles","Paneles solares: energía limpia para tu estancia"]].map((x,i)=>E?[x[0],E.FOTOS[i]||x[1]]:x);
+const FOTOS=[["sala","Sala con aire acondicionado"],["alberca3","Tu alberca privada"],["frente","Tu cajón de estacionamiento: si no lo usas para el auto, es un segundo patio para descansar de día"],["recamara","Recámara principal con balcón"],["v_reel","Recorrido de la alberca al patio trasero, con música"],["cocina3","Cocina con licuadora, cafetera y microondas"],["cocina","Cocina y comedor"],["asador2","Asador para tu parrillada"],["recamara2","Segunda recámara"],["regadera","Baño completo"],["balcon","Vista desde el balcón"],["bici","Bicicletas con canastita para pasear"],["paneles","Paneles solares: energía limpia para tu estancia"]].map((x,i)=>E?[x[0],E.FOTOS[i]||x[1]]:x);
 const PH=FOTOS.filter(x=>!x[0].startsWith("v_"));
-document.getElementById("gal").innerHTML=FOTOS.map(([f,c])=>f.startsWith("v_")?`<figure><video src="img/${f}.mp4" poster="img/reel.jpg" controls playsinline preload="none" aria-label="${esc(c)}"></video><figcaption>${esc(c)}</figcaption></figure>`:`<figure><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy" data-g="${PH.findIndex(x=>x[0]===f)}"><figcaption>${esc(c)}</figcaption></figure>`).join("");
+document.getElementById("gal").innerHTML=FOTOS.map(([f,c])=>f.startsWith("v_")?`<figure class="vf"><div class="vw"><video src="img/${f}.mp4" poster="img/reel.jpg" muted loop playsinline preload="none" aria-label="${esc(c)}"></video><button class="snd" type="button" aria-pressed="false">${U.sonido}</button></div><figcaption>${esc(c)}</figcaption></figure>`:`<figure><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy" data-g="${PH.findIndex(x=>x[0]===f)}"><figcaption>${esc(c)}</figcaption></figure>`).join("");
 const galEl=document.getElementById("gal");let gcur=0;
 const gfig=()=>[...galEl.children];
-const gmark=()=>{const r=galEl.getBoundingClientRect(),cx=r.left+r.width/2;let best=0,bd=1e9;gfig().forEach((f,i)=>{const fr=f.getBoundingClientRect(),d=Math.abs(fr.left+fr.width/2-cx);if(d<bd){bd=d;best=i}});gcur=best;gfig().forEach((f,i)=>{f.classList.toggle("act",i===best);const v=f.querySelector("video");if(v&&i!==best&&!v.paused)v.pause()})};
+const gmark=()=>{const r=galEl.getBoundingClientRect(),cx=r.left+r.width/2;let best=0,bd=1e9;gfig().forEach((f,i)=>{const fr=f.getBoundingClientRect(),d=Math.abs(fr.left+fr.width/2-cx);if(d<bd){bd=d;best=i}});gcur=best;gfig().forEach((f,i)=>{f.classList.toggle("act",i===best);const v=f.querySelector("video");if(!v)return;if(i===best){if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()})};
 let gt=null;galEl.onscroll=()=>{cancelAnimationFrame(gt);gt=requestAnimationFrame(gmark)};
 const gto=i=>{const f=gfig()[Math.max(0,Math.min(gfig().length-1,i))];if(f)galEl.scrollTo({left:f.offsetLeft-(galEl.clientWidth-f.offsetWidth)/2,behavior:"smooth"})};
 document.getElementById("gp").onclick=()=>gto(gcur-1);document.getElementById("gn").onclick=()=>gto(gcur+1);
-setTimeout(gmark,50);
+requestAnimationFrame(()=>{const f=gfig()[1];if(f)galEl.scrollLeft=f.offsetLeft-(galEl.clientWidth-f.offsetWidth)/2;gmark()});
+galEl.addEventListener("click",e=>{const b=e.target.closest(".snd");if(!b)return;e.stopPropagation();const v=b.parentElement.querySelector("video");const on=v.muted;v.volume=.12;v.muted=!on;if(on&&v.paused)v.play().catch(()=>{});b.setAttribute("aria-pressed",on);b.textContent=on?U.sonidoOff:U.sonido},true);
 const lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg");let lbi=0;
 const lbShow=i=>{lbi=(i+PH.length)%PH.length;lb.classList.remove("z");lbimg.src=`img/${PH[lbi][0]}.jpg`;lbimg.alt=PH[lbi][1];document.getElementById("lbcap").textContent=PH[lbi][1]};
 galEl.onclick=e=>{const im=e.target.closest("img[data-g]");if(!im)return;const fi=gfig().indexOf(im.closest("figure"));if(fi!==gcur){gto(fi);return}lbShow(+im.dataset.g);lb.classList.add("on");document.body.style.overflow="hidden"};
@@ -475,10 +481,10 @@ const RULES=E?E.RULES(AB,LGT,DP):[
   ["Mascotas bienvenidas","Tu peludo es parte del viaje. Para cuidar el mobiliario, te pedimos que permanezca fuera de sillones y camas, que use correa siempre que salga de la casa y que haga sus necesidades fisiológicas en el patio; por favor, recógelas al momento. La alberca principal es solo para personas: pregunta por su alberca de mascotas."]]],
  ["Estancias de 28 noches o más",[
   ["Como en casa","Al llegar tendrás lo necesario para empezar; después, surte tus insumos como lo harías en tu hogar."],
-  ["Limpieza cada 15 días, por nuestra cuenta","Nuestro personal hará el aseo de la casa cada 15 días sin costo para ti, en un día y horario que acordaremos contigo con anticipación; te agradecemos de antemano las facilidades para coordinarlo. El servicio cubre la limpieza y el orden de la casa; no incluye lavado de ropa personal ni otras tareas de uso personal. Si necesitas algo más, pídelo con tiempo por Airbnb y lo coordinamos."]]],
+  ["Limpieza en estancias largas (28 noches o más)","En estancias largas, nuestro personal hará la limpieza cada 15 días sin costo para ti, en un día y horario acordados contigo con anticipación. Agradecemos de antemano tus facilidades para coordinarlo. El servicio cubre la limpieza y el orden de la casa; no incluye lavado de ropa personal ni otras tareas de uso personal. Si necesitas algo más, pídelo con tiempo por Airbnb y lo coordinamos."]]],
  ["Daños y comunicación",[
-  ["Si algo se daña","Entendemos que los accidentes pasan. Si algo se rompe o la casa necesita una limpieza profunda más allá del uso normal, avísanos. Como indican las políticas de Airbnb, cualquier cargo se gestiona únicamente dentro de su plataforma: presentamos la solicitud con fotos y comprobantes, tú puedes revisarla y responder, y si no llegamos a un acuerdo, Airbnb interviene para resolverlo. Nunca te pediremos pagos fuera de Airbnb.",AB+"1415","Lo dice Airbnb: cómo funcionan las solicitudes por daños"],
-  ["Cuéntanos si algo falla","Hacemos todo lo posible para que la casa esté al 100%, pero a veces surgen imprevistos. Si algo falla, escríbenos en cuanto lo notes y lo atendemos lo antes posible. Te pedimos amablemente considerar que el gas, el agua y otros proveedores trabajan solo en horario laboral, hasta las 6:00 p.m., así que pide con anticipación lo que vayas a necesitar."]]],
+  ["Si algo se daña","Sabemos que los accidentes pasan. Si algo se rompe o se daña, avísanos con confianza: lo revisamos juntos y buscamos la mejor solución. Muchas veces corre por nuestra cuenta; si en algún caso se requiriera un cargo adicional, lo platicaremos contigo y se gestionaría únicamente a través de Airbnb."],
+  ["Cuéntanos si algo falla","Hacemos todo lo posible para que la casa esté al 100%, pero a veces surgen imprevistos. Si algo falla, escríbenos en cuanto lo notes y lo atendemos lo antes posible: no todo lo que se descompone es culpa de alguien, y la buena comunicación es la base de una gran estancia. Te pedimos amablemente considerar que el gas, el agua y otros proveedores trabajan solo en horario laboral, hasta las 6:00 p.m., así que pide con anticipación lo que vayas a necesitar."]]],
  ["Salida",[
   ["Salida a las 11:00 a.m.","Avísanos la noche anterior a qué hora te vas. Si ese día no hay otra reservación, podemos darte hasta 1 hora extra sin costo. Si llega otro huésped ese mismo día, solo podremos autorizarte 20 minutos. ¿Necesitas más tiempo? Si hay disponibilidad, se cobra el 50% de la tarifa vigente de ese día, siempre a través de Airbnb."]]]
 ];
@@ -600,7 +606,7 @@ const ST=[
  {r:"Aztlán",img:"tejones",h:"Los tejones de la ciclopista",t:"En el Parque Ecológico Aztlán los tejones cruzan en familia, con la cola levantada como antenas, y no le tienen miedo a nadie. Pedalear entre ellos, con la selva encima y el mar al final del camino, es de esas cosas que quieres repetir.",d:"Míralos sin darles de comer."},
  {r:"Cine",img:"atardecer",h:"El sueño de Andy",t:"En Sueños de fuga, después de veinte años encerrado, Andy solo pensaba en un lugar: Zihuatanejo, un pueblo junto al Pacífico, cálido y sin memoria, donde empezar de nuevo. Muchos viajeros llegan buscando ese sueño… y lo encuentran en cada atardecer.",d:"«Dicen que el Pacífico no tiene memoria.» Andy Dufresne"},
  {r:"Pozole",img:"pozole2",h:"Jueves pozolero",t:"Guerrero es tierra de maíz: aquí, en la cuenca del Balsas, se domesticó hace unos 9,000 años. Por eso el pozole es casi sagrado, y el jueves es su día. El verde es el de aquí: caldo espeso de pepita de calabaza, tomate verde y hierbas, servido con chicharrón, aguacate, orégano y limón.",d:"Pide el verde. Y su mezcalito."},
- {r:"Peludos",img:"st_peludo",top:true,h:"Aquí también vacacionan",t:"Casa Coral es pet-friendly: te prestamos su camita y sus platitos. Hay playas donde puede correr kilómetros, atardeceres para verlos juntos y lugares que lo reciben con gusto. Él también se merece estas vacaciones.",d:"Casi todas las playas lo reciben, igual que el Mercadito Zanka. Solo La Ropa, Las Gatas e Isla Ixtapa no."}
+ {r:"Peludos",img:"st_peludo2",pos:"22% top",h:"Aquí también vacacionan",t:"Casa Coral es pet-friendly: te prestamos su camita y sus platitos. Hay playas donde puede correr kilómetros, atardeceres para verlos juntos y lugares que lo reciben con gusto. Él también se merece estas vacaciones.",d:"Casi todas las playas lo reciben, igual que el Mercadito Zanka. Solo La Ropa, Las Gatas e Isla Ixtapa no."}
 ].map((p,i)=>E&&E.ST[i]?{...p,...E.ST[i]}:p);
 document.getElementById("rings").innerHTML=ST.map((s,i)=>`<button class="ring" data-i="${i}"><i><b style="${s.img?`background-image:url(img/${s.img}.jpg)`:"background:linear-gradient(160deg,#e0a91a,#e8506a)"}"></b></i>${esc(s.r)}</button>`).join("");
 const sv=document.getElementById("sv"),bars=document.getElementById("svbars"),bg=document.getElementById("svbg"),vv=document.getElementById("svv");
@@ -610,7 +616,7 @@ let cur=0,timer=null,lastFocus=null;
 const close=()=>{clearTimeout(timer);vv.pause();sv.classList.remove("on");document.body.style.overflow="";if(lastFocus)lastFocus.focus()};
 const show=i=>{if(i<0)i=0;if(i>=ST.length){close();return}cur=i;const s=ST[i];
  document.querySelectorAll(".ring")[i].classList.add("seen");
- bg.style.backgroundImage=s.img?`url(img/${s.img}.jpg)`:"";bg.style.backgroundPosition=s.top?"center 85%":"";sv.classList.toggle("tt",!!s.top);bg.classList.toggle("nophoto",!s.img);
+ bg.style.backgroundImage=s.img?`url(img/${s.img}.jpg)`:"";bg.style.backgroundPosition=s.pos||(s.top?"center 85%":"");sv.classList.toggle("tt",!!s.top);bg.classList.toggle("nophoto",!s.img);
  if(s.v){vv.src=`img/v_${s.v}.mp4`;vv.style.display="block";vv.play().catch(()=>{})}else{vv.pause();vv.removeAttribute("src");vv.style.display="none"}
  document.getElementById("svk").textContent=`${i+1} ${U.de} ${ST.length} · ${s.r}`;document.getElementById("svh").textContent=s.h;document.getElementById("svt").textContent=s.t;
  const d=document.getElementById("svd");d.textContent=s.d||"";d.style.display=s.d?"inline-block":"none";
