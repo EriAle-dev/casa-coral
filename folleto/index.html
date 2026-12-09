@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Folleto de bienvenida · Casa Coral</title>
 <meta name="description" content="Folleto de bienvenida de Casa Coral, Zihuatanejo. Welcome brochure.">
@@ -49,11 +50,11 @@ nav svg{width:20px;height:20px}
 #zoom .scroll.big img{width:170%;max-width:none}
 </style>
 </head>
-<body>
+<body class="notranslate">
 <header>
   <div class="brand">Casa Coral<small id="sub">Folleto de bienvenida</small></div>
   <div class="tools">
-    <div class="lang"><button data-l="es">ES</button><button data-l="en">EN</button></div>
+    <div class="lang"><button data-l="es" translate="no" title="Español">ES</button><button data-l="en" translate="no" title="English">EN</button></div>
     <button class="icon" id="zbtn" title="Leer en grande"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></button>
     <a class="icon" id="pdf" title="PDF" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a>
   </div>
@@ -82,7 +83,7 @@ const TXT = {
 let lang = (location.hash.replace('#','') === 'en' || /lang=en/.test(location.search)) ? 'en' : 'es';
 let flip = null, cur = 0;
 const $ = id => document.getElementById(id);
-const src = (l, i) => `${l}/${String(i + 1).padStart(2, '0')}.jpg`;
+const src = (l, i) => `${l}/${String(i + 1).padStart(2, '0')}.jpg?v=2`;
 
 function size() {
   const st = $('stage'), W = st.clientWidth, H = st.clientHeight;
