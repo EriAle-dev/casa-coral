@@ -83,7 +83,7 @@ const TXT = {
 let lang = (location.hash.replace('#','') === 'en' || /lang=en/.test(location.search)) ? 'en' : 'es';
 let flip = null, cur = 0;
 const $ = id => document.getElementById(id);
-const src = (l, i) => `${l}/${String(i + 1).padStart(2, '0')}.jpg?v=2`;
+const src = (l, i) => `${l}/${String(i + 1).padStart(2, '0')}.jpg?v=3`;
 
 function size() {
   const st = $('stage'), W = st.clientWidth, H = st.clientHeight;
