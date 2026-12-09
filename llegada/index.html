@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guía de llegada · Casa Coral</title>
+<meta name="claude:search" content="Guía de llegada interactiva para huéspedes de una casa vacacional en Zihuatanejo, en español e inglés. Se abre como una app: un menú de íconos grandes lleva a llegada, wifi, reglas con pictogramas, amenidades, actividades, restaurantes, tiendas, emergencias y salida. Diseño minimalista blanco con degradado azul a turquesa y toques de amarillo y rosa, con títulos en letra script.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Allison&family=Hammersmith+One&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, cercano, minimalista; como el folleto impreso de Casa Coral
+   IDEA: la guía impresa convertida en app de bolsillo: menú de íconos y tarjetas
+   PICTURE: foto de la bahía arriba, cuadrícula de íconos lineales grandes
+   COLOUR and TYPE: blanco, degradado azul a turquesa, toques de amarillo y rosa Rausch, letras negras; Allison + Hammersmith One + Montserrat
+   LAYOUT: una columna de 560px máx., 3 íconos por fila, secciones con foto y tarjetas */
+:root{--bg:#fff;--ink:#1c1c1e;--mute:#5f6670;--sky:#f1f8f8;--sky2:#e6f5f4;--blue:#6cc3c8;--turq:#1fa9a5;--deep:#16817d;--amar:#dba73a;--rosa:#ff385c;--gold:#dba73a;--line:#e2eeee;--cafe:#2b211c;--grad:linear-gradient(135deg,#7fcbd0,#1fa9a5)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto}
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:10px}
+.top .logo{width:40px;height:40px;border-radius:50%;flex:none}
+.top .name{flex:1;font:13px Hammersmith One,sans-serif;letter-spacing:.16em;text-transform:uppercase;line-height:1.2}
+.top .name small{display:block;font:500 11px Montserrat,sans-serif;letter-spacing:.08em;text-transform:none;color:var(--mute)}
+.back{display:none;align-items:center;gap:4px;border:0;background:var(--sky);border-radius:99px;padding:10px 14px 10px 10px;font:600 13px Montserrat,sans-serif;color:var(--ink);cursor:pointer}
+body.sec .back{display:flex}body.sec .top .logo{display:none}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;flex:none}
+.lang button{border:0;background:none;font:600 13px Montserrat,sans-serif;letter-spacing:.08em;min-width:42px;padding:8px 0;border-radius:99px;cursor:pointer;color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.view{display:none}.view.on{display:block}
+/* inicio */
+.hero{position:relative;height:clamp(260px,70vw,380px);overflow:hidden;background:#cfe6f2}
+.hero img,.hero video{width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(255,255,255,1) 100%)}
+.badge{position:relative;z-index:2;margin:-86px auto 0;width:138px;height:138px;border-radius:50%;background:#fff;box-shadow:0 10px 28px rgba(43,33,28,.18);overflow:hidden}
+.badge img{width:110%;height:110%;margin:-5%;display:block}
+.intro{text-align:center;padding:10px 20px 6px}
+.script{font-family:Allison,cursive;font-weight:400;line-height:1;color:var(--ink)}
+.intro .script{font-size:64px}
+.dash{display:flex;justify-content:center;gap:4px;margin:10px auto 0}.dash i{display:block;height:3px;border-radius:3px;width:26px;background:var(--grad)}.dash i:nth-child(2){width:6px;background:var(--amar)}.dash i:nth-child(3){display:none}
+.kicker{font:14px Hammersmith One,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--deep)}
+.intro p{color:var(--mute);font-size:15px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;padding:22px 18px 8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.tile .ic{position:relative;width:100%;aspect-ratio:1;border-radius:22px;background:linear-gradient(150deg,#f2f9f9 0%,#e6f5f3 100%);border:1px solid #e1eef2;display:grid;place-items:center;transition:transform .2s,box-shadow .2s}
+.tile .ic::after{content:"";position:absolute;top:11px;right:11px;width:7px;height:7px;border-radius:50%;background:var(--turq)}
+.tile:nth-child(3n+2) .ic::after{background:var(--amar)}.tile:nth-child(3n) .ic::after{background:var(--rosa)}
+.tile svg{width:44%;height:44%;fill:none;stroke:var(--ink);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.tile span{font:12.5px Hammersmith One,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.2}
+.tile:hover .ic,.tile:focus-visible .ic{transform:translateY(-3px);box-shadow:0 12px 22px rgba(31,169,165,.22)}
+.tile:active .ic{transform:scale(.96)}
+.post{margin:26px 0 0}.post h2{font:13px Hammersmith One,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--deep);text-align:center}
+.strip{--w:min(64vw,340px);display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px calc(50% - var(--w)/2) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 var(--w);scroll-snap-align:center;scroll-snap-stop:always;margin:0;transform:scale(.8);opacity:.6;transition:transform .35s,opacity .35s}.strip figure.on{transform:scale(1);opacity:1}.strip figure figcaption{opacity:0;transition:opacity .3s}.strip figure.on figcaption{opacity:1}.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block;box-shadow:0 8px 20px rgba(22,129,125,.14)}
+.strip figcaption{font-size:13px;color:var(--mute);margin-top:6px;text-align:center}
+
+.card .cimg{width:calc(100% + 36px);margin:-18px -18px 14px;aspect-ratio:16/10;object-fit:cover;border-radius:18px 18px 0 0;display:block}.card .cimg[src*="mapa"]{aspect-ratio:auto}
+.book{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin:22px 18px 8px;padding:18px;border-radius:22px;background:var(--cafe);color:#fff;text-decoration:none}
+.book::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--turq))}
+.book svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--amar);stroke-width:1.5}
+.book b{display:block;font:15px Hammersmith One,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.book small{color:#d8cfc8;font-size:13px}
+/* secciones */
+.shead{position:relative;height:clamp(180px,48vw,250px);overflow:hidden}
+.shead img{width:100%;height:100%;object-fit:cover;display:block}
+.shead::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(180deg,rgba(255,255,255,0),#fff)}
+.stitle{text-align:center;padding:18px 20px 4px}
+.stitle .script{font-size:clamp(54px,15vw,70px)}
+.stitle .kicker{display:block;margin-top:2px;font-size:12px;color:var(--deep)}
+.body{padding:8px 18px 28px;display:grid;gap:14px}
+.card{background:var(--sky);border-radius:18px;padding:18px}
+.card.line{background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(22,129,125,.06)}
+.card h3{display:flex;align-items:center;gap:8px;font:15px Hammersmith One,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.card h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad);flex:none}
+.place h3::before{display:none}
+.card p+p{margin-top:8px}
+.card ul{padding-left:18px}.card li{margin:3px 0}
+.big{font:34px Hammersmith One,sans-serif;letter-spacing:.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>.card{flex:1 1 150px}
+.btn.rosa{background:var(--rosa)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font:600 14px Montserrat,sans-serif;margin-top:10px}
+.btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}.btn.rosa{background:var(--rosa);color:#fff;border:0}
+.sig{font-family:Allison,cursive;font-size:44px;line-height:1;margin-top:8px}
+.place{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.place img{width:96px;height:96px;border-radius:48px 48px 14px 14px;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--turq)}
+.place small{display:flex;gap:4px;align-items:flex-start;color:var(--mute);font-size:13px;margin-top:4px}
+.stars{color:var(--amar);letter-spacing:.08em}
+/* reglas */
+.picto{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:4px 4px 2px}
+.picto figure{display:flex;flex-direction:column;align-items:center;gap:6px}
+.picto svg{width:100%;max-width:74px;aspect-ratio:1;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.picto svg .x{stroke:var(--rosa)}
+.picto figcaption{font-size:11px;text-align:center;line-height:1.2;color:var(--mute)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rule{border-radius:18px;padding:16px 14px;text-align:center;background:#fff}
+#v-emergencias .big{background:none;-webkit-text-fill-color:var(--rosa);color:var(--rosa)}
+.rule{border:1px solid var(--line)}.rule:nth-child(4n+1),.rule:nth-child(4n+4){background:linear-gradient(150deg,#f2f9f9,#e8f6f4);border-color:transparent}
+.rule .n{font:32px Hammersmith One,sans-serif;line-height:1.05;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.rule h3{font:13px Hammersmith One,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:6px 0 4px}
+.rule p{font-size:14px;line-height:1.45}
+.extra{border:2px solid transparent;border-radius:20px;padding:18px;text-align:center;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--blue),var(--turq),var(--amar)) border-box}
+.extra h3{font:17px Hammersmith One,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.place small svg.mini{width:14px;height:14px;flex:none;margin-top:2px;fill:none;stroke:var(--turq);stroke-width:2}
+.pet{display:flex;gap:14px;align-items:center;background:#fff8e6;border-radius:18px;padding:14px 16px}
+.pet svg{width:46px;height:46px;flex:none;fill:none;padding:9px;border-radius:50%;background:var(--amar);stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.up{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.up.show{opacity:1;pointer-events:auto}
+.up svg{width:20px;height:20px;fill:none;stroke:var(--rosa);stroke-width:2}
+.foot{text-align:center;color:var(--mute);font-size:13px;padding:10px 18px 90px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--turq);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile .ic{transition:none}}
+@media(max-width:360px){.grid{gap:14px 10px}.tile span{font-size:11px}}
+</style>
+</head>
+<body class="notranslate">
+<header class="top">
+  <img class="logo" src="img/logo.png" alt="Casa Coral">
+  <button class="back" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg><span data-t="menu">Menú</span></button>
+  <div class="name">Casa Coral<small data-t="guide">Guía de llegada</small></div>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button data-l="es" translate="no" aria-pressed="true">ES</button><button data-l="en" translate="no" aria-pressed="false">EN</button>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<button class="up" id="up" aria-label="Arriba"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+
+<script>
+{
+const SITE = "https://eriale-dev.github.io/casa-coral/";
+const I = { // íconos lineales 24x24
+ home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+ key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+ paw:'<circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="5.5" r="1.8"/><circle cx="16" cy="6.5" r="1.8"/><circle cx="19" cy="11" r="1.8"/><path d="M12.5 11c-2.5 0-5 3.5-5 6 0 2 1.5 3 3 2.6 1-.3 1.6-.6 2.4-.6s1.4.3 2.4.6c1.5.4 3-.6 3-2.4 0-2.6-3.3-6.2-5.8-6.2z"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ wifi:'<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r=".8" fill="currentColor"/>',
+ rules:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/><path d="M7 13h7M15 13h2M15 10c0-1.5 1-1.5 1-3"/>',
+ bus:'<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 21l1.5-3M16 21l-1.5-3"/><circle cx="8.5" cy="14.5" r=".8"/><circle cx="15.5" cy="14.5" r=".8"/>',
+ sofa:'<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/>',
+ camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ info:'<path d="M12 3a9 9 0 1 1-6.7 15L3 21l1-3.6A9 9 0 0 1 12 3z"/><path d="M12 11v5M12 8v.01"/>',
+ cocktail:'<path d="M4 5h16l-8 8z"/><path d="M12 13v7M8 20h8"/><circle cx="17.5" cy="4.5" r="2.5"/>',
+ fork:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7h3"/>',
+ cart:'<path d="M3 4h2l2.4 10.5a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+ aid:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M12 10.5v6M9 13.5h6"/>',
+ bag:'<rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V4h6v3M9 11v5M15 11v5M8 20v1M16 20v1"/>',
+ phone:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/><path d="M15 3a6 6 0 0 1 6 6M15 6.5a2.5 2.5 0 0 1 2.5 2.5"/>',
+ book:'<path d="M3 5c3-1.5 6-1.5 9 1 3-2.5 6-2.5 9-1v14c-3-1.5-6-1.5-9 1-3-2.5-6-2.5-9-1z"/><path d="M12 6v14"/>'
+};
+const svg=(k,c='')=>`<svg viewBox="0 0 24 24" class="${c}" aria-hidden="true">${I[k]}</svg>`;
+// pictogramas tachados de reglas
+const NO=(inner)=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/>${inner}<path class="x" d="M12 12l40 40" stroke-width="2.8"/></svg>`;
+const PICTO=[
+ [NO('<path d="M14 36h26v5H14zM42 36h3v5h-3zM48 36h3v5h-3z"/><path d="M44 31c0-3 3-3 3-6s-2-3-2-5M50 31c0-3 3-3 3-6"/>'),{es:"Fumar adentro",en:"Smoking inside"}],
+ [NO('<path d="M22 44V24l18-5v20"/><circle cx="18" cy="44" r="4"/><circle cx="36" cy="39" r="4"/>'),{es:"Fiestas",en:"Parties"}],
+ [NO('<path d="M16 27h7l9-8v26l-9-8h-7z"/><path d="M38 25a10 10 0 0 1 0 14M43 21a16 16 0 0 1 0 22"/>'),{es:"Ruido 10 p.m.–8 a.m.",en:"Noise 10 p.m.–8 a.m."}],
+ [NO('<rect x="19" y="26" width="26" height="12" rx="6" transform="rotate(-35 32 32)"/><path d="M28 23l8 18"/>'),{es:"Drogas",en:"Drugs"}],
+ [NO('<circle cx="36" cy="17" r="3"/><path d="M33 21l-8 10 9 3 2 9"/><path d="M14 47c4-3 8 3 12 0s8 3 12 0 8 3 12 0"/>'),{es:"Clavados",en:"Diving"}]
+];
+// contenido ES / EN
+const UI={es:{menu:"Menú",guide:"Guía de llegada",hello:"Zihuatanejo te espera",intro:"Toca un ícono para conocer todo lo que necesitas antes de llegar y durante tu estancia.",post:"Postales de Zihua",book:"Folleto para hojear",bookS:"La versión ilustrada, página por página",more:"Ver más en la guía digital",up:"Arriba",foot:"Casa Coral · Zihuatanejo, Guerrero"},
+          en:{menu:"Menu",guide:"Arrival guide",hello:"Zihuatanejo awaits",intro:"Tap an icon to find everything you need before you arrive and during your stay.",post:"Zihua postcards",book:"Flip-through brochure",bookS:"The illustrated version, page by page",more:"See more in the digital guide",up:"Top",foot:"Casa Coral · Zihuatanejo, Guerrero"}};
+const S=[
+{id:"bienvenidos",ic:"home",img:"erika",t:{es:"Bienvenidos",en:"Welcome"},k:{es:"Conoce a tu anfitriona",en:"Meet your host"},
+ b:{es:[
+  ["","Donde la tranquilidad de Zihuatanejo se encuentra con la comodidad de sentirse en casa. Cada espacio de Casa Coral, inspirado en el mar, fue preparado para que disfrutes días de descanso, atardeceres cálidos y momentos especiales cerca de la playa. Relájate, desconéctate y vive Zihua como un local. <b>¡Vive Zanka!</b>"],
+  ["¡Hola!","“Soy Erika, tu anfitriona. Esta es una casa familiar que preparamos con mucho cariño para que te sientas como en tu propio hogar. Llevamos más de 5 años recibiendo huéspedes y nos encanta cuidar los detalles. Estoy aquí para ayudarte en lo que necesites: si algo no está como esperabas, avísame en cuanto suceda y lo resolvemos juntos. ¡Espero que disfrutes tu estancia y te lleves recuerdos inolvidables!”<div class='sig'>Erika</div>"],
+  ["Siéntete como en casa","Esta casa es nuestro hogar y hoy te la prestamos con todo nuestro cariño. Disfrútala y cuídala como si fuera tuya, para que muchas familias más vivan aquí momentos tan especiales como los tuyos."]],
+ en:[
+  ["","Where the calm of Zihuatanejo meets the comfort of feeling right at home. Every space in Casa Coral, inspired by the sea, was prepared for you to enjoy restful days, warm sunsets and special moments near the beach. Relax, unplug and live Zihua like a local. <b>¡Vive Zanka!</b>"],
+  ["Hello!","“I’m Erika, your host. This is a family home we prepared with lots of love so you can feel just like in your own home. We have been welcoming guests for over 5 years and we love taking care of the details. I’m here to help with anything you need: if something is not as you expected, let me know right away and we’ll solve it together. I hope you enjoy your stay and take home unforgettable memories!”<div class='sig'>Erika</div>"],
+  ["Make yourself at home","This house is our home, and today we lend it to you with all our love. Enjoy it and care for it as if it were yours, so that many more families can live moments here as special as yours."]]}},
+{id:"checkin",ic:"key",img:"porton",t:{es:"Check in",en:"Check in"},k:{es:"Tu llegada",en:"Your arrival"},
+ b:{es:[
+  ["Hora de entrada","<span class='big'>3:00 PM</span><p>Un coanfitrión te recibirá y te entregará las llaves. ¿Quieres llegar antes? Avísanos con tiempo: si la agenda lo permite, desde las 2:00 p.m. puedes llegar sin costo a dejar tu equipaje, y la entrega oficial de la casa es a las 3:00 p.m. Llegar antes de las 2:00 p.m. tiene un costo del 50% de una noche y depende de disponibilidad.</p>"],
+  ["Identificación","Por disposición oficial pediremos una identificación de cada huésped; solo pueden hospedarse las personas de la reserva."],
+  ["Estacionamiento","Usa el lugar señalizado de Casa Coral dentro del condominio. Al llegar te entregamos un control para abrir el portón eléctrico. El portón es solo para autos: espera a que abra por completo y ciérralo por completo cada vez; su mecanismo es delicado. Cuida el control: si se pierde, se daña o deja de funcionar por mal uso, su reposición se gestionará por medio de Airbnb, con cargo al huésped."],
+  ["Aire acondicionado","3 equipos: sala/comedor y uno por recámara. Enfría de forma progresiva con puertas y ventanas cerradas; si sales varias horas, apágalo."],
+  ["Agua para beber","El agua de la llave no es para beber. Usa el garrafón de agua purificada, también para la cafetera y el despachador del refrigerador."]],
+ en:[
+  ["Check-in time","<span class='big'>3:00 PM</span><p>A co-host will welcome you and hand you the keys. Want to arrive earlier? Let us know ahead of time: if the schedule allows, from 2:00 p.m. you can arrive at no cost to drop off your luggage, and the official handover of the house is at 3:00 p.m. Arriving before 2:00 p.m. costs 50% of one night and depends on availability.</p>"],
+  ["ID","By official regulation we will ask for an ID from each guest; only the people on the reservation may stay."],
+  ["Parking","Use the marked Casa Coral spot inside the community. On arrival we give you a remote to open the electric gate. The gate is for cars only: wait for it to open fully and close it completely every time; its mechanism is delicate. Please look after the remote: if it is lost, damaged or stops working due to misuse, its replacement will be handled through Airbnb and charged to the guest."],
+  ["Air conditioning","3 units: living/dining room and one per bedroom. It cools gradually with doors and windows closed; if you go out for hours, turn it off."],
+  ["Drinking water","Tap water is not for drinking. Use the purified water jug, also for the coffee maker and the refrigerator dispenser."]]}},
+{id:"ubicacion",ic:"pin",img:"casa",t:{es:"Ubicación",en:"Location"},k:{es:"Acerca de la casa",en:"About the house"},
+ b:{es:[
+  ["","Casa Coral es una casa con 7 años de antigüedad, en constante mejora y totalmente equipada para parejas, familias y amigos. Está en un condominio cerrado de pocas casas: tranquilo, seguro, sin cuestas y de fácil acceso."],
+  ["Cerca de todo","El muelle y el centro están a unos 13 minutos caminando. Estás cerca de la playa, la ciclovía Zihuatanejo–Ixtapa y el Paseo del Pescador, con transporte público y taxis cerca.<br><a class='btn' href='"+SITE+"transporte/'>Ver mapa y rutas</a>","mapa"],
+  ["Vecinos","Es un condominio residencial y familiar: respeta el descanso y las actividades de los vecinos, sobre todo en el horario de silencio, de 10:00 p.m. a 8:00 a.m. Por las mañanas podrías despertar con el canto de las aves, los jardineros que empiezan temprano o los vecinos que salen a sus actividades."],
+  ["Fauna silvestre","Por el clima tropical hay lagartijas, aves e insectos. Guarda la comida en el refrigerador o en recipientes cerrados."]],
+ en:[
+  ["","Casa Coral is a 7-year-old home, always being improved and is fully equipped for couples, families and friends. It sits in a small gated community of a few homes: quiet, safe, flat and easy to get around."],
+  ["Close to everything","The pier and downtown are about a 13-minute walk. You are close to the beach, the Zihuatanejo–Ixtapa bike path and the Paseo del Pescador, with public transport and taxis nearby.<br><a class='btn' href='"+SITE+"transporte/'>See map and routes</a>","mapa"],
+  ["Neighbors","It’s a residential, family community: please respect the neighbors’ rest and routines, especially during quiet hours, from 10:00 p.m. to 8:00 a.m. In the mornings you might wake up to birdsong, gardeners starting early or neighbors heading out to their day."],
+  ["Local wildlife","Due to the tropical climate there are lizards, birds and insects. Keep food in the refrigerator or in closed containers."]]}},
+{id:"wifi",ic:"wifi",img:"tv",t:{es:"Wifi",en:"Wifi"},k:{es:"Conéctate",en:"Get connected"},
+ b:{es:[["Red","Te la damos al llegar"],["Contraseña","Te la damos al llegar"],["Home office","La casa cuenta con varios rincones para hacer home office: el balcón, la recámara principal, el amplio comedor o la mesa en el jardín. Disfruta de la casa desde donde quieras, con internet de alta velocidad. Si necesitas más estabilidad, pregúntanos por la conexión con cable Ethernet."]],
+    en:[["Network","Given on arrival"],["Password","Given on arrival"],["Home office","The house has several spots for working from home: the balcony, the main bedroom, the spacious dining room or the table in the garden. Enjoy the house from wherever you like, with high-speed internet. If you need extra stability, ask us about a wired Ethernet connection."]]}},
+{id:"reglas",ic:"rules",img:null,t:{es:"Reglas",en:"House rules"},k:{es:"Gracias por respetarlas",en:"Thank you for respecting them"},special:"rules"},
+{id:"transporte",ic:"bus",img:"bici",t:{es:"Transporte",en:"Getting around"},k:{es:"Moverse",en:"On foot, by bike or bus"},
+ b:{es:[["A pie","La zona es plana y sin cuestas. El muelle y el centro están a unos 13 minutos caminando."],
+  ["En bicicleta","Usa nuestras bicis para recorrer la ciclovía, llegar al mercado o traer el mandado."],
+  ["En auto o transporte","Taxis y combis pasan cerca de la casa. Consulta rutas, paradas y teléfonos de taxi en el mapa.<br><a class='btn' href='"+SITE+"transporte/'>Cómo moverte en Zihua</a>"]],
+ en:[["On foot","The area is flat, with no hills. The pier and downtown are about a 13-minute walk."],
+  ["By bike","Use our bikes to ride the bike path, go to the market or bring home your groceries."],
+  ["By car or bus","Taxis and combis pass near the house. Check routes, stops and taxi numbers on the map.<br><a class='btn' href='"+SITE+"transporte/'>Getting around Zihua</a>"]]}},
+{id:"amenidades",ic:"sofa",img:"jardin",t:{es:"Amenidades",en:"Amenities"},k:{es:"Todas las comodidades de casa",en:"All the comforts of home"},
+ b:{es:[
+  ["Alberca privada","Solo para ti y tus acompañantes, en un jardín privado con muebles de jardín, asador y regadera exterior. Es una alberca de estructura sobre piso de 4 × 2 m y 1 m de profundidad, con capacidad máxima de 6 personas. Abierta de 8:00 a.m. a 10:00 p.m. Enjuágate antes de entrar; niños siempre con salvavidas y un adulto; bebés con pañal para alberca. No se permite entrar en estado de ebriedad. Sin clavados, ni arena de mar, vidrio, comida, bebidas u objetos punzocortantes en el agua. Las mascotas no entran a la alberca principal: si tu peludo quiere nadar, solicita su alberca chica, con costo extra."],["Paneles solares","La casa genera su propia energía con paneles solares: disfruta tu estancia con energía limpia. Aun así, te pedimos apagar luces y aparatos que no uses, como el aire acondicionado: cuidar la energía es cuidar el planeta."],
+  ["Asador y comedor exterior","Prepara una parrillada al aire libre o desayuna temprano en el comedor del jardín. Al terminar, deja el área limpia y sin restos de comida."],
+  ["Bicicletas","Para recorrer la ciclovía Zihuatanejo–Ixtapa, ir al mercado o pasear por el pueblo."],
+  ["Cocina","<ul><li>Refrigerador con despachador de agua</li><li>Parrilla de gas y horno de microondas</li><li>Cafetera y licuadora</li><li>Campana extractora</li><li>Vajilla, cubiertos, ollas, sartenes y cristalería</li><li>Insumos básicos, jabón para trastes, esponja y garrafón de agua purificada</li></ul><p>Al cocinar, enciende la campana, apaga el A/C de la planta baja y abre dos puertas o ventanas.</p>"],
+  ["Electrónica","<ul><li>Sala: Smart TV con streaming y Megacable</li><li>Recámara principal: TV solo con streaming</li><li>Bocina Bluetooth Aiwa, a volumen moderado</li><li>Secadora de pelo</li><li>Contactos USB detrás del sofá</li><li>Agua caliente</li></ul>"],
+  ["Pet friendly","Tus mascotas también son bienvenidas. Te prestamos camita, platitos para comida y agua, y una toalla. Máximo 2 mascotas, siempre con correa en el condominio. No se permite subirlas a los muebles, y sus necesidades van solo en los patios de la casa (lavado y jardín); recógelas al momento. La alberca principal es solo para personas: para ellos tenemos una alberca chica, con costo extra; solicítala con anticipación."]],
+ en:[
+  ["Private pool","Just for you and your group, in a private garden with garden furniture, a grill and an outdoor shower. It is an above-ground pool, 4 × 2 m and 1 m deep, for up to 6 people. Open from 8:00 a.m. to 10:00 p.m. Rinse off before getting in; children always with a life vest and an adult; babies in swim diapers. No swimming under the influence of alcohol. No diving, and no beach sand, glass, food, drinks or sharp objects in the water. Pets don’t go in the main pool: if your furry friend wants a swim, request their small pool, at an extra cost."],["Solar panels","The house generates its own power with solar panels: enjoy your stay with clean energy. Even so, please switch off lights and appliances you aren’t using, like the air conditioning: saving energy is caring for the planet."],
+  ["Grill and outdoor dining","Host an outdoor barbecue or enjoy an early breakfast at the garden table. When you’re done, leave the area clean and free of food scraps."],
+  ["Bicycles","To ride the Zihuatanejo–Ixtapa bike path, go to the market or wander around town."],
+  ["Kitchen","<ul><li>Refrigerator with water dispenser</li><li>Gas cooktop and microwave oven</li><li>Coffee maker and blender</li><li>Range hood</li><li>Dishes, cutlery, pots, pans and glassware</li><li>Basic supplies, dish soap, sponge and a jug of purified water</li></ul><p>When cooking, turn on the range hood, switch off the downstairs A/C and open two doors or windows.</p>"],
+  ["Electronics","<ul><li>Living room: Smart TV with streaming and cable</li><li>Main bedroom: streaming TV only</li><li>Aiwa Bluetooth speaker, at a moderate volume</li><li>Hair dryer</li><li>USB outlets behind the sofa</li><li>Hot water</li></ul>"],
+  ["Pet friendly","Your pets are welcome too. We lend you a little bed, bowls for food and water, and a towel. Up to 2 pets, always on a leash in the community. They are not allowed on the furniture, and bathroom breaks go only in the house patios (laundry and garden); please pick up right away. The main pool is for people only: we have a small pool for them, at an extra cost; request it in advance."]]}},
+{id:"actividades",ic:"camera",img:"laropa",t:{es:"Actividades",en:"Activities"},k:{es:"¡Hay mucho que explorar!",en:"There’s so much to explore!"},
+ b:{es:[
+  ["Snorkel en Las Gatas","Toma una lancha en el muelle y nada entre peces de colores en agua cristalina."],
+  ["Paseo en lancha","Recorre la bahía en lancha, conoce las impresionantes rocas de los Morros de Potosí y, en temporada, disfruta del espectáculo de ballenas y delfines.","morros"],
+  ["Ciclovía","Pedalea con nuestras bicis entre Zihuatanejo e Ixtapa, a tu ritmo."],
+  ["Tortugas","En temporada, participa en una liberación de tortuguitas al atardecer.","liberacion"],["Andador de La Ropa","De noche, camina el andador de Playa La Ropa, con sus murales del mar, y cena con los pies en la arena.","delfines"],
+  ["Lugares que ver","<ul><li><b>Playa La Ropa:</b> arena suave y agua tranquila, ideal para familias.</li><li><b>Paseo del Pescador:</b> malecón para caminar, comer y ver la vida del pueblo.</li><li><b>Centro y mercado:</b> artesanías, mercado municipal y zona peatonal.</li><li><b>Playa Las Gatas:</b> se llega en lancha; ideal para snorkel.</li><li><b>El muelle:</b> salida de lanchas y paseos por la bahía.</li><li><b>Playa Principal:</b> atardeceres frente al Paseo del Pescador.</li></ul><a class='btn' href='"+SITE+"agenda/'>Eventos del mes</a>"]],
+ en:[
+  ["Snorkeling at Las Gatas","Take a boat from the pier and swim among colorful fish in crystal-clear water."],
+  ["Boat trip","Tour the bay by boat, see the striking rock formations of Los Morros de Potosí and, in season, enjoy the show of whales and dolphins.","morros"],
+  ["Bike path","Ride our bikes between Zihuatanejo and Ixtapa, at your own pace."],
+  ["Sea turtles","In season, join a baby turtle release at sunset.","liberacion"],["La Ropa beach walk","At night, stroll La Ropa’s beach walk, with its sea murals, and have dinner with your feet in the sand.","delfines"],
+  ["Sightseeing","<ul><li><b>La Ropa Beach:</b> soft sand and calm water, ideal for families.</li><li><b>Paseo del Pescador:</b> seaside walk to stroll, eat and watch town life go by.</li><li><b>Downtown and market:</b> crafts, the town market and pedestrian streets.</li><li><b>Las Gatas Beach:</b> reached by boat; ideal for snorkeling.</li><li><b>The pier:</b> departure point for boats and bay tours.</li><li><b>Main beach:</b> sunsets in front of the Paseo del Pescador.</li></ul><a class='btn' href='"+SITE+"agenda/'>This month’s events</a>"]]}},
+{id:"servicios",ic:"info",img:"cocina",t:{es:"Servicios",en:"Services"},k:{es:"Cosas que debes saber",en:"Good to know"},
+ b:{es:[
+  ["Lavadora","Lavadora gratuita. En estancias de 3 a 6 días puedes lavar hasta 2 cargas por estancia. En estancias de 7 días o más, lava las cargas que necesites el día que llega el agua de la red municipal; te avisamos cuándo. Detergente, suavizante y demás productos de lavado y limpieza corren por tu cuenta."],
+  ["Basura","Estancias de hasta 3 días: deja tus bolsas bien cerradas en el patio de lavado. Estancias de más de 3 días: saca la basura diario o al menos cada tercer día al bote designado del condominio; te lo mostramos al llegar."],
+  ["Reciclaje","Por ahora no separamos residuos. Cada bote tiene su bolsa y hay bolsas extra debajo del fregadero."],
+  ["Insectos","Por el clima tropical, guarda la comida en el refrigerador o cerrada en la alacena, no dejes trastes sucios y mantén la basura amarrada."],
+  ["Servicios de la casa","Cuidamos cada detalle para que todo en la casa funcione de maravilla. Aun así, la vida sucede: si se presentara alguna situación extraordinaria y necesitaras agua, gas o algún mantenimiento, avísanos con tiempo y con gusto lo atendemos. Nuestros proveedores trabajan hasta las 5:00 p.m."]],
+ en:[
+  ["Washing machine","Free washing machine. On stays of 3 to 6 days you can wash up to 2 loads per stay. On stays of 7 days or more, wash as many loads as you need on the day the city water arrives; we’ll let you know when. Detergent, softener and other laundry and cleaning products are on you."],
+  ["Garbage","Stays of up to 3 days: leave your tightly closed bags in the laundry patio. Stays of more than 3 days: take the garbage out daily, or at least every third day, to the community’s designated bin; we’ll show you where on arrival."],
+  ["Recycling","We don’t sort waste for now. Each bin has its own bag and there are extra bags under the sink."],
+  ["Insects","Due to the tropical climate, keep food in the refrigerator or sealed in the pantry, don’t leave dirty dishes and keep the garbage tied."],
+  ["House services","We take care of every detail so everything in the house works beautifully. Still, life happens: if something out of the ordinary comes up and you need water, gas or any maintenance, let us know ahead of time and we’ll gladly take care of it. Our suppliers work until 5:00 p.m."]]}},
+{id:"bares",ic:"cocktail",img:"zanka",t:{es:"Bares y cafés",en:"Bars & cafés"},k:{es:"Para un café o una noche",en:"For a coffee or a night out"},special:"places",
+ p:[["carmelitas","Carmelitas Café",{es:"Desayunos con gran sazón, con opciones veganas y sin gluten.",en:"Flavorful breakfasts, with vegan and gluten-free options."},{es:"Av. H. Colegio Militar esq. Calle del Cartero, Centro",en:"Av. H. Colegio Militar at Calle del Cartero, Downtown"}],
+    ["zanka","Mercadito Zanka",{es:"Food trucks, la novedad de Zihua: más de 20 puestos al aire libre con música. Pet friendly.",en:"Food trucks, the new hot spot in Zihua: over 20 open-air stalls with music. Pet friendly."},{es:"Juan Álvarez 12, Centro · Mié a dom, 6 a 11:30 p.m.",en:"Juan Álvarez 12, Downtown · Wed to Sun, 6 to 11:30 p.m."}]]},
+{id:"restaurantes",ic:"fork",img:"bahianoche",t:{es:"Restaurantes",en:"Restaurants"},k:{es:"Favoritos cerca de casa",en:"Favorites near the house"},special:"places",
+ p:[["mibarrio","Taquería Mi Barrio",{es:"La mejor taquería de Zihua y sus papas rellenas. De 2 p.m. a medianoche.",en:"The best taco spot in Zihua, famous for its stuffed potatoes. 2 p.m. to midnight."},{es:"Nicolás Bravo 27, Centro",en:"Nicolás Bravo 27, Downtown"}],
+    ["pks","Pescadería PKS",{es:"Pescado y marisco fresco a domicilio. Pide por WhatsApp: 755 141 0495.",en:"Fresh fish and seafood delivered. Order on WhatsApp: 755 141 0495."},{es:"Av. Morelos, Las Salinas",en:"Av. Morelos, Las Salinas"}],
+    ["zanka_mz","Mercadito Zanka",{es:"Food trucks, música y ambiente de miércoles a domingo por la noche. ¡Vive Zanka!",en:"Food trucks, music and a great vibe Wednesday to Sunday nights. ¡Vive Zanka!"},{es:"Juan Álvarez 12, Centro",en:"Juan Álvarez 12, Downtown"}]]},
+{id:"tiendas",ic:"cart",img:"mercado",t:{es:"Tiendas",en:"Shops"},k:{es:"Lugares cercanos",en:"Close by"},
+ b:{es:[["Supermercados","Bodega Aurrerá, Mega Soriana, Chedraui y Sam’s Club (con membresía), a pocos minutos en auto."],["Liverpool Express","Tienda pequeña en el centro (Av. Morelos 144): pide en línea o en la tienda y recoge ahí tus compras."],["Mercado municipal","Frutas, verduras, mariscos y comida casera, en el centro. También hay mercado de artesanías."],["OXXO y Neto","En la esquina, a pocas cuadras de la casa: bebidas, hielo, botanas y despensa."]],
+    en:[["Supermarkets","Bodega Aurrerá, Mega Soriana, Chedraui and Sam’s Club (membership required), a few minutes by car."],["Liverpool Express","A small store downtown (Av. Morelos 144): order online or in store and pick up your purchases there."],["Town market","Fruit, vegetables, seafood and home cooking, downtown. There is also a crafts market."],["OXXO and Neto","On the corner, a few blocks away: drinks, ice, snacks and groceries."]]}},
+{id:"emergencias",ic:"aid",img:null,t:{es:"Emergencias",en:"Emergencies"},k:{es:"Disfruta de una estancia segura",en:"Enjoy a safe stay"},
+ b:{es:[["Emergencias","<span class='big'>911</span>"],["Cruz Roja Zihuatanejo","<span class='big'>755 554 2009</span>"],["Hospital más cercano","<b>Hospital General de Zihuatanejo</b><br>Paseo de Zihuatanejo s/n, esq. Mar Egeo<br>Tel. 755 554 3650"],["Extintor","Contamos con un extintor en la casa. Al llegar te mostramos dónde está."],["Tu anfitriona","Erika · Mensajes por Airbnb"]],
+    en:[["Emergencies","<span class='big'>911</span>"],["Red Cross Zihuatanejo","<span class='big'>755 554 2009</span>"],["Nearest hospital","<b>Zihuatanejo General Hospital</b><br>Paseo de Zihuatanejo s/n, at Mar Egeo<br>Phone 755 554 3650"],["Fire extinguisher","There is a fire extinguisher in the house. We’ll show you where it is on arrival."],["Your host","Erika · Messages via Airbnb"]]}},
+{id:"contacto",ic:"phone",img:"perro",t:{es:"Contacto",en:"Contact"},k:{es:"Aquí estamos para ti",en:"We’re here for you"},
+ b:{es:[
+  ["Mensajes por Airbnb","Te atiendo de 9:00 a.m. a 9:00 p.m. Para urgencias, escríbeme por Airbnb. Si algo falla o se rompe, dínoslo en cuanto pase: si no lo sabemos, no podemos resolverlo."],
+  ["Correo","casacoral.zihua@gmail.com"],
+  ["Facebook","@CasaCoralZihua"],
+  ["Los consentidos de la casa","Así llamamos a quienes vuelven. Regístrate una vez y recibe regalos y descuentos para tu próxima visita.<br><a class='btn rosa' href='https://forms.gle/Bwadu4sKejag4jH99'>Quiero unirme</a>"]],
+ en:[
+  ["Messages via Airbnb","I’m available from 9:00 a.m. to 9:00 p.m. For urgent matters, message me on Airbnb. If something fails or breaks, let us know as soon as it happens: if we don’t know, we can’t fix it."],
+  ["Email","casacoral.zihua@gmail.com"],
+  ["Facebook","@CasaCoralZihua"],
+  ["Los consentidos de la casa","That’s what we call our returning guests. Sign up once and get gifts and discounts for your next visit.<br><a class='btn rosa' href='https://forms.gle/Bwadu4sKejag4jH99'>Join the club</a>"]]}},
+{id:"checkout",ic:"bag",img:"atardecer2",t:{es:"Check out",en:"Check out"},k:{es:"Antes de que te vayas",en:"Before you go"},
+ b:{es:[
+  ["Hora de salida","<span class='big'>11:00 AM</span><p>Avísanos la noche anterior a qué hora saldrás; un anfitrión te despedirá. Tolerancia de 1 hora sin costo si no hay huésped llegando ese día (20 minutos si lo hay). Más tiempo tiene costo del 50% de una noche y depende de disponibilidad.</p>"],
+  ["Antes de irte","<ul><li>Enjuaga los trastes y quita los restos de comida.</li><li>No dejes alimentos abiertos ni perecederos en el refrigerador ni en los armarios de la cocina.</li><li>Apaga luces, aires acondicionados y aparatos electrónicos.</li><li>Junta toda la basura en bolsas bien cerradas y déjalas en el patio de lavado.</li><li>Revisa que no se te quede nada. Si algo se rompió o se perdió, cuéntanos.</li></ul>"],
+  ["Tu reseña","No te vayas sin dejarnos una reseña en Airbnb. Tu opinión nos ayuda a mejorar y permite que los próximos huéspedes vean, a través de tus ojos, cómo se vive la experiencia en Casa Coral y qué pueden esperar."],
+  ["","¡Gracias por elegirnos! Será un gusto recibirte; esperamos que disfrutes mucho tu estancia.<div class='sig'>Erika</div>"]],
+ en:[
+  ["Check-out time","<span class='big'>11:00 AM</span><p>Let us know the night before what time you’ll leave; a host will see you off. 1 extra hour at no cost if no guest arrives that day (20 minutes if one does). Extra time costs 50% of one night and depends on availability.</p>"],
+  ["Before you leave","<ul><li>Rinse the dishes and remove food scraps.</li><li>Don’t leave opened or perishable food in the refrigerator or kitchen cupboards.</li><li>Turn off lights, air conditioners and electronic devices.</li><li>Gather all the garbage in tightly closed bags and leave them in the laundry patio.</li><li>Check that nothing is left behind. If something broke or went missing, just tell us.</li></ul>"],
+  ["Your review","Please don’t leave without writing us a review on Airbnb. Your feedback helps us improve and lets future guests see, through your eyes, what the Casa Coral experience is like and what to expect."],
+  ["","Thank you for choosing us! It will be a pleasure to welcome you; we hope you thoroughly enjoy your stay.<div class='sig'>Erika</div>"]]}}
+];
+const RULES={es:[["Huéspedes","Máximo 6 personas registradas en la reservación; cada adulto muestra su identificación al llegar. No se aceptan personas ajenas a la reserva, ni para dormir ni de visita."],["Sin fiestas ni reuniones","Horario de silencio de 10:00 p.m. a 8:00 a.m."],["Zona para fumar","Solo en el jardín, junto al asador y la mesa exterior. Nunca dentro de la casa, en el balcón ni en el área de lavado."],["Cero drogas","No se permite consumir, guardar ni vender drogas o estupefacientes, ni realizar actividades ilícitas, así como portar armas de fuego o armas blancas. En tal caso, daremos aviso a las autoridades y pediremos vía Airbnb la salida inmediata."],["Alberca","De 8:00 a.m. a 10:00 p.m., máximo 6 personas. Sin clavados ni en estado de ebriedad, niños siempre con un adulto y mascotas no en la alberca principal."],["Mascotas","Máximo 2, siempre con correa en el condominio. No se permite subirlas a sillones ni camas. Sus necesidades, solo en los patios de la casa (lavado y jardín); recógelas al momento."],["Basura","Estancias de 3 días o menos: bolsas cerradas en el patio de lavado. Más de 3 días: diario o cada tercer día al bote designado del condominio; sobre todo en estancias de 7 a 28 días o más."],["Clima tropical","Lava tus trastes después de usarlos: con el calor, la comida atrae insectos muy rápido."],["Control del portón","Te entregamos un control para el portón eléctrico, que es solo para autos: deja que abra por completo y después ciérralo. Si se pierde, se daña o deja de funcionar por mal uso, su reposición se gestionará por medio de Airbnb, con cargo al huésped."],["Llegada y salida","Entrada a las 3:00 p.m. y salida a las 11:00 a.m. Llegar antes de las 2:00 p.m. o quedarte después de la tolerancia de salida tiene costo del 50% de una noche, según disponibilidad."]],
+             en:[["Guests","Up to 6 people registered on the reservation; each adult shows an ID on arrival. No one outside the reservation is allowed, whether to stay overnight or to visit."],["No parties or gatherings","Quiet hours from 10:00 p.m. to 8:00 a.m."],["Smoking area","Only in the garden, by the grill and the outdoor table. Never inside the house, on the balcony or in the laundry area."],["Zero drugs","Using, keeping or selling drugs or narcotics, any illegal activity, and carrying firearms or knives are not allowed. In that case, we will notify the authorities and request immediate departure through Airbnb."],["Pool","From 8:00 a.m. to 10:00 p.m., up to 6 people. No diving and no swimming under the influence of alcohol; children always with an adult, and no pets in the main pool."],["Pets","Up to 2, always on a leash in the community. They are not allowed on sofas or beds. Bathroom breaks only in the house patios (laundry and garden); pick up right away."],["Garbage","Stays of 3 days or less: closed bags in the laundry patio. More than 3 days: daily or every third day to the community’s designated bin, especially on stays of 7 to 28 days or more."],["Tropical climate","Wash your dishes after using them: in the heat, food attracts insects very quickly."],["Gate remote","We give you a remote for the electric gate, which is for vehicles only: let it open fully, then close it. If it is lost, damaged or stops working due to misuse, its replacement will be handled through Airbnb and charged to the guest."],["Arrival and departure","Check-in at 3:00 p.m. and check-out at 11:00 a.m. Arriving before 2:00 p.m. or staying past the check-out grace period costs 50% of one night, subject to availability."]]};
+const EXTRA={es:["Huéspedes adicionales","Casa Coral recibe hasta <b>6 huéspedes</b> y <b>2 mascotas</b>. Solo pueden hospedarse las personas registradas en la reserva. ¿Se suma alguien? Avísanos antes y agrégalo a tu reserva en Airbnb; cualquier ajuste se hace por Airbnb."],
+             en:["Additional guests","Casa Coral welcomes up to <b>6 guests</b> and <b>2 pets</b>. Only the people registered on the reservation may stay. Someone joining you? Let us know first and add them to your Airbnb reservation; any adjustment is made through Airbnb."]};
+const PET={es:"<b>Mascotas bienvenidas.</b> Somos pet friendly: hasta 2 mascotas, siempre con correa en el condominio; no se permite subirlas a los muebles.",en:"<b>Pets welcome.</b> We are pet friendly: up to 2 pets, always on a leash in the community; they are not allowed on the furniture."};
+
+const POST=[["silla",{es:"Tu lugar frente al mar",en:"Your spot by the sea"}],["laropa",{es:"La bahía y Playa La Ropa",en:"The bay and La Ropa Beach"}],["atardecer2",{es:"Atardeceres de postal",en:"Postcard sunsets"}],["nacimiento",{es:"Tortuguitas recién nacidas",en:"Newly hatched turtles"}],["andador",{es:"El andador de La Ropa de noche",en:"La Ropa’s beach walk at night"}],["morros",{es:"Paseos en lancha",en:"Boat trips"}],["bahianoche",{es:"La bahía al anochecer",en:"The bay at nightfall"}]];
+let L="es";
+try{const s=localStorage.getItem("cc-lang");if(s)L=s;else if(/^en/i.test(navigator.language))L="en"}catch(e){}
+if(/[?&]lang=en/.test(location.search))L="en";
+const app=document.getElementById("app");
+const card=([h,p,im])=>`<section class="card">${im?`<img class="cimg" src="img/${im}.webp" alt="" loading="lazy">`:""}${h?`<h3>${h}</h3>`:""}${p}</section>`;
+function home(){const u=UI[L];return `<div class="view on" id="v-inicio">
+ <div class="hero"><video id="hv" src="img/llegada.mp4" poster="img/llegada.jpg" muted loop playsinline autoplay preload="auto" aria-label="${L==="es"?"Olas en la playa de Zihuatanejo":"Waves on a Zihuatanejo beach"}"></video></div>
+ <div class="badge"><img src="img/logo.png" alt="Casa Coral Zihuatanejo"></div>
+ <div class="intro"><div class="script">${L==="es"?"Bienvenidos":"Welcome"}</div><div class="kicker">${u.hello}</div><div class="dash"><i></i><i></i><i></i></div><p>${u.intro}</p></div>
+ <nav class="grid">${S.map(s=>`<a class="tile" href="#${s.id}"><div class="ic">${svg(s.ic)}</div><span>${s.t[L]}</span></a>`).join("")}</nav>
+ <section class="post"><h2>${u.post}</h2><div class="dash"><i></i><i></i><i></i></div><div class="strip">${POST.map(([i,c])=>`<figure><img src="img/${i}.webp" alt="${c[L]}" loading="lazy"><figcaption>${c[L]}</figcaption></figure>`).join("")}</div></section>
+ <a class="book" href="${SITE}folleto/${L==="en"?"#en":""}">${svg("book")}<div><b>${u.book}</b><small>${u.bookS}</small></div></a>
+ <p class="foot">${u.foot}</p></div>`}
+function section(s){const u=UI[L];let body="";
+ if(s.special==="rules"){body=`<div class="picto">${PICTO.map(([g,c])=>`<figure>${g}<figcaption>${c[L]}</figcaption></figure>`).join("")}</div>
+  <div class="pet">${svg("paw")}<p>${PET[L]}</p></div>
+  <div class="rules">${RULES[L].map(([h,p],i)=>`<div class="rule"><div class="n">${String(i+1).padStart(2,"0")}</div><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>
+  <div class="extra"><h3>${EXTRA[L][0]}</h3><p>${EXTRA[L][1]}</p></div>`;}
+ else if(s.special==="places"){body=s.p.map(([img,n,d,a])=>`<section class="card line place"><img src="img/${img}.webp" alt=""><div><h3>${n}</h3><p>${d[L]}</p><small>${svg("pin","mini")}${a[L]}</small></div></section>`).join("")+
+  `<a class="btn alt" href="${SITE}#directorio">${u.more}</a>`;}
+ else body=s.b[L].map(card).join("");
+ return `<div class="view on" id="v-${s.id}">${s.img?`<div class="shead"><img src="img/${s.img}.webp" alt=""></div>`:""}
+  <div class="stitle"><div class="script">${s.t[L]}</div><span class="kicker">${s.k[L]}</span><div class="dash"><i></i><i></i><i></i></div></div>
+  <div class="body">${body}</div><p class="foot">${u.foot}</p></div>`}
+function render(){
+ document.documentElement.lang=L;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=UI[L][e.dataset.t]);
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+ const id=location.hash.slice(1);const s=S.find(x=>x.id===id);
+ document.body.classList.toggle("sec",!!s);
+ app.innerHTML=s?section(s):home();
+ const st=app.querySelector(".strip");if(st){const fs=[...st.children];const upd=()=>{const c=st.scrollLeft+st.clientWidth/2;let b=0,bd=1e9;fs.forEach((f,i)=>{const d=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(d<bd){bd=d;b=i}});fs.forEach((f,i)=>f.classList.toggle("on",i===b))};st.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});const go=(i,sm)=>{const f=fs[i];st.scrollTo({left:f.offsetLeft+f.offsetWidth/2-st.clientWidth/2,behavior:sm?"smooth":"auto"})};fs.forEach((f,i)=>f.addEventListener("click",()=>go(i,true)));go(1,false);upd();
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){let paused=false,cur=1;st.addEventListener("pointerdown",()=>{paused=true;setTimeout(()=>paused=false,8000)});clearInterval(window.__car);window.__car=setInterval(()=>{if(paused||!document.body.contains(st))return;const on=fs.findIndex(f=>f.classList.contains("on"));cur=(on+1)%fs.length;go(cur,true)},3500)}}
+ const hv=document.getElementById("hv");if(hv&&matchMedia("(prefers-reduced-motion: reduce)").matches){hv.removeAttribute("autoplay");hv.pause()}
+ document.title=(s?s.t[L]+" · ":"")+"Casa Coral";
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.l;try{localStorage.setItem("cc-lang",L)}catch(e){}render()}));
+document.getElementById("back").addEventListener("click",()=>{location.hash="inicio"});
+addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+const up=document.getElementById("up");
+addEventListener("scroll",()=>up.classList.toggle("show",scrollY>500),{passive:true});
+up.addEventListener("click",()=>scrollTo({top:0}));
+render();
+}
+</script>
+</body>
+</html>
