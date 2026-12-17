@@ -52,8 +52,10 @@ main{padding-block:clamp(20px,3vw,40px)}
 .day.ev{background:var(--tint);border-color:transparent}
 .day.ev:hover{outline:2px solid var(--tq)}
 .day.today .n{background:var(--blk);color:var(--bg);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;margin:-2px}
-.day .tag{font-size:13px;line-height:1.2;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding-left:7px;border-left:3px solid var(--c)}
+.day .tag{font-size:12.5px;line-height:1.2;font-weight:500;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding-left:7px;border-left:3px solid var(--c)}
 .dots{display:none;gap:3px;margin-top:auto}
+.wk{display:flex;gap:3px;margin-top:auto}.wk i{width:8px;height:8px;border-radius:50%;display:inline-block}
+@media(max-width:600px){.wk{display:none}}
 @media(max-width:600px){.day .tag{display:none}.dots{display:flex}.day{padding:5px;border-radius:9px}.dow,.grid{gap:4px}}
 .hint{font-size:14px;color:var(--soft);margin:12px 0 0}
 .list h3{font-size:24px;margin-bottom:6px;text-transform:capitalize}
@@ -61,7 +63,7 @@ main{padding-block:clamp(20px,3vw,40px)}
 .item:hover .it{color:var(--tq)}
 .item .d{font-size:30px;font-weight:800;line-height:1;white-space:nowrap}
 .item .d small{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-top:4px}
-.it{font-weight:800;display:block}
+.it{font-weight:700;display:block}
 .im{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .empty{border-top:1px solid var(--line);padding:16px 0;color:var(--soft)}
 .ej{display:inline-block;font-size:13px;font-weight:700;background:var(--sun);color:#151515;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px}
@@ -175,12 +177,16 @@ const EVENTOS = [
   {fecha:"2026-12-14", tipo:"cultura", titulo:"Rita, el documental", hora:"19:30", lugar:"El Camino Bar y Centro Cultural", desc:"Proyección del documental de Arturo Díaz Santana sobre la vida y obra de la artista mexicana Rita Guerrero.", link:"https://www.feelriviera.com/events/rita-el-documental~Gp", mapa:"https://www.google.com/maps/search/?api=1&query=El+Camino+Bar+Zihuatanejo"},
   {fecha:"2026-12-17", hasta:"2026-12-21", tipo:"tradicion", etiqueta:"Fechas por confirmar", titulo:"Festival Navideño: árbol, posada y desfile", hora:"Por las noches", lugar:"Plaza Kioto y Cancha Municipal", desc:"Cada diciembre el Ayuntamiento enciende el árbol navideño en Plaza Kioto, junto al Paseo del Pescador, abre la villa navideña, hace la posada con conciertos en la Cancha Municipal y el desfile navideño recorre el centro hasta Plaza Kioto; otro desfile pasa por el Boulevard Ixtapa. En 2025 fue del 17 al 21 de diciembre. El programa 2026 aún no se publica: aquí lo actualizaremos.", link:"https://www.ixtapazihuatanejomexico.com/eventos/", mapa:"https://www.google.com/maps/search/?api=1&query=Plaza+Kioto+Paseo+del+Pescador+Zihuatanejo"},
   {fecha:"2026-12-18", hasta:"2026-12-20", tipo:"musica", etiqueta:"+18", titulo:"ÁUREA 2026", hora:"Vie 16:00, sáb 18:00, dom 16:00", lugar:"El Partenón y sedes frente a la bahía", desc:"Festival de música en tres días: inauguración en El Partenón, pool party, fiesta hasta el amanecer en Capricho del Rey, paseo en catamarán y cierre en Malagua. Cupo limitado, boletos desde $250.", link:"https://shows.link/aurea-2026/tickets", mapa:"https://www.google.com/maps/search/?api=1&query=Partenon+Zihuatanejo"},
+  {fecha:"2026-12-19", hasta:"2027-06-26", cada:"sabado", tipo:"cultura", titulo:"Ecotianguis Sanka", hora:"Sábados por la mañana", lugar:"Centro de Zihuatanejo", desc:"Mercado de productores locales: fruta y verdura de la región, pan casero, quesos, café, mezcal y artesanías. Pregúntale a tu anfitriona el punto exacto de este sábado.", link:"https://www.zihuatanejo.net/tablero/thread/84406.html"},
   {fecha:"2026-12-24", tipo:"tradicion", etiqueta:"Consejo", titulo:"Nochebuena en Zihua", hora:"Toda la noche", lugar:"Centro y Paseo del Pescador", desc:"Noche de cena en familia y misa de gallo en la parroquia del centro. Muchos restaurantes cierran temprano o trabajan solo con reservación: aparta tu mesa con días de anticipación, o pide a tu anfitriona opciones para cenar en casa.", mapa:"https://www.google.com/maps/search/?api=1&query=Paseo+del+Pescador+Zihuatanejo"},
   {fecha:"2026-12-26", tipo:"musica", etiqueta:"Troncones", titulo:"Noches Lúcidas, Winter Beach Party", hora:"20:00", lugar:"Restaurante Costa Brava, Troncones", desc:"Fiesta en la playa de Troncones, a unos 40 minutos en auto al norte de Zihuatanejo.", link:"https://www.feelriviera.com/events/noches-lucidas-winter-beach-party~GV", mapa:"https://www.google.com/maps/search/?api=1&query=Costa+Brava+Troncones"},
   {fecha:"2026-12-31", tipo:"tradicion", etiqueta:"Gratis", titulo:"Noche de gala y pirotecnia de Año Nuevo", hora:"00:00", lugar:"Toda la bahía, de Playa Linda a Playa Blanca", desc:"La tradicional gala de pirotecnia recibe el año desde más de 20 puntos de lanzamiento entre Ixtapa, Zihuatanejo y Playa Blanca, con música en vivo en las canchas y playas. Llega antes de las 23:00 a Playa Principal o Playa La Ropa para tomar lugar en la arena.", link:"https://www.meganoticias.mx/cdmx/noticia/alistan-gala-de-pirotecnia-para-recibir-2026-en-ixtapa-zihuatanejo/693992", mapa:"https://www.google.com/maps/search/?api=1&query=Playa+Principal+Zihuatanejo"},
   {fecha:"2027-02-14", hasta:"2027-02-27", tipo:"mar", titulo:"Zihuatanejo SailFest 2027", hora:"Dos semanas", lugar:"Bahía de Zihuatanejo", desc:"El festival de veleros que llena la bahía de regatas, paseos en velero, música y subastas, todo para recaudar fondos para la educación de niñas y niños de Zihuatanejo con Por Los Niños.", link:"https://www.feelriviera.com/events/zihuatanejo-sailfest-2027~GZ", mapa:"https://www.google.com/maps/search/?api=1&query=Muelle+Municipal+Zihuatanejo"},
+  {fecha:"2027-02-28", tipo:"musica", titulo:"Mrs. Ropper Poker Romp", hora:"16:00", lugar:"Bares de Zihuatanejo", desc:"Recorrido por cinco bares: en cada uno sacas una carta y gana la mejor mano de póker. La mitad del premio va a Casa Corazón, un asilo local. Consumo y propinas aparte.", link:"https://www.feelriviera.com/events/mrs-ropper-poker-romp~GN"},
   {fecha:"2027-03-04", hasta:"2027-03-07", tipo:"cultura", titulo:"México Surf Film Festival 2027", hora:"Cuatro días", lugar:"Zihuatanejo", desc:"Cuarta edición del festival de cine de surf y cultura costera.", link:"https://www.feelriviera.com/events/mexico-surf-film-festival-2027~G6"},
-  {fecha:"2027-03-06", hasta:"2027-03-13", tipo:"musica", titulo:"Festival Internacional de la Guitarra", hora:"18:00 a 23:00", lugar:"Zihuatanejo", desc:"Edición XXIII: una semana de guitarristas de todo el mundo tocando en restaurantes y foros frente al mar.", link:"https://www.feelriviera.com/events/xxiii-zihuatanejo-international-guitar-festival-2027~8a"}
+  {fecha:"2027-03-06", hasta:"2027-03-13", tipo:"musica", titulo:"Festival Internacional de la Guitarra", hora:"18:00 a 23:00", lugar:"Zihuatanejo", desc:"Edición XXIII: una semana de guitarristas de todo el mundo tocando en restaurantes y foros frente al mar.", link:"https://www.feelriviera.com/events/xxiii-zihuatanejo-international-guitar-festival-2027~8a"},
+  {fecha:"2027-04-30", hasta:"2027-05-02", tipo:"mar", titulo:"Torneo Internacional de Pesca del Pez Vela", hora:"Tres días", lugar:"Cooperativa de Lanchas de Recreo, Muelle de Zihuatanejo", desc:"Edición XLII del torneo de pesca deportiva más tradicional de Zihuatanejo. El ambiente está en el muelle cuando regresan las lanchas.", link:"https://www.feelriviera.com/events/xlii-torneo-internacional-de-la-pesca-del-pez-vela-2027~GJ", mapa:"https://www.google.com/maps/search/?api=1&query=Muelle+Municipal+Zihuatanejo"},
+  {fecha:"2027-05-15", tipo:"mar", titulo:"Triatlón Ixtapa Zihuatanejo, 40 aniversario", hora:"Desde las 6:00", lugar:"Salida frente al Hotel Fontán, Ixtapa", desc:"Uno de los triatlones más antiguos de México: distancias sprint y olímpica, relevos, duatlón y categoría infantil. Vale la pena salir temprano a animar.", link:"https://www.zonaturistica.com/eventos-en/guerrero/ixtapa-zihuatanejo/triatlon-ixtapa-zihuatanejo", mapa:"https://www.google.com/maps/search/?api=1&query=Hotel+Fontan+Ixtapa"}
 ];
 /* ======================================================== */
 
@@ -228,13 +234,13 @@ function render(){
   for(let d=1;d<=n;d++){
     const dt=new Date(y,m,d),ev=porDia[key(dt)]||[],t=key(dt)===key(now);
     const lab=d+" de "+MESES[m]+(ev.length?", "+ev.length+" evento"+(ev.length>1?"s":""):"");
-    h+=`<button class="day${ev.length?" ev":""}${t?" today":""}" data-d="${d}" aria-label="${esc(lab)}"${ev.length?"":" disabled"}><span class="n">${d}</span>${ev.slice(0,2).map(e=>`<span class="tag" style="--c:${col(e)}">${esc(e.titulo)}</span>`).join("")}<span class="dots">${ev.slice(0,3).map(e=>`<i style="background:${col(e)}"></i>`).join("")}</span></button>`;
+    h+=`<button class="day${ev.length?" ev":""}${t?" today":""}" data-d="${d}" aria-label="${esc(lab)}"${ev.length?"":" disabled"}><span class="n">${d}</span>${ev.filter(e=>!e.cada).slice(0,2).map(e=>`<span class="tag" style="--c:${col(e)}">${esc(e.titulo)}</span>`).join("")}${ev.some(e=>e.cada)?`<span class="wk">${ev.filter(e=>e.cada).map(e=>`<i style="background:${col(e)}" title="${esc(e.titulo)}"></i>`).join("")}</span>`:""}<span class="dots">${ev.slice(0,3).map(e=>`<i style="background:${col(e)}"></i>`).join("")}</span></button>`;
   }
   grid.innerHTML=h;
   const seen=new Set(),items=[];
   for(let d=1;d<=n;d++)for(const e of porDia[key(new Date(y,m,d))]||[]){if(!seen.has(e)){seen.add(e);items.push([d,e])}}
   list.innerHTML=items.length?items.map(([d,e])=>{
-    const dt=new Date(y,m,d),rango=e.cada?"Cada "+esc(e.cada):e.hasta?"Hasta el "+parse(e.hasta).getDate()+" de "+MESES[parse(e.hasta).getMonth()]:esc(e.hora||"");
+    const dt=new Date(y,m,d),rango=e.cada?"Cada "+esc(DIAS[CADA[String(e.cada).toLowerCase()]]):e.hasta?"Hasta el "+parse(e.hasta).getDate()+" de "+MESES[parse(e.hasta).getMonth()]:esc(e.hora||"");
     return `<button class="item" data-d="${d}"><span class="d">${d}<small>${DIAS[dt.getDay()].slice(0,3)}</small></span><span><span class="it">${esc(e.titulo)}${tagH(e)}</span><span class="im"><span class="mk" style="background:${col(e)}"></span>${rango}${e.lugar?" · "+esc(e.lugar):""}</span></span></button>`}).join("")
   :'<p class="empty">Estamos armando la agenda de este mes. Mientras, pregúntale a tu anfitriona por sus recomendaciones.</p>';
   document.getElementById("note").textContent=items.length?"Fechas tomadas de las carteleras locales y del Ayuntamiento. Confirma horarios en el enlace de cada evento.":"";
