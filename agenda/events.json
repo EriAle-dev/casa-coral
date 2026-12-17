@@ -88,6 +88,26 @@
   "mapa": "https://www.google.com/maps/search/?api=1&query=Costa+Brava+Troncones"
  },
  {
+  "fecha": "2026-12-29",
+  "tipo": "cultura",
+  "etiqueta": "Inauguración",
+  "titulo": "Inauguración: Añoranzas de mi tierra",
+  "hora": "Hora por confirmar · Informes 755 143 3314",
+  "lugar": "Museo Arqueológico de la Costa Grande (MACOGRA), Paseo del Pescador, frente a Playa Principal",
+  "desc": "Arranca la exhibición colectiva de arte «Añoranzas de mi tierra», con la presencia de los artistas: un homenaje al mar, el campo, la familia, los sabores y las costumbres de nuestra tierra. Participan artistas locales, entre ellos una anfitriona de nuestra comunidad. Informes al 755 143 3314.",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Museo+Arqueologico+de+la+Costa+Grande+Zihuatanejo"
+ },
+ {
+  "fecha": "2026-12-30",
+  "hasta": "2027-01-28",
+  "tipo": "cultura",
+  "titulo": "Exposición: Añoranzas de mi tierra",
+  "hora": "Martes a domingo, 10:00 a 18:00 (confirma en el teléfono)",
+  "lugar": "Museo Arqueológico de la Costa Grande (MACOGRA), Paseo del Pescador, frente a Playa Principal",
+  "desc": "Exhibición colectiva de arte: cada artista comparte su historia y su tierra a través de su obra. Aprovecha para conocer también la colección arqueológica del museo; la entrada es muy económica. Informes al 755 143 3314.",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Museo+Arqueologico+de+la+Costa+Grande+Zihuatanejo"
+ },
+ {
   "fecha": "2026-12-31",
   "tipo": "tradicion",
   "etiqueta": "Gratis",
