@@ -17,10 +17,16 @@ h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size
 a{color:var(--ink);text-decoration-color:var(--tq);text-underline-offset:3px;text-decoration-thickness:2px}
 .wrap{max-width:1100px;margin:auto;padding:0 18px}
 header{background:var(--rs);color:#fff;padding:36px 0 28px}
-.by{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px;font-size:15px}
-.by b{font-weight:700}
-.logos{display:flex;gap:10px}
-.logos img{height:72px;width:auto;display:block}
+.hd{display:flex;align-items:center;gap:20px}
+.hd img{height:84px;width:auto;flex:none}
+@media(max-width:520px){.hd{flex-direction:column;align-items:flex-start;gap:12px}.hd img{height:64px}}
+.firma{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px;margin-top:26px}
+.sello{justify-self:center;max-width:560px;text-align:center;border:2px solid var(--rs);border-radius:22px;padding:22px 26px;background:#fff;color:var(--ink)}
+.sello small{display:block;color:var(--rs);font-weight:700;font-size:13px;letter-spacing:.02em}
+.sello strong{display:block;font-family:"Hammersmith One",Montserrat,sans-serif;font-weight:400;font-size:28px;color:var(--rs);margin:4px 0 6px}
+.sello p{margin:0;font-size:15px;color:var(--ink)}
+.firma img{height:120px;width:auto}
+@media(max-width:640px){.firma{grid-template-columns:1fr;justify-items:center}}
 header p{max-width:62ch;margin:.3em 0 0;font-size:17px}
 nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:2}
 nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:10px;padding-bottom:10px;font-weight:600;font-size:14px}
@@ -47,9 +53,8 @@ html{scroll-padding-top:60px}
 </head>
 <body>
 <header><div class="wrap">
-<h1>Kit del anfitrión 2027</h1>
+<div class="hd"><img src="img/comunidad.png" alt="Comunidad de anfitriones Airbnb"><h1>Kit del anfitrión 2027</h1></div>
 <p>Dónde buscar eventos en Ixtapa Zihuatanejo, los días inhábiles y de descanso de 2027, el calendario escolar de la SEP y las temporadas del año, en una sola página.</p>
-<div class="by"><span>Preparado por <b>Erika Bello</b>, líder de comunidad de anfitriones Ixtapa Zihuatanejo</span><span class="logos"><img src="img/comunidad.png" alt="Comunidad de anfitriones Airbnb"><img src="img/sharkhost.png" alt="Shark Host Club, club de anfitriones Ixtapa Zihuatanejo"></span></div>
 </div></header>
 <nav><div class="wrap">
 <a href="#uso">Cómo usarlo</a><a href="#eventos">Eventos</a><a href="#inhabiles">Días inhábiles</a><a href="#sep">Calendario SEP</a><a href="#temporadas">Temporadas</a><a href="#fuentes">Fuentes</a>
@@ -99,7 +104,7 @@ html{scroll-padding-top:60px}
 
 <footer id="fuentes"><div class="wrap">
 <p><b>Fuentes</b>, consultadas el 17 de diciembre de 2026: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmp.pdf">Ley de Amparo</a>, <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf">Ley Federal del Trabajo</a>, <a href="https://sidof.segob.gob.mx/notas/docFuente/5793645">Acuerdo SEP 07/07/26 en el DOF</a>, <a href="https://sidof.segob.gob.mx/notas/docFuente/5807523">días inhábiles 2027 de la Secretaría de Economía</a>, <a href="https://www.elimparcial.com/mexico/2026/08/25/ya-es-oficial-sep-confirmo-dos-megapuentes-y-8-viernes-sin-clases-para-los-estudiantes-durante-el-ciclo-2026-2027-estas-son-las-fechas-que-deben-considerar-las-familias/">El Imparcial</a> y las páginas de eventos de arriba.</p>
-<p>Preparado por Erika Bello, líder de comunidad de anfitriones Ixtapa Zihuatanejo.</p>
+<div class="firma"><div class="sello"><small>Elaborado para los anfitriones del Club de Anfitriones Ixtapa Zihuatanejo</small><strong>Erika Bello</strong><p>Líder de comunidad de anfitriones Ixtapa Zihuatanejo</p></div><img src="img/sharkhost-color.png" alt="Shark Host Club, Club de Anfitriones Ixtapa Zihuatanejo"></div>
 </div></footer>
 
 <script>
