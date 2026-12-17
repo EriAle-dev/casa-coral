@@ -56,6 +56,17 @@
   "mapa": "https://www.google.com/maps/search/?api=1&query=Partenon+Zihuatanejo"
  },
  {
+  "fecha": "2026-12-19",
+  "hasta": "2027-06-26",
+  "cada": "sabado",
+  "tipo": "cultura",
+  "titulo": "Ecotianguis Sanka",
+  "hora": "Sábados por la mañana",
+  "lugar": "Centro de Zihuatanejo",
+  "desc": "Mercado de productores locales: fruta y verdura de la región, pan casero, quesos, café, mezcal y artesanías. Pregúntale a tu anfitriona el punto exacto de este sábado.",
+  "link": "https://www.zihuatanejo.net/tablero/thread/84406.html"
+ },
+ {
   "fecha": "2026-12-24",
   "tipo": "tradicion",
   "etiqueta": "Consejo",
@@ -99,6 +110,15 @@
   "mapa": "https://www.google.com/maps/search/?api=1&query=Muelle+Municipal+Zihuatanejo"
  },
  {
+  "fecha": "2027-02-28",
+  "tipo": "musica",
+  "titulo": "Mrs. Ropper Poker Romp",
+  "hora": "16:00",
+  "lugar": "Bares de Zihuatanejo",
+  "desc": "Recorrido por cinco bares: en cada uno sacas una carta y gana la mejor mano de póker. La mitad del premio va a Casa Corazón, un asilo local. Consumo y propinas aparte.",
+  "link": "https://www.feelriviera.com/events/mrs-ropper-poker-romp~GN"
+ },
+ {
   "fecha": "2027-03-04",
   "hasta": "2027-03-07",
   "tipo": "cultura",
@@ -117,5 +137,26 @@
   "lugar": "Zihuatanejo",
   "desc": "Edición XXIII: una semana de guitarristas de todo el mundo tocando en restaurantes y foros frente al mar.",
   "link": "https://www.feelriviera.com/events/xxiii-zihuatanejo-international-guitar-festival-2027~8a"
+ },
+ {
+  "fecha": "2027-04-30",
+  "hasta": "2027-05-02",
+  "tipo": "mar",
+  "titulo": "Torneo Internacional de Pesca del Pez Vela",
+  "hora": "Tres días",
+  "lugar": "Cooperativa de Lanchas de Recreo, Muelle de Zihuatanejo",
+  "desc": "Edición XLII del torneo de pesca deportiva más tradicional de Zihuatanejo. El ambiente está en el muelle cuando regresan las lanchas.",
+  "link": "https://www.feelriviera.com/events/xlii-torneo-internacional-de-la-pesca-del-pez-vela-2027~GJ",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Muelle+Municipal+Zihuatanejo"
+ },
+ {
+  "fecha": "2027-05-15",
+  "tipo": "mar",
+  "titulo": "Triatlón Ixtapa Zihuatanejo, 40 aniversario",
+  "hora": "Desde las 6:00",
+  "lugar": "Salida frente al Hotel Fontán, Ixtapa",
+  "desc": "Uno de los triatlones más antiguos de México: distancias sprint y olímpica, relevos, duatlón y categoría infantil. Vale la pena salir temprano a animar.",
+  "link": "https://www.zonaturistica.com/eventos-en/guerrero/ixtapa-zihuatanejo/triatlon-ixtapa-zihuatanejo",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Hotel+Fontan+Ixtapa"
  }
 ]
