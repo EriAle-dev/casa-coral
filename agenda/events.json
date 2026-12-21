@@ -32,15 +32,26 @@
   "mapa": "https://www.google.com/maps/search/?api=1&query=El+Camino+Bar+Zihuatanejo"
  },
  {
+  "fecha": "2026-12-15",
+  "hasta": "2027-03-20",
+  "tipo": "mar",
+  "etiqueta": "Temporada",
+  "titulo": "Temporada de ballenas jorobadas",
+  "hora": "Paseos por la mañana",
+  "lugar": "Bahía de Zihuatanejo e Ixtapa",
+  "desc": "Las ballenas jorobadas llegan a nuestras aguas a tener a sus crías. Sal con un guía certificado desde el muelle: verlas saltar frente a la bahía es de esas cosas que no se olvidan.",
+  "link": "https://www.ixtapazihuatanejo.travel/eventos",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Muelle+Municipal+Zihuatanejo"
+ },
+ {
   "fecha": "2026-12-17",
-  "hasta": "2026-12-21",
+  "hasta": "2026-12-20",
   "tipo": "tradicion",
-  "etiqueta": "Fechas por confirmar",
-  "titulo": "Festival Navideño: árbol, posada y desfile",
-  "hora": "Por las noches",
-  "lugar": "Plaza Kioto y Cancha Municipal",
-  "desc": "Cada diciembre el Ayuntamiento enciende el árbol navideño en Plaza Kioto, junto al Paseo del Pescador, abre la villa navideña, hace la posada con conciertos en la Cancha Municipal y el desfile navideño recorre el centro hasta Plaza Kioto; otro desfile pasa por el Boulevard Ixtapa. En 2025 fue del 17 al 21 de diciembre. El programa 2026 aún no se publica: aquí lo actualizaremos.",
-  "link": "https://www.ixtapazihuatanejomexico.com/eventos/",
+  "titulo": "Festival Navideño 2026: árbol, desfile y conciertos",
+  "hora": "Jue 17 a dom 20, por las noches",
+  "lugar": "Plaza Kioto, Cancha Municipal y Ixtapa",
+  "desc": "Cuatro noches de Navidad del Ayuntamiento: encendido del árbol monumental en Plaza Kioto, el Expreso Zihua con Santa, bazar navideño en el Paseo del Pescador, desfile por el centro con baile en la Cancha Municipal y Verbena Navideña en Ixtapa.",
+  "link": "https://zihuatanejodeazueta.gob.mx/node/4196",
   "mapa": "https://www.google.com/maps/search/?api=1&query=Plaza+Kioto+Paseo+del+Pescador+Zihuatanejo"
  },
  {
@@ -110,13 +121,24 @@
  {
   "fecha": "2026-12-31",
   "tipo": "tradicion",
-  "etiqueta": "Gratis",
+  "etiqueta": "Programa por confirmar",
   "titulo": "Noche de gala y pirotecnia de Año Nuevo",
   "hora": "00:00",
   "lugar": "Toda la bahía, de Playa Linda a Playa Blanca",
-  "desc": "La tradicional gala de pirotecnia recibe el año desde más de 20 puntos de lanzamiento entre Ixtapa, Zihuatanejo y Playa Blanca, con música en vivo en las canchas y playas. Llega antes de las 23:00 a Playa Principal o Playa La Ropa para tomar lugar en la arena.",
+  "desc": "La tradicional gala de pirotecnia recibe el año frente al mar; en el último Año Nuevo hubo más de 20 puntos de lanzamiento entre Ixtapa, Zihuatanejo y Playa Blanca, gratis y con música en vivo. Llega antes de las 23:00 a Playa Principal o Playa La Ropa para tomar lugar en la arena.",
   "link": "https://www.meganoticias.mx/cdmx/noticia/alistan-gala-de-pirotecnia-para-recibir-2026-en-ixtapa-zihuatanejo/693992",
   "mapa": "https://www.google.com/maps/search/?api=1&query=Playa+Principal+Zihuatanejo"
+ },
+ {
+  "fecha": "2027-02-11",
+  "hasta": "2027-02-14",
+  "tipo": "cultura",
+  "titulo": "Festival Folclórico «Brisa y Tradición»",
+  "hora": "Cuatro días",
+  "lugar": "Centro de Zihuatanejo e Ixtapa",
+  "desc": "Grupos de danza folclórica de todo México: desfile inaugural por el centro de Zihuatanejo y presentaciones en escenarios de Ixtapa y Zihua. Colorido, música y trajes típicos.",
+  "link": "https://folklorizatetravel.com/festival-ixtapa-zihuatanejo/",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Centro+Zihuatanejo"
  },
  {
   "fecha": "2027-02-14",
@@ -132,11 +154,11 @@
  {
   "fecha": "2027-02-28",
   "tipo": "musica",
-  "titulo": "Mrs. Ropper Poker Romp",
+  "titulo": "Mrs. Roper Poker Romp",
   "hora": "16:00",
   "lugar": "Bares de Zihuatanejo",
   "desc": "Recorrido por cinco bares: en cada uno sacas una carta y gana la mejor mano de póker. La mitad del premio va a Casa Corazón, un asilo local. Consumo y propinas aparte.",
-  "link": "https://www.feelriviera.com/events/mrs-ropper-poker-romp~GN"
+  "link": "https://www.feelriviera.com/events/mrs-roper-poker-romp~GN"
  },
  {
   "fecha": "2027-03-04",
