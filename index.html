@@ -477,8 +477,8 @@ const RULES=E?E.RULES(AB,LGT,DP):[
   ["Cero drogas y armas","No se permite consumir, guardar ni vender ningún tipo de drogas o estupefacientes, ni realizar actividades ilícitas en la propiedad, así como portar armas de fuego o armas blancas. En tal caso, daremos aviso a las autoridades y solicitaremos por medio de Airbnb la cancelación de la reservación y el desalojo inmediato de la propiedad."],
   ["Fumar y vapear","Para que todos disfruten aire limpio, se fuma y se vapea únicamente en el jardín, junto al asador y la mesa de jardín. En ningún otro lugar: ni dentro de la casa, ni en el balcón, ni en el área de lavado, ni en el estacionamiento. Apaga bien tus colillas, verifica que no queden encendidas y tíralas en la basura, nunca en el piso. Casa Coral no cobra multas. Solo si fumar fuera del lugar permitido genera un costo real, ese costo se gestionará por medio de Airbnb, con cargo al huésped: el pago que solicite el condominio por incumplir su reglamento, el arreglo de lo que se haya quemado, como la tela de un sillón, o la limpieza profunda si queda olor a cigarro o manchas de nicotina en paredes o textiles."]]],
  ["Clima tropical e higiene",[
-  ["Trastes y comida","Debido al clima tropical de la zona, con el calor la comida atrae insectos muy rápido: lava tus trastes después de usarlos y no dejes comida fuera del refrigerador ni croquetas servidas en el plato de tu mascota. Mantén cerradas puertas y ventanas: así no entran mosquitos ni cuijas, las lagartijas güeras de la región."],
-  ["Basura","Por higiene y por el clima, la basura no puede guardarse mucho tiempo. En estancias de 3 días o menos, deja tus bolsas bien cerradas en el patio de lavado. Si tu estancia es mayor a 3 días, sácalas diario o al menos cada tercer día al bote designado del condominio, que te mostraremos al llegar. Hazlo por la noche y con la bolsa bien cerrada, para que los perros no la tiren."]]],
+  ["Trastes y comida","Debido al clima tropical de la zona, con el calor la comida atrae insectos muy rápido: lava tus trastes después de usarlos y no dejes comida fuera del refrigerador ni croquetas servidas en el plato de tu mascota. Mantén cerradas puertas y ventanas para evitar mosquitos y cuijas, unas lagartijas típicas de la región: las reconocerás porque son güeras, casi transparentes, y caminan por techos y paredes. Son inofensivas, pero pueden ser molestas en el interior."],
+  ["Basura","Por higiene y por el clima, la basura no puede guardarse mucho tiempo. En estancias de 3 días o menos, deja tus bolsas bien cerradas en el patio de lavado. Si tu estancia es mayor a 3 días, sácalas diario o al menos cada tercer día al bote designado del condominio, que te mostraremos al llegar. Hazlo por la noche y con la bolsa bien cerrada: así cuidamos a los perritos curiosos que pasan y el área se mantiene limpia."]]],
  ["Agua, alberca y mascotas",[
   ["Lavadora","La lavadora es para ti, sin costo. En estancias de 3 a 6 días puedes lavar hasta 2 cargas por estancia: con ese máximo, el agua almacenada en la casa y el suministro de la ciudad alcanzan muy bien para que disfrutes tus días sin cortes. Si se lava de más, el agua podría agotarse, y surtirla de forma particular, por pipa, tendría un costo extra que se gestionaría por Airbnb. En estancias de 7 días o más, lava todas las cargas que necesites el día que llega el agua de la red municipal; te avisamos cuándo. Detergente, suavizante y demás productos de lavado corren por tu cuenta."],
   ["Alberca de 8:00 a 22:00","Alberca de estructura sobre piso de 4 metros de largo por 2 metros de ancho y 1 metro de profundidad, para máximo 6 personas. No se permite entrar en estado de ebriedad. Sin clavados, ni arena de mar, vidrio, comida, bebidas u objetos punzocortantes en el agua; niños siempre con un adulto. Las mascotas no entran a la alberca principal: solicita su alberca chica, con costo extra. Todos los detalles están en la Guía."],
@@ -594,7 +594,8 @@ sugEl.onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;const off=b.
 const clearQ=()=>{sk="";q.value=""};
 const tq=p=>E&&p.que_en||p.que;
 const drawH=k=>{clearQ();hr=k;drawD()};
-const pickD=k=>{clearQ();hr="todo";drawD(k)};
+/* "Comer" abre directo en comidas; desayunos y cenas tienen su propio botón de horario */
+const pickD=k=>{clearQ();hr=k==="comer"?"comida":"todo";drawD(k)};
 const drawD=k=>{cat=k||cat;chips(df,DF,cat,pickD);drawS();const s=q.value.trim().toLowerCase();const inCat=p=>cat==="todo"||(cat==="fav"?p.erika:p.cat===cat);
  const useH=FOOD.includes(cat);dh.style.display=useH?"":"none";if(!useH)hr="todo";
  const hs=HR.filter(([x])=>x==="todo"||D.some(p=>inCat(p)&&p.h&&p.h.includes(x)));
@@ -602,6 +603,7 @@ const drawD=k=>{cat=k||cat;chips(df,DF,cat,pickD);drawS();const s=q.value.trim()
  const sw=s.split(/\s+/).filter(Boolean);
  const hay=p=>[p.nombre,tq(p),p.que,p.zona,(p.k||[]).join(" "),(p.h||[]).map(x=>HL[x]).join(" "),p.pet?"pet-friendly mascotas pets":"",p.cat==="domicilio"?"a domicilio delivery":"",p.cat==="noche"?"bar música en vivo music":"",p.erika?"favorito erika":""].join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
  const rows=D.filter(p=>inCat(p)&&(hr==="todo"||(p.h||[]).includes(hr))&&(sk?(p.k||[]).includes(sk):!sw.length||sw.every(w=>hay(p).includes(w.normalize("NFD").replace(/[\u0300-\u036f]/g,"")))));
+ if(cat==="comer"&&hr==="comida")rows.sort((a,b)=>(b.h[0]===hr)-(a.h[0]===hr));
  if(!rows.length){dl.innerHTML=`<p class="empty">${U.vacio}</p>`;return}
  if(useH&&hr==="todo"&&!s){const order=HR.slice(1).map(x=>x[0]);
   const grp=order.map(g=>[g,rows.filter(p=>p.h&&p.h[0]===g)]).filter(x=>x[1].length);
