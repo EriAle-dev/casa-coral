@@ -99,14 +99,25 @@
   "mapa": "https://www.google.com/maps/search/?api=1&query=Costa+Brava+Troncones"
  },
  {
+  "fecha": "2026-12-28",
+  "tipo": "cultura",
+  "titulo": "El Día de la Bestia",
+  "hora": "19:30 a 23:00",
+  "lugar": "El Camino Bar y Centro Cultural, Av. Benito Juárez 45, Centro",
+  "desc": "Noche en el centro cultural El Camino con «El Día de la Bestia», título de la comedia de culto de Álex de la Iglesia. Confirma los detalles directamente con el lugar.",
+  "link": "https://www.feelriviera.com/events/el-dia-de-la-bestia~Gq",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=El+Camino+Bar+Zihuatanejo"
+ },
+ {
   "fecha": "2026-12-29",
   "tipo": "cultura",
   "etiqueta": "Inauguración",
   "titulo": "Inauguración: Añoranzas de mi tierra",
-  "hora": "Hora por confirmar · Informes 755 143 3314",
+  "hora": "18:00 · Informes 755 143 3314",
   "lugar": "Museo Arqueológico de la Costa Grande (MACOGRA), Paseo del Pescador, frente a Playa Principal",
   "desc": "Arranca la exhibición colectiva de arte «Añoranzas de mi tierra», con la presencia de los artistas: un homenaje al mar, el campo, la familia, los sabores y las costumbres de nuestra tierra. Participan artistas locales, entre ellos una anfitriona de nuestra comunidad. Informes al 755 143 3314.",
-  "mapa": "https://www.google.com/maps/search/?api=1&query=Museo+Arqueologico+de+la+Costa+Grande+Zihuatanejo"
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Museo+Arqueologico+de+la+Costa+Grande+Zihuatanejo",
+  "link": "https://ixtapayzihuatanejo.com/actividades-ultima-semana-del-ano-zihuatanejo/"
  },
  {
   "fecha": "2026-12-30",
@@ -116,6 +127,17 @@
   "hora": "Martes a domingo, 10:00 a 18:00 (confirma en el teléfono)",
   "lugar": "Museo Arqueológico de la Costa Grande (MACOGRA), Paseo del Pescador, frente a Playa Principal",
   "desc": "Exhibición colectiva de arte: cada artista comparte su historia y su tierra a través de su obra. Aprovecha para conocer también la colección arqueológica del museo; la entrada es muy económica. Informes al 755 143 3314.",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Museo+Arqueologico+de+la+Costa+Grande+Zihuatanejo",
+  "link": "https://ixtapayzihuatanejo.com/actividades-ultima-semana-del-ano-zihuatanejo/"
+ },
+ {
+  "fecha": "2026-12-30",
+  "tipo": "cultura",
+  "titulo": "Décimo Torneo de Ajedrez",
+  "hora": "10:00",
+  "lugar": "Museo Arqueológico de la Costa Grande (MACOGRA), Paseo del Pescador",
+  "desc": "Jóvenes ajedrecistas de Zihuatanejo se miden en el museo, frente al mar. Buen pretexto para una mañana tranquila en el centro y ver también la exposición de arte.",
+  "link": "https://ixtapayzihuatanejo.com/actividades-ultima-semana-del-ano-zihuatanejo/",
   "mapa": "https://www.google.com/maps/search/?api=1&query=Museo+Arqueologico+de+la+Costa+Grande+Zihuatanejo"
  },
  {
@@ -148,7 +170,99 @@
   "hora": "Dos semanas",
   "lugar": "Bahía de Zihuatanejo",
   "desc": "El festival de veleros que llena la bahía de regatas, paseos en velero, música y subastas, todo para recaudar fondos para la educación de niñas y niños de Zihuatanejo con Por Los Niños.",
-  "link": "https://www.feelriviera.com/events/zihuatanejo-sailfest-2027~GZ",
+  "link": "https://www.zihuatanejo-sailfest.com/",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Muelle+Municipal+Zihuatanejo"
+ },
+ {
+  "fecha": "2027-02-14",
+  "tipo": "cultura",
+  "titulo": "SailFest: noche inaugural",
+  "hora": "18:00 a 21:00",
+  "lugar": "Cancha Municipal, Paseo del Pescador",
+  "desc": "El festival abre en San Valentín con canto y danzas tradicionales de los estudiantes que apoya Por Los Niños. Una noche muy de Zihua, frente a la bahía.",
+  "link": "https://www.zihuatanejo-sailfest.com/welcome-party",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Cancha+Municipal+Zihuatanejo"
+ },
+ {
+  "fecha": "2027-02-16",
+  "tipo": "musica",
+  "titulo": "SailFest: Salsa y Salsa",
+  "hora": "15:00 a 19:00",
+  "lugar": "Terraza de El Partenón",
+  "desc": "Chefs locales enseñan a preparar salsas y después se baila salsa, con clase incluida. Donativo de $600, con degustación y una bebida; conviene llegar en taxi.",
+  "link": "https://www.zihuatanejo-sailfest.com/copy-of-two-beans",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Partenon+Zihuatanejo"
+ },
+ {
+  "fecha": "2027-02-18",
+  "tipo": "cultura",
+  "titulo": "SailFest: concurso de chili",
+  "hora": "Desde las 13:00, hasta que se acabe",
+  "lugar": "Cancha de pickleball detrás de Scotiabank, Zihuatanejo",
+  "desc": "Prueba todos los chilis que quieras y vota por tu favorito: el público es el jurado. Donativo mínimo de $300; llega temprano.",
+  "link": "https://www.zihuatanejo-sailfest.com/events/chili-cook-off",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Scotiabank+Zihuatanejo"
+ },
+ {
+  "fecha": "2027-02-20",
+  "tipo": "mar",
+  "titulo": "SailFest: desfile de veleros",
+  "hora": "8:00, cita en el muelle",
+  "lugar": "Muelle de Zihuatanejo",
+  "desc": "Veleros decorados desfilan por la bahía y navegan hacia Ixtapa. Puedes ir a bordo por un donativo de $700 (medio día) o $1,000 (día completo con parada en Isla Ixtapa); boletos desde el 15 de febrero.",
+  "link": "https://www.zihuatanejo-sailfest.com/events/sail-parade",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Muelle+Municipal+Zihuatanejo"
+ },
+ {
+  "fecha": "2027-02-21",
+  "tipo": "mar",
+  "titulo": "SailFest: caminata y carrera 3 y 5 km",
+  "hora": "7:00 (registro a las 6:00)",
+  "lugar": "Muelle de Zihuatanejo",
+  "desc": "Caminata o carrera para todos los niveles, con salida en el muelle. Inscripción de $350 con playera incluida.",
+  "link": "https://www.zihuatanejo-sailfest.com/events/walk-run",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Muelle+Municipal+Zihuatanejo"
+ },
+ {
+  "fecha": "2027-02-21",
+  "tipo": "tradicion",
+  "titulo": "SailFest: desfile escolar",
+  "hora": "17:00 a 19:00",
+  "lugar": "Paseo del Pescador y Cancha Municipal",
+  "desc": "Niñas y niños de las escuelas de Zihuatanejo desfilan junto al mar con trajes coloridos y danzas tradicionales y modernas.",
+  "link": "https://www.zihuatanejo-sailfest.com/events/school-parade",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Cancha+Municipal+Zihuatanejo"
+ },
+ {
+  "fecha": "2027-02-24",
+  "tipo": "musica",
+  "titulo": "SailFest: concierto a beneficio",
+  "hora": "18:30 a 22:00",
+  "lugar": "Casa de la Cultura, 5 de Mayo y Ejido, Centro",
+  "desc": "Abren los estudiantes con canto y danza tradicional, y sigue el rock clásico en vivo de la banda Vertical. Donativo de $300.",
+  "link": "https://www.zihuatanejo-sailfest.com/benefit-concert",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Casa+de+la+Cultura+Zihuatanejo"
+ },
+ {
+  "fecha": "2027-02-27",
+  "hasta": "2027-02-28",
+  "tipo": "mar",
+  "etiqueta": "Fechas por confirmar",
+  "titulo": "6.ª Vuelta a la Isla Ixtapa",
+  "hora": "Horario por confirmar",
+  "lugar": "Hotel Azul Ixtapa",
+  "desc": "Competencia de nado en aguas abiertas con distancias de 1, 2, 5 y 10 km. Los calendarios deportivos difieren entre el sábado 27 y el domingo 28, así que confirma el día antes de ir.",
+  "link": "https://impalasport.com/en/swimming/mexico",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Hotel+Azul+Ixtapa"
+ },
+ {
+  "fecha": "2027-02-27",
+  "tipo": "mar",
+  "titulo": "SailFest: Rally Round the Rock",
+  "hora": "9:00, embarque",
+  "lugar": "Bahía de Zihuatanejo y Roca Negra",
+  "desc": "Súbete a un velero para rodear Roca Negra: ayuda a la tripulación o solo disfruta el paseo. Donativo de $700; boletos desde el 15 de febrero.",
+  "link": "https://www.zihuatanejo-sailfest.com/rally-round-the-rock",
   "mapa": "https://www.google.com/maps/search/?api=1&query=Muelle+Municipal+Zihuatanejo"
  },
  {
@@ -166,9 +280,9 @@
   "tipo": "cultura",
   "titulo": "México Surf Film Festival 2027",
   "hora": "Cuatro días",
-  "lugar": "Zihuatanejo",
-  "desc": "Cuarta edición del festival de cine de surf y cultura costera.",
-  "link": "https://www.feelriviera.com/events/mexico-surf-film-festival-2027~G6"
+  "lugar": "Escénica La Ropa (Zihuatanejo) y La Saladita",
+  "desc": "Cuarta edición del festival de cine de surf y cultura costera, con funciones en Zihuatanejo y en La Saladita, la playa surfista al norte de Troncones.",
+  "link": "https://filmfreeway.com/MexicoSurfFilmFestival"
  },
  {
   "fecha": "2027-03-06",
